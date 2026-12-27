@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next"
 
+import { blogPostPath, clinvetiaVideos } from "@/lib/videos"
+
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
 
 const routes = [
@@ -29,7 +31,7 @@ const routes = [
   { path: "/whatsapp-business-para-veterinarias", lastModified: "2026-03-22", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/seguimiento-postoperatorio-veterinario", lastModified: "2026-03-22", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/recepcion-veterinaria-con-ia", lastModified: "2026-03-21", changeFrequency: "monthly" as const, priority: 0.8 },
-  { path: "/videos", lastModified: "2026-12-27", changeFrequency: "weekly" as const, priority: 0.85 },
+  { path: "/blog", lastModified: "2026-12-27", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/recursos-ia-veterinaria", lastModified: "2026-03-21", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/privacy", lastModified: "2026-02-01", changeFrequency: "yearly" as const, priority: 0.3 },
   { path: "/terms", lastModified: "2026-02-01", changeFrequency: "yearly" as const, priority: 0.3 },
@@ -38,10 +40,19 @@ const routes = [
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
+  const posts = clinvetiaVideos.map((video) => ({
+    url: `${appUrl}${blogPostPath(video)}`,
+    lastModified: new Date(video.publishedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }))
+  return [
+    ...routes.map((route) => ({
     url: `${appUrl}${route.path}`,
     lastModified: new Date(route.lastModified),
     changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }))
+      priority: route.priority,
+    })),
+    ...posts,
+  ]
 }

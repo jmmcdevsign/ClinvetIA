@@ -41,6 +41,10 @@ const sections = [
     content: "Con tu consentimiento para las cookies analíticas, medimos visitas, páginas vistas y clics con un sistema propio, sin servicios de analítica de terceros. Solo guardamos totales diarios agregados por página, tipo de clic, origen general y tipo de dispositivo, durante 400 días como máximo; no guardamos direcciones IP ni identificadores y no elaboramos perfiles de ninguna persona. Sin consentimiento, con las señales Do Not Track o Global Privacy Control activas, o navegando con una cuenta interna o de demostración, no se mide nada. El detalle está en la política de cookies."
   },
   {
+    title: "Blog y vídeos",
+    content: "El blog de Clinvetia muestra artículos y vídeos largos sobre atención inteligente para clínicas veterinarias. Los vídeos de YouTube no se cargan hasta que pulsas reproducir: solo entonces tu navegador se conecta con YouTube (dominio youtube-nocookie.com), que puede tratar datos técnicos como tu dirección IP y el vídeo reproducido según su propia política de privacidad. Los enlaces a Instagram y Facebook solo se abren si los pulsas. Los casos del blog son ilustrativos y no incluyen datos personales de clientes ni pacientes."
+  },
+  {
     title: "Compartición con Terceros",
     content: "Clinvetia nunca vende tus datos a terceros. Solo compartimos información con proveedores de servicios esenciales (como servicios de mensajería) bajo estrictos contratos de confidencialidad."
   }
@@ -53,7 +57,7 @@ export default function PrivacyPage() {
       title="Tu privacidad es nuestra prioridad"
       description="En Clinvetia nos tomamos muy en serio la seguridad de los datos de tu clínica y tus pacientes."
       sections={sections}
-      lastUpdated="26 de diciembre de 2026"
+      lastUpdated="27 de diciembre de 2026"
     />
   )
 }

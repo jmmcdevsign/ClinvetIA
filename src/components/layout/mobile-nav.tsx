@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { href: "/solucion",       label: "Solución"        },
   { href: "/escenarios",     label: "Escenarios"      },
   { href: "/como-funciona",  label: "Cómo funciona"  },
-  { href: "/videos",         label: "Vídeos"         },
+  { href: "/blog",           label: "Blog"           },
   { href: "/contacto",      label: "Contacto"       },
 ] as const
 
@@ -121,7 +121,7 @@ export function MobileNav() {
               <div className="flex items-center justify-between bg-white/5 rounded-2xl p-4 border border-white/5">
                 <div className="flex items-center gap-3">
                   <div className="bg-background/50 p-1.5 rounded-lg border border-white/10">
-                    <ThemeSwitcher />
+                    <ThemeSwitcher align="start" />
                   </div>
                   <TranslatableText text="Tema" className="text-sm font-semibold uppercase tracking-wider text-muted-foreground" />
                 </div>

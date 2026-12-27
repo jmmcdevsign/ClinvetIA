@@ -37,6 +37,14 @@ const sections = [
     content: "Todo el software, algoritmos y diseños de Clinvetia son propiedad exclusiva de la empresa. Se concede una licencia de uso limitada y no transferible por la duración del contrato."
   },
   {
+    title: "Blog y contenido audiovisual",
+    content: "Los artículos, vídeos, imágenes y demás contenidos del blog de Clinvetia son de carácter informativo e ilustrativo: muestran casos de uso del sistema y no constituyen diagnóstico, consejo veterinario ni recomendación clínica para ningún animal concreto. Ante una urgencia, acude a tu clínica veterinaria o a un servicio de urgencias. No puedes reproducir ni reutilizar los contenidos del blog con fines comerciales sin autorización previa; sí puedes compartir los enlaces a cada artículo."
+  },
+  {
+    title: "Enlaces a redes sociales",
+    content: "El blog puede enlazar a los perfiles de Clinvetia en Instagram y Facebook, donde se publican los vídeos cortos de cada tema. Esos servicios se rigen por sus propias condiciones y políticas de privacidad."
+  },
+  {
     title: "Cancelación",
     content: "Puedes cancelar tu suscripción en cualquier momento. El acceso al servicio se mantendrá activo hasta el final del periodo de facturación actual."
   }
@@ -49,7 +57,7 @@ export default function TermsPage() {
       title="Términos de Uso"
       description="Regulamos la relación entre Clinvetia y tu centro veterinario para garantizar el mejor servicio."
       sections={sections}
-      lastUpdated="24 de febrero de 2026"
+      lastUpdated="27 de diciembre de 2026"
     />
   )
 }

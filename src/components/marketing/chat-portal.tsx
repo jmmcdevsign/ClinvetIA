@@ -993,15 +993,29 @@ export function ChatPortal() {
         </Sheet>
       )}
 
-      <div className="fixed bottom-[10px] right-4 z-[40] lg:hidden">
-        <Button
-          size="icon"
-          className="h-14 w-14 rounded-full shadow-[0_0_25px_rgba(var(--primary-rgb),0.45)]"
-          onClick={() => setOpen(true)}
+      <div className={cn("fixed bottom-4 right-4 z-[40] lg:hidden transition-opacity duration-200", open && "pointer-events-none opacity-0")}>
+        <button
+          type="button"
           aria-label="Abrir Moka"
+          onClick={() => setOpen(true)}
+          className="group relative h-32 w-[5.5rem] overflow-hidden rounded-[26px] border border-[rgba(var(--primary-rgb),0.55)] bg-[radial-gradient(circle_at_30%_20%,rgba(var(--primary-rgb),0.35),transparent_45%),radial-gradient(circle_at_70%_80%,rgba(var(--accent-rgb),0.25),transparent_55%)] shadow-[0_0_30px_rgba(var(--primary-rgb),0.45),0_0_70px_rgba(var(--accent-rgb),0.25)] backdrop-blur-xl cursor-pointer"
         >
-          <Icon icon={MessageCircle} size="lg" variant="primary" />
-        </Button>
+          <span className="absolute inset-1 rounded-[22px] border border-[rgba(var(--white-rgb),0.20)]" />
+          <span className="absolute inset-2 rounded-[20px] bg-[rgba(var(--white-rgb),0.05)]" />
+          <div className="absolute inset-3 overflow-hidden rounded-[18px]">
+            <video className="pointer-events-none h-full w-full object-cover object-[50%_28%]" autoPlay muted loop playsInline>
+              <source src="/videos/avatar/avatar-dog.webm" type="video/webm" />
+              <source src="/videos/avatar/avatar-dog.mp4" type="video/mp4" />
+              <source src="/videos/avatar/avatar-dog.ogv" type="video/ogg" />
+            </video>
+          </div>
+          <div className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full border border-primary/50 bg-primary/20 shadow-[0_0_20px_rgba(var(--primary-rgb),0.6)]">
+            <Icon icon={Sparkles} size="xs" variant="primary" />
+          </div>
+          <div className="absolute inset-x-2 bottom-1 rounded-full border border-[rgba(var(--white-rgb),0.20)] bg-[rgba(var(--black-rgb),0.30)] px-2 py-1 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-[rgba(var(--white-rgb),0.80)] backdrop-blur">
+            Moka
+          </div>
+        </button>
       </div>
 
       {!isDesktop && (

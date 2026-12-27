@@ -37,6 +37,10 @@ const sections = [
     content: "Si rechazas las cookies analíticas, si tu navegador envía la señal Do Not Track o Global Privacy Control, o si navegas con una cuenta interna o de demostración de Clinvetia, no se cuenta ninguna visita ni clic. Tampoco se cuentan los robots y rastreadores automáticos."
   },
   {
+    title: "Vídeos del blog (YouTube)",
+    content: "Los vídeos largos del blog se muestran primero como imagen póster, sin cargar YouTube ni sus cookies. Solo si pulsas reproducir se carga el reproductor de YouTube en modo de privacidad mejorada (youtube-nocookie.com), y YouTube puede instalar sus propias cookies o tecnologías similares según su política. Si no pulsas reproducir, no se instala ninguna cookie de YouTube."
+  },
+  {
     title: "Control de Cookies",
     content: "Puedes aceptar, rechazar o personalizar las categorías en el aviso de cookies y cambiar tu elección borrando las cookies de este sitio en tu navegador, con lo que el aviso volverá a aparecer. También puedes configurar tu navegador para bloquearlas, pero algunas partes de la web podrían no funcionar correctamente."
   }
@@ -49,7 +53,7 @@ export default function CookiesPage() {
       title="Política de Cookies"
       description="Transparencia total sobre la tecnología que utilizamos para que nuestra web funcione."
       sections={sections}
-      lastUpdated="26 de diciembre de 2026"
+      lastUpdated="27 de diciembre de 2026"
     />
   )
 }

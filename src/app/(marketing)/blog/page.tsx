@@ -15,7 +15,7 @@ import { GlassCard } from "@/components/ui/GlassCard"
 import { Icon } from "@/components/ui/icon"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { VideoEmbed } from "@/components/marketing/video-embed"
-import { sortedVideos } from "@/lib/videos"
+import { blogPostPath, sortedVideos } from "@/lib/videos"
 
 const FLOW_STEPS = [
   {
@@ -53,7 +53,7 @@ function formatDate(isoDate: string): string {
   }).format(new Date(`${isoDate}T12:00:00`))
 }
 
-export default function VideosPage() {
+export default function BlogPage() {
   const videos = sortedVideos()
   const [featured, ...rest] = videos
 
@@ -72,7 +72,7 @@ export default function VideosPage() {
               className="mx-auto mb-6 h-16 w-auto md:h-20"
             />
             <Badge variant="default" className="mb-6">
-              Vídeos largos
+              Blog · Casos reales de clínica, paso a paso
             </Badge>
             <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-6xl">
               Clinvetia en vídeo:{" "}
@@ -80,12 +80,6 @@ export default function VideosPage() {
                 atención inteligente para tu clínica
               </span>
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-              Cada lunes, un vídeo largo con un caso real de clínica: el
-              mensaje que llega, cómo se clasifica la urgencia y cómo se
-              cierra la cita. Los Shorts de cada tema van en Instagram y
-              Facebook.
-            </p>
           </div>
         </div>
       </section>
@@ -106,6 +100,14 @@ export default function VideosPage() {
                     {featured.title}
                   </h2>
                   <p className="text-muted-foreground">{featured.description}</p>
+                  <p className="mt-4">
+                    <Link
+                      href={blogPostPath(featured)}
+                      className="font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      Leer el caso completo
+                    </Link>
+                  </p>
                   {featured.topics.length > 0 && (
                     <ul className="mt-4 flex flex-wrap gap-2" aria-label="Temas del vídeo">
                       {featured.topics.map((topic) => (
@@ -119,30 +121,25 @@ export default function VideosPage() {
               </GlassCard>
             ) : (
               <GlassCard variant="primary" className="p-4 md:p-6">
-                <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-primary/25 via-background to-secondary/25 px-6 text-center">
-                  <Image
-                    src="/logo.png"
-                    alt=""
-                    width={96}
-                    height={96}
-                    className="absolute h-28 w-auto opacity-20"
+                <div className="relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary/25 via-background to-secondary/25">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/blog/poster-estilo-videos-clinvetia.svg"
+                    alt="Póster del primer vídeo largo de Clinvetia: clínica luminosa, WhatsApp, triaje, agenda y cita confirmada"
+                    width={1408}
+                    height={1760}
+                    className="mx-auto h-auto max-h-[70vh] w-full object-contain"
                   />
-                  <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
-                    <Play className="h-7 w-7 fill-current" aria-hidden />
-                  </span>
-                  <p className="relative max-w-md text-lg font-semibold">
+                  <span className="absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white">
+                    <Play className="h-4 w-4 fill-current" aria-hidden />
                     El primer vídeo largo está en producción
-                  </p>
-                  <p className="relative max-w-md text-muted-foreground">
-                    Se publicará aquí, en esta página. Mientras tanto, el
-                    Short de cada tema saldrá en Instagram y Facebook.
-                  </p>
+                  </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 px-2 pt-5">
-                  <Button asChild>
+                <div className="flex flex-col gap-3 px-2 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Button asChild className="w-full sm:w-auto">
                     <Link href="/demo">Reservar demo</Link>
                   </Button>
-                  <Button variant="secondary" asChild>
+                  <Button variant="secondary" asChild className="w-full sm:w-auto">
                     <a
                       href="https://instagram.com/clinvetia"
                       target="_blank"
@@ -210,7 +207,11 @@ export default function VideosPage() {
                         {formatDate(video.publishedAt)}
                         {video.duration ? ` · ${video.duration}` : ""}
                       </p>
-                      <h3 className="mb-2 text-xl font-bold">{video.title}</h3>
+                      <h3 className="mb-2 text-xl font-bold">
+                      <Link href={blogPostPath(video)} className="hover:underline">
+                        {video.title}
+                      </Link>
+                    </h3>
                       <p className="text-sm text-muted-foreground">
                         {video.description}
                       </p>

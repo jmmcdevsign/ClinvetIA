@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest"
-import { clinvetiaVideos, sortedVideos, youtubeEmbedUrl } from "./videos"
+import { blogPostPath, clinvetiaVideos, sortedVideos, videoBySlug, youtubeEmbedUrl } from "./videos"
 
 describe("videos", () => {
-  it("starts empty until the first long video is published", () => {
-    expect(clinvetiaVideos).toEqual([])
-    expect(sortedVideos()).toEqual([])
+  it("publishes the first post with an SEO slug and poster", () => {
+    expect(clinvetiaVideos).toHaveLength(1)
+    const [post] = clinvetiaVideos
+    expect(post.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    expect(post.poster).toBe("/blog/poster-estilo-videos-clinvetia.svg")
+    expect(videoBySlug(post.slug)).toBe(post)
+    expect(blogPostPath(post)).toBe(`/blog/${post.slug}`)
   })
 
   it("sorts videos newest first without mutating the source", () => {

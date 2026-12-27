@@ -18,7 +18,7 @@ const THEMES = [
   { value: "system", label: "Sistema",      icon: Monitor },
 ] as const
 
-export function ThemeSwitcher() {
+export function ThemeSwitcher({ align = "end" }: { align?: "start" | "center" | "end" }) {
   const [mounted, setMounted] = useState(false)
   const { theme, setTheme } = useTheme()
 
@@ -47,7 +47,8 @@ export function ThemeSwitcher() {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent 
-        align="center" 
+        align={align}
+        collisionPadding={16} 
         sideOffset={8} 
         className="min-w-[160px] z-[110]"
       >
