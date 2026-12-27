@@ -1,0 +1,45 @@
+import { render, screen } from "@testing-library/react"
+import { describe, expect, it } from "vitest"
+
+import { VideoEmbed } from "@/components/marketing/video-embed"
+import type { ClinvetiaVideo } from "@/lib/videos"
+
+const base: ClinvetiaVideo = {
+  slug: "caso",
+  title: "Caso de clínica",
+  description: "",
+  publishedAt: "2026-12-28",
+  topics: [],
+  poster: "/blog/poster-horizontal-clinvetia.svg",
+  posterVertical: "/blog/poster-estilo-videos-clinvetia.svg",
+}
+
+describe("VideoEmbed", () => {
+  it("renders a long video poster horizontal 16:9 covering the frame", () => {
+    const { container } = render(<VideoEmbed video={{ ...base, format: "long" }} />)
+
+    const button = screen.getByRole("button", { name: /reproducir vídeo/i })
+    expect(button).toHaveAttribute("data-video-format", "long")
+    expect(button.className).toContain("aspect-video")
+    expect(button.className).toContain("w-full")
+
+    const poster = container.querySelector("img")
+    expect(poster).toHaveAttribute("src", "/blog/poster-horizontal-clinvetia.svg")
+    expect(poster?.className).toContain("object-cover")
+    expect(poster?.className).not.toContain("object-contain")
+  })
+
+  it("renders a Short poster vertical 9:16 centred and width-capped", () => {
+    const { container } = render(<VideoEmbed video={{ ...base, format: "short" }} />)
+
+    const button = screen.getByRole("button", { name: /reproducir vídeo/i })
+    expect(button).toHaveAttribute("data-video-format", "short")
+    expect(button.className).toContain("aspect-[9/16]")
+    expect(button.className).toContain("mx-auto")
+    expect(button.className).toContain("max-w-[min(100%,26rem)]")
+
+    const poster = container.querySelector("img")
+    expect(poster).toHaveAttribute("src", "/blog/poster-estilo-videos-clinvetia.svg")
+    expect(poster?.className).toContain("object-cover")
+  })
+})
