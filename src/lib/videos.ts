@@ -1,5 +1,5 @@
 /**
- * Vídeos largos de Clinvetia publicados en la web (/videos).
+ * Vídeos largos de Clinvetia publicados en la web (/blog).
  *
  * Flujo editorial acordado: cada lunes se publica un vídeo largo aquí y su
  * Short en Instagram y Facebook. Para añadir un vídeo, agrega una entrada a
@@ -20,6 +20,8 @@ export interface ClinvetiaVideo {
   /** URL directa del archivo de vídeo, si no está en YouTube. */
   videoUrl?: string
   topics: readonly string[]
+  /** Imagen póster del vídeo, si tiene una propia. */
+  poster?: string
 }
 
 export const clinvetiaVideos: readonly ClinvetiaVideo[] = []

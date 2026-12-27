@@ -47,13 +47,22 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
       aria-label={`Reproducir vídeo: ${video.title}`}
       className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary/25 via-background to-secondary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <Image
-        src="/logo.png"
-        alt=""
-        width={96}
-        height={96}
-        className="absolute h-24 w-auto opacity-25"
-      />
+      {video.poster ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={video.poster}
+          alt=""
+          className="absolute inset-0 h-full w-full object-contain"
+        />
+      ) : (
+        <Image
+          src="/logo.png"
+          alt=""
+          width={96}
+          height={96}
+          className="absolute h-24 w-auto opacity-25"
+        />
+      )}
       <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-200 group-hover:scale-105">
         <Play className="h-7 w-7 fill-current" aria-hidden />
       </span>
