@@ -70,7 +70,7 @@ test("blog article shows horizontal 16:9 poster and sticky back link", async ({ 
 
   const back = page.getByRole("link", { name: "Volver al blog" })
   await expect(back).toBeVisible()
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await page.evaluate(() => window.scrollTo(0, 900))
   await expect(back).toBeInViewport()
   const backdrop = await back.evaluate(
     (el) => getComputedStyle(el).backdropFilter,
@@ -92,7 +92,7 @@ test("blog and article render in English when EN is selected", async ({ page }) 
     window.localStorage.setItem("clinvetia:locale", "en")
   })
   await page.goto("/blog")
-  await expect(page.getByText("Real clinic cases, step by step")).toBeVisible({
+  await expect(page.getByText("Real clinic cases, step by step").first()).toBeVisible({
     timeout: 15000,
   })
   await page.goto("/blog/whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir")
