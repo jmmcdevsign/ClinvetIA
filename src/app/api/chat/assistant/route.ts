@@ -6,10 +6,6 @@ import { dbConnect } from "@/lib/db"
 import { Booking } from "@/models/Booking"
 import { Session } from "@/models/Session"
 import { Contact } from "@/models/Contact"
-import { sendBrevoEmail } from "@/lib/brevo"
-import { leadSummaryEmail } from "@/lib/emails"
-import { buildICS } from "@/lib/ics"
-import { appendBookingEmailEvent, ensureBookingGoogleMeetLink } from "@/lib/booking-communication"
 import { rescheduleExistingBooking } from "@/lib/booking-reschedule"
 import { clearRoiForBookingContext } from "@/lib/roi-cleanup"
 import { DEMO_BOOKABLE_TIME_SLOTS } from "@/lib/demo-schedule"
@@ -22,7 +18,12 @@ import {
   type ChatState,
 } from "@/lib/chat-contract"
 import { generateMokaReply } from "@/lib/moka-ai"
-import { buildBookingRange, formatBookingDate } from "@/lib/booking-date"
+import {
+  createMokaBooking,
+  sendBookingSummaryEmailFromChat,
+} from "@/lib/moka-booking"
+import { hasCompleteRoi } from "@/lib/roi"
+import { deleteBookingFromGoogleCalendar, syncBookingToGoogleCalendar } from "@/lib/google-calendar"
 
 const schema = chatAssistantRequestSchema
 
@@ -389,22 +390,6 @@ async function findActiveBooking(params: { sessionToken?: string | null; booking
   return null
 }
 
-function hasCompleteRoi(session: {
-  roi?: {
-    monthlyPatients?: number | null
-    averageTicket?: number | null
-    conversionLoss?: number | null
-    roi?: number | null
-  } | null
-} | null) {
-  if (!session?.roi) return false
-  return (
-    typeof session.roi.monthlyPatients === "number" &&
-    typeof session.roi.averageTicket === "number" &&
-    typeof session.roi.conversionLoss === "number" &&
-    typeof session.roi.roi === "number"
-  )
-}
 
 async function buildSlots(limit = 3, locale: ChatLocale = "es") {
   const results: ChatSlot[] = []
@@ -441,157 +426,6 @@ async function buildSlots(limit = 3, locale: ChatLocale = "es") {
     }
   }
   return results
-}
-
-function buildLeadNameFromEmail(email: string) {
-  const local = email.split("@")[0] || "Cliente"
-  const sanitized = local.replace(/[._-]+/g, " ").trim()
-  return sanitized.length > 1 ? sanitized[0].toUpperCase() + sanitized.slice(1) : "Cliente"
-}
-
-async function upsertContactForChat(params: {
-  bookingId: string
-  sessionToken?: string | null
-  email: string
-  phone: string
-  roi?: {
-    monthlyPatients?: number | null
-    averageTicket?: number | null
-    conversionLoss?: number | null
-    roi?: number | null
-  } | null
-}) {
-  const nombre = buildLeadNameFromEmail(params.email)
-  const payload = {
-    nombre,
-    email: params.email,
-    telefono: params.phone,
-    clinica: "Pendiente de completar",
-    mensaje: "Reserva creada desde chat asistido",
-    bookingId: params.bookingId,
-    sessionToken: params.sessionToken ?? null,
-    roi: params.roi ?? {},
-  }
-
-  const existingRaw = await Contact.findOne({ bookingId: params.bookingId }).select("_id").lean<{ _id: unknown } | null>()
-  const existing = Array.isArray(existingRaw) ? existingRaw[0] : existingRaw
-  if (existing?._id) {
-    await Contact.updateOne({ _id: existing._id }, { $set: payload })
-    return
-  }
-  await Contact.create(payload)
-}
-
-async function sendBookingSummaryEmailFromChat(params: {
-  bookingId: string
-  date: Date
-  time: string
-  duration: number
-  email: string
-  phone: string
-  operatorEmail?: string | null
-  subject?: string
-  emailEventCategory?: string
-  emailMessage?: string
-  sessionToken?: string | null
-  roi?: {
-    monthlyPatients?: number | null
-    averageTicket?: number | null
-    conversionLoss?: number | null
-    roi?: number | null
-  } | null
-}) {
-  const supportEmail = process.env.BREVO_REPLY_TO || "info@clinvetia.com"
-  const brandName = "Clinvetia"
-  const name = buildLeadNameFromEmail(params.email)
-  const dateLabel = formatBookingDate(params.date, "es-ES", { weekday: "long", day: "numeric", month: "long" })
-  const meetingLink = await ensureBookingGoogleMeetLink(params.bookingId)
-  const { start, end } = buildBookingRange(params.date, params.time, params.duration)
-  const ics = buildICS({
-    uid: params.bookingId,
-    start,
-    end,
-    summary: "Demo Clinvetia",
-    description: `Demo personalizada con Clinvetia. Enlace Google Meet: ${meetingLink}`,
-    location: meetingLink,
-    url: meetingLink,
-    timeZone: "Europe/Madrid",
-    organizerEmail: supportEmail,
-    attendeeEmail: params.email,
-  })
-
-  await upsertContactForChat({
-    bookingId: params.bookingId,
-    sessionToken: params.sessionToken ?? null,
-    email: params.email,
-    phone: params.phone,
-    roi: params.roi ?? null,
-  })
-
-  const subject = params.subject || "Tu cita está confirmada"
-  const roiForEmail = params.roi
-    ? {
-        monthlyPatients: params.roi.monthlyPatients ?? undefined,
-        averageTicket: params.roi.averageTicket ?? undefined,
-        conversionLoss: params.roi.conversionLoss ?? undefined,
-        roi: params.roi.roi ?? undefined,
-      }
-    : null
-  const message = params.emailMessage || "Reserva creada desde chat asistido"
-  const htmlContent = leadSummaryEmail({
-    brandName,
-    nombre: name,
-    email: params.email,
-    telefono: params.phone,
-    clinica: "Pendiente de completar",
-    mensaje: message,
-    supportEmail,
-    booking: {
-      dateLabel,
-      timeLabel: params.time,
-      duration: params.duration,
-      meetingLink,
-    },
-    roi: roiForEmail,
-  })
-
-  const deliveryTargets = Array.from(
-    new Set(
-      [params.email, supportEmail, params.operatorEmail].filter(
-        (value): value is string => Boolean(value)
-      )
-    )
-  )
-  let allDelivered = true
-  for (const target of deliveryTargets) {
-    const emailResult = await sendBrevoEmail({
-      to: [{ email: target, name: target === params.email ? name : brandName }],
-      subject,
-      htmlContent,
-      attachments: [{
-        name: "clinvetia-cita.ics",
-        content: Buffer.from(ics).toString("base64"),
-        contentType: "text/calendar",
-      }],
-      replyTo: { email: supportEmail },
-    })
-
-    allDelivered &&= emailResult.ok
-
-    await appendBookingEmailEvent({
-      bookingId: params.bookingId,
-      category: params.emailEventCategory || "customer_summary",
-      subject,
-      intendedRecipient: params.email ?? null,
-      deliveredTo: target,
-      status: emailResult.ok ? "sent" : "failed",
-      error: emailResult.ok ? null : emailResult.error ?? "Email delivery failed",
-      message,
-      googleMeetLink: meetingLink,
-    })
-  }
-
-  return allDelivered
 }
 
 async function findRescheduleTarget(params: {
@@ -838,6 +672,34 @@ export async function POST(req: Request) {
       })
     }
 
+    if (current.step === "idle" && wantsBooking && !wantsReschedule && !wantsCancel && hasValidRoiSession && !activeBooking) {
+      const slots = await buildSlots(3, locale)
+      if (!slots.length) {
+        return respond({
+          reply: t(
+            "Ahora mismo no tengo huecos disponibles. Prueba en unos minutos.",
+            "I don't have available slots right now. Please try again in a few minutes.",
+          ),
+          state: { intent: "none", step: "idle", objectionAttempts: 0 },
+        })
+      }
+      return respond({
+        reply: t(
+          `Perfecto, con tu ROI hecho te dejo tres huecos para la demo:\n1) ${slots[0].label}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\n¿Cuál te encaja mejor?`,
+          `Perfect, with your ROI done here are three demo slots:\n1) ${slots[0].label}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\nWhich one works best for you?`,
+        ),
+        state: {
+          intent: "book",
+          step: "await_slot",
+          proposedSlots: slots,
+          selectedSlot: null,
+          email: null,
+          phone: null,
+          objectionAttempts: 0,
+        },
+      })
+    }
+
     if (current.intent === "book" && current.step !== "idle" && !hasValidRoiSession) {
       return respond({
         reply: t(
@@ -846,16 +708,6 @@ export async function POST(req: Request) {
         ),
         openRoiCalculator: true,
         state: { intent: "none", step: "idle" },
-      })
-    }
-
-    if (current.intent === "book" && current.step !== "idle") {
-      return respond({
-        reply: t(
-          "Para reservar una cita nueva necesitamos tus datos de contacto completos. Haz la reserva desde la web y yo me encargo de reagendar o cancelar cuando lo necesites.",
-          "To book a new appointment we need your full contact details. Please book through the website and I can handle rescheduling or cancellation whenever you need.",
-        ),
-        state: { intent: "none", step: "idle", objectionAttempts: 0 },
       })
     }
 
@@ -895,13 +747,32 @@ export async function POST(req: Request) {
     }
 
     if (current.step === "idle" && current.leadContext === "__demo_offer__" && (isAffirmative(lower) || wantsNewBooking(lower) || (wantsBooking && !wantsReschedule && !wantsCancel))) {
+      if (!hasValidRoiSession) {
+        return respond({
+          reply: t(
+            "Perfecto. Antes de enseñarte horarios, hagamos tu cálculo ROI para orientar mejor la demo. Te abro la calculadora.",
+            "Perfect. Before I show you the time slots, let's do your ROI calculation so we can tailor the demo better. I'll open the calculator.",
+          ),
+          openRoiCalculator: true,
+          state: { intent: "none", step: "idle", objectionAttempts: 0, qualificationStage: 0, leadContext: null },
+        })
+      }
+      const slots = await buildSlots(3, locale)
       return respond({
         reply: t(
-          "Perfecto. Antes de enseñarte horarios, hagamos tu cálculo ROI para orientar mejor la demo. Te abro la calculadora.",
-          "Perfect. Before I show you the time slots, let's do your ROI calculation so we can tailor the demo better. I'll open the calculator.",
+          `Perfecto. Te dejo tres huecos para la demo:\n1) ${slots[0]?.label || "-"}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\n¿Cuál te encaja mejor?`,
+          `Perfect. Here are three demo slots:\n1) ${slots[0]?.label || "-"}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\nWhich one works best for you?`,
         ),
-        openRoiCalculator: true,
-        state: { intent: "none", step: "idle", objectionAttempts: 0, qualificationStage: 0, leadContext: null },
+        state: {
+          intent: "book",
+          step: "await_slot",
+          proposedSlots: slots,
+          selectedSlot: null,
+          email: null,
+          phone: null,
+          objectionAttempts: 0,
+          leadContext: null,
+        },
       })
     }
 
@@ -1330,6 +1201,9 @@ export async function POST(req: Request) {
           bookingSessionToken: null,
           contactSessionToken: null,
         })
+        await deleteBookingFromGoogleCalendar(
+          (targetBooking as { googleCalendarEventId?: string | null }).googleCalendarEventId,
+        )
         await Booking.updateOne({ _id: targetBooking._id }, { $set: { status: "cancelled" } })
         return respond({
           reply: t(
@@ -1571,6 +1445,31 @@ export async function POST(req: Request) {
           })
         }
         const nextBooking = rescheduled.booking
+        await deleteBookingFromGoogleCalendar(
+          (targetBooking as { googleCalendarEventId?: string | null }).googleCalendarEventId,
+        )
+        const syncedReschedule = await syncBookingToGoogleCalendar({
+          bookingId: nextBooking.id,
+          date: nextBooking.date,
+          time: nextBooking.time,
+          duration: nextBooking.duration,
+          attendeeEmail: current.email || null,
+          operatorEmail: nextBooking.operatorEmail ?? null,
+        })
+        if (syncedReschedule) {
+          await Booking.updateOne(
+            { _id: nextBooking.id },
+            {
+              $set: {
+                googleCalendarEventId: syncedReschedule.eventId,
+                googleCalendarHtmlLink: syncedReschedule.htmlLink,
+                ...(syncedReschedule.googleMeetLink
+                  ? { googleMeetLink: syncedReschedule.googleMeetLink }
+                  : {}),
+              },
+            },
+          )
+        }
         const customerEmail = current.email || null
         const customerPhone = current.phone || null
         let emailDelivered = false
@@ -1611,12 +1510,61 @@ export async function POST(req: Request) {
         })
       }
 
+      if (!hasValidRoiSession) {
+        return respond({
+          reply: t(
+            "Antes de crear la cita necesito tu cálculo ROI. Te abro la calculadora y seguimos desde ahí.",
+            "Before creating the booking I need your ROI calculation. I'll open the calculator and we'll continue from there.",
+          ),
+          openRoiCalculator: true,
+          state: { intent: "none", step: "idle", objectionAttempts: 0 },
+        })
+      }
+      const created = await createMokaBooking({
+        slot: current.selectedSlot,
+        email: current.email || "",
+        phone: current.phone || "",
+        sessionToken: sessionToken ?? null,
+        roi: activeSession?.roi ?? null,
+      })
+      if (!created.ok) {
+        const slots = await buildSlots(3, locale)
+        return respond({
+          reply:
+            created.reason === "roi_required"
+              ? t(
+                  "Antes de crear la cita necesito tu cálculo ROI. Te abro la calculadora.",
+                  "Before creating the booking I need your ROI calculation. I'll open the calculator.",
+                )
+              : t(
+                  "Ese horario se acaba de ocupar. Te dejo tres opciones nuevas.",
+                  "That slot was just taken. Here are three new options.",
+                ),
+          ...(created.reason === "roi_required" ? { openRoiCalculator: true } : {}),
+          state:
+            created.reason === "roi_required"
+              ? { intent: "none", step: "idle", objectionAttempts: 0 }
+              : { ...current, proposedSlots: slots, selectedSlot: null, step: "await_slot" },
+        })
+      }
       return respond({
-        reply: t(
-          "Gracias. Para crear citas nuevas necesitamos cerrar tus datos en el formulario web. Yo me quedo disponible para reagendar o cancelar cualquier cita existente.",
-          "Thanks. To create new bookings we need to complete your details in the web form. I'm available here to reschedule or cancel any existing booking.",
-        ),
-        state: { intent: "none", step: "idle", objectionAttempts: 0 },
+        reply: created.emailDelivered
+          ? t(
+              `Listo, tu demo quedó reservada para ${current.selectedSlot.label}. Te he enviado el correo de confirmación con el enlace y la invitación de calendario. Tu ID de cita es ${created.booking.id}.`,
+              `Done, your demo is booked for ${current.selectedSlot.label}. I sent you the confirmation email with the link and calendar invite. Your booking ID is ${created.booking.id}.`,
+            )
+          : t(
+              `Listo, tu demo quedó reservada para ${current.selectedSlot.label}. Tu ID de cita es ${created.booking.id}. El correo de confirmación no salió; guárdate el ID y escríbenos si no te llega.`,
+              `Done, your demo is booked for ${current.selectedSlot.label}. Your booking ID is ${created.booking.id}. The confirmation email did not go out; keep the ID and write to us if it does not arrive.`,
+            ),
+        state: { intent: "none", step: "await_more_help", objectionAttempts: 0 },
+        booking: {
+          bookingId: created.booking.id,
+          accessToken: created.booking.accessToken,
+          date: created.booking.date.toISOString(),
+          time: created.booking.time,
+          duration: created.booking.duration,
+        },
       })
     }
 

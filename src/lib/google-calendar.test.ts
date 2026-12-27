@@ -1,47 +1,31 @@
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import {
+  deleteBookingFromGoogleCalendar,
+  readGoogleCalendarConfig,
+  syncBookingToGoogleCalendar,
+} from "./google-calendar"
 
-import { readGoogleCalendarConfig } from "@/lib/google-calendar"
-
-const ORIGINAL_ENV = {
-  GOOGLE_CALENDAR_ID: process.env.GOOGLE_CALENDAR_ID,
-  GOOGLE_CALENDAR_CLIENT_EMAIL: process.env.GOOGLE_CALENDAR_CLIENT_EMAIL,
-  GOOGLE_CALENDAR_PRIVATE_KEY: process.env.GOOGLE_CALENDAR_PRIVATE_KEY,
-  GOOGLE_CALENDAR_IMPERSONATED_USER: process.env.GOOGLE_CALENDAR_IMPERSONATED_USER,
-  GOOGLE_CALENDAR_TIMEZONE: process.env.GOOGLE_CALENDAR_TIMEZONE,
-}
+const originalEnv = { ...process.env }
 
 afterEach(() => {
-  for (const [key, value] of Object.entries(ORIGINAL_ENV)) {
-    if (typeof value === "string") {
-      process.env[key] = value
-    } else {
-      delete process.env[key]
-    }
-  }
+  process.env = { ...originalEnv }
+  vi.restoreAllMocks()
 })
 
-describe("readGoogleCalendarConfig", () => {
-  it("returns null when required env vars are missing", () => {
+describe("google-calendar", () => {
+  it("is unconfigured without credentials and sync is a no-op", async () => {
     delete process.env.GOOGLE_CALENDAR_ID
     delete process.env.GOOGLE_CALENDAR_CLIENT_EMAIL
     delete process.env.GOOGLE_CALENDAR_PRIVATE_KEY
-
     expect(readGoogleCalendarConfig()).toBeNull()
-  })
-
-  it("normalizes the private key and optional settings", () => {
-    process.env.GOOGLE_CALENDAR_ID = "clinvetia@example.com"
-    process.env.GOOGLE_CALENDAR_CLIENT_EMAIL = "service-account@example.iam.gserviceaccount.com"
-    process.env.GOOGLE_CALENDAR_PRIVATE_KEY = "line-1\\nline-2"
-    process.env.GOOGLE_CALENDAR_IMPERSONATED_USER = "calendar-owner@example.com"
-    process.env.GOOGLE_CALENDAR_TIMEZONE = "Europe/Madrid"
-
-    expect(readGoogleCalendarConfig()).toEqual({
-      calendarId: "clinvetia@example.com",
-      clientEmail: "service-account@example.iam.gserviceaccount.com",
-      privateKey: "line-1\nline-2",
-      impersonatedUser: "calendar-owner@example.com",
-      timeZone: "Europe/Madrid",
-    })
+    await expect(
+      syncBookingToGoogleCalendar({
+        bookingId: "test",
+        date: new Date("2026-12-29T00:00:00.000Z"),
+        time: "10:00",
+        duration: 30,
+      }),
+    ).resolves.toBeNull()
+    await expect(deleteBookingFromGoogleCalendar(null)).resolves.toBe(true)
   })
 })

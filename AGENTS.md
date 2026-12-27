@@ -309,10 +309,17 @@ No todos los componentes tienen stories en Storybook. Los componentes de marketi
 2. **NO commit** cambios sin solicitud explícita del usuario
 3. **SIEMPRE ejecutar `npm run lint`** después de cambios significativos
 4. **Usar `eslint.config.mjs`** — ESLint flat config con next/core-web-vitals + typescript
-5. **Dark mode primero** — el tema principal es `.dark`
+5. **Tema por defecto: sistema** — `defaultTheme="system"` sigue `prefers-color-scheme`; Dark Neon y Light Frost se eligen en el selector
 6. **Server Components por defecto** — solo usar `"use client"` cuando sea necesario
 
 ---
+
+## 🤖 Moka, ROI y citas
+
+- **Sin ROI completo no se crea ninguna cita nueva.** El ROI se calcula en la calculadora de la web y se guarda en la sesión (`Session.roi`: `monthlyPatients`, `averageTicket`, `conversionLoss`, `roi`); la comprobación compartida es `hasCompleteRoi` en `src/lib/roi.ts`. Moka bloquea el flujo de reserva hasta tenerlo (abre la calculadora con `openRoiCalculator`) y `POST /api/booking` responde `403 roi_required` sin él. Reagendar/cancelar una cita existente no exige ROI nuevo.
+- **Moka crea la cita de extremo a extremo** (`src/lib/moka-booking.ts`): hueco libre → reserva confirmada en MongoDB → evento de Google Calendar con Meet si hay credenciales (`GOOGLE_CALENDAR_ID`, `GOOGLE_CALENDAR_CLIENT_EMAIL`, `GOOGLE_CALENDAR_PRIVATE_KEY`, opcional `GOOGLE_CALENDAR_IMPERSONATED_USER`) → contacto → correo Brevo de confirmación con invitación `.ics` a la persona usuaria y a soporte. Sin credenciales de Calendar la cita se crea igual y el `.ics` del correo es la invitación.
+- **Moka no usa n8n.** El chat web responde directo (`src/lib/moka-ai.ts`, Gemini u OpenAI según claves en Vercel); no reintroducir webhooks de n8n en el chat. Contacto y WhatsApp mantienen su integración actual.
+- Al cancelar se borra el evento de Calendar; al reagendar se borra el anterior y se crea el nuevo, con correo actualizado.
 
 ## 📚 Archivos de Configuración Adicionales
 
