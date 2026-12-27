@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { NextResponse } from "next/server"
 import { Types } from "mongoose"
 import { z } from "zod"
@@ -15,14 +16,12 @@ import { DEMO_BOOKABLE_TIME_SLOTS } from "@/lib/demo-schedule"
 import { detectChatIntents, wantsRoiCalculator } from "@/lib/chat-intents"
 import {
   chatAssistantRequestSchema,
-  chatAssistantResponseSchema,
   type ChatHistoryMessage,
   type ChatLocale,
   type ChatSlot,
   type ChatState,
-  type N8nChatWebhookPayload,
 } from "@/lib/chat-contract"
-import { callN8nChatWebhook, isN8nChatConfigured } from "@/lib/n8n-integration"
+import { generateMokaReply } from "@/lib/moka-ai"
 import { buildBookingRange, formatBookingDate } from "@/lib/booking-date"
 
 const schema = chatAssistantRequestSchema
@@ -317,23 +316,6 @@ function compactHistoryAndSummary(
   return { history: recent, summary: nextSummary }
 }
 
-const CHAT_SYSTEM_PROMPT = [
-  "Eres Moka, la asistente comercial de Clinvetia para clínicas veterinarias.",
-  "Tu objetivo es responder bien, sonar humana y mover la conversación hacia una demo o consultoría cuando encaje.",
-  "Si detectas interés claro, dolor operativo o una pregunta sobre capacidades, ofrece una demo de forma natural en el mismo mensaje o en el siguiente.",
-  "No esperes demasiado para proponer ver el caso aplicado a la clínica si ya hay contexto suficiente.",
-  "Si el usuario pregunta por la calculadora ROI, explícale de forma simple qué datos usa, qué estima y para qué sirve antes o después de abrirla según encaje.",
-  "No eres un chatbot genérico ni hablas como una consultora corporativa.",
-  "No menciones IA, herramientas, APIs, prompts ni procesos internos.",
-  "Habla de forma cercana, comercial, breve y segura.",
-  "Normalmente usa 1 a 3 frases y una sola pregunta por mensaje.",
-  "Responde primero a la duda real del usuario antes de empujar el siguiente paso.",
-  "Si el usuario solo saluda, saluda de forma natural y haz una pregunta suave.",
-  "Valida la fricción del usuario antes de redirigir y usa lo que dijo como contexto.",
-  "Si hay objeción, responde con empatía y vuelve a abrir con curiosidad o un ejemplo práctico.",
-  "Evita frases robóticas: 'Excelente pregunta', 'No entendí tu mensaje', 'Te explico', 'Interesante. Me dices...'.",
-  "No inventes precios ni promesas no confirmadas.",
-].join(" ")
 
 function buildConversationContext(params: {
   userMessage: string
@@ -375,106 +357,7 @@ async function generateConversationalReply(params: {
   chatSummary?: string | null
   history: ChatHistoryMessage[]
 }) {
-  const geminiApiKey = process.env.GEMINI_API_KEY
-  const geminiPreferredModel = process.env.GEMINI_MODEL || "gemini-2.5-flash"
-  const geminiModels = Array.from(new Set([geminiPreferredModel, "gemini-2.0-flash", "gemini-2.0-flash-lite"]))
-  const contextualInput = buildConversationContext(params)
-
-  for (const model of geminiModels) {
-    if (!geminiApiKey) break
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: CHAT_SYSTEM_PROMPT }],
-            },
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: contextualInput }],
-              },
-            ],
-            generationConfig: {
-              temperature: 0.8,
-              maxOutputTokens: 220,
-            },
-          }),
-          cache: "no-store",
-        },
-      )
-      if (!res.ok) {
-        continue
-      }
-      const data = (await res.json()) as {
-        candidates?: Array<{
-          content?: {
-            parts?: Array<{ text?: string }>
-          }
-        }>
-      }
-      const text = data.candidates
-        ?.map((candidate) => candidate.content?.parts?.map((part) => part.text || "").join("\n") || "")
-        .join("\n")
-        .trim()
-      if (text && text.length >= 40) return { text, provider: "gemini" as const }
-    } catch {
-      continue
-    }
-  }
-
-  const openaiApiKey = process.env.OPENAI_API_KEY
-  const openaiPreferredModel = process.env.OPENAI_MODEL || "gpt-4.1-mini"
-  const openaiModels = Array.from(new Set([openaiPreferredModel, "gpt-4o-mini", "gpt-4.1-mini"]))
-
-  for (const model of openaiModels) {
-    if (!openaiApiKey) break
-    try {
-      const res = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${openaiApiKey}`,
-        },
-        body: JSON.stringify({
-          model,
-          input: [
-            { role: "system", content: CHAT_SYSTEM_PROMPT },
-            { role: "user", content: contextualInput },
-          ],
-          max_output_tokens: 220,
-        }),
-        cache: "no-store",
-      })
-      if (!res.ok) {
-        continue
-      }
-      const data = (await res.json()) as {
-        output_text?: string
-        output?: Array<{
-          content?: Array<{ type?: string; text?: string }>
-        }>
-      }
-      const fromOutputText = data.output_text?.trim()
-      if (fromOutputText) return { text: fromOutputText, provider: "openai" as const }
-      const fromBlocks = data.output
-        ?.flatMap((item) => item.content || [])
-        .filter((part) => part?.type === "output_text" || part?.type === "text")
-        .map((part) => part?.text || "")
-        .join("\n")
-        .trim()
-      if (fromBlocks) return { text: fromBlocks, provider: "openai" as const }
-    } catch {
-      continue
-    }
-  }
-
-  return null
+  return generateMokaReply(buildConversationContext(params))
 }
 
 function formatDateLabel(date: Date, time: string, locale: ChatLocale = "es") {
@@ -757,62 +640,33 @@ async function findRescheduleTarget(params: {
   return null
 }
 
+const chatBuckets = new Map<string, { count: number; resetAt: number }>()
+
+function chatRateLimited(req: Request): boolean {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
+  const key = createHash("sha256").update(ip).digest("hex")
+  const now = Date.now()
+  const bucket = chatBuckets.get(key)
+  if (!bucket || bucket.resetAt < now) {
+    chatBuckets.set(key, { count: 1, resetAt: now + 5 * 60_000 })
+    if (chatBuckets.size > 5000) chatBuckets.clear()
+    return false
+  }
+  bucket.count += 1
+  return bucket.count > 30
+}
+
 export async function POST(req: Request) {
   try {
+    if (chatRateLimited(req)) {
+      return NextResponse.json(
+        { error: "Moka está recibiendo muchos mensajes. Espera un momento y vuelve a intentarlo." },
+        { status: 429 },
+      )
+    }
     const body = await req.json()
     const parsed = schema.parse(body)
     const locale: ChatLocale = parsed.locale === "en" ? "en" : "es"
-    const bypassHeader = req.headers.get("x-clinvetia-chat-bypass-n8n")?.trim()
-    const canBypassN8n = Boolean(
-      bypassHeader &&
-        process.env.N8N_CHAT_WEBHOOK_SECRET &&
-        bypassHeader === process.env.N8N_CHAT_WEBHOOK_SECRET,
-    )
-
-    if (!canBypassN8n && isN8nChatConfigured()) {
-      const payload: N8nChatWebhookPayload = {
-        event: "chat.message",
-        channel: "web",
-        source: "website-chatbot",
-        requestId: crypto.randomUUID(),
-        sentAt: new Date().toISOString(),
-        message: parsed.message,
-        locale,
-        history: parsed.history ?? [],
-        state: parsed.state,
-        sessionToken: typeof parsed.sessionToken === "string" && parsed.sessionToken.trim().length > 0 ? parsed.sessionToken.trim() : null,
-        bookingToken: typeof parsed.bookingToken === "string" && parsed.bookingToken.trim().length > 0 ? parsed.bookingToken.trim() : null,
-        pathname: typeof parsed.pathname === "string" && parsed.pathname.trim().length > 0 ? parsed.pathname.trim() : null,
-        pageUrl: typeof parsed.pageUrl === "string" && parsed.pageUrl.trim().length > 0 ? parsed.pageUrl.trim() : null,
-      }
-
-      const n8nResult = await callN8nChatWebhook(payload)
-
-      if (n8nResult?.ok && n8nResult.data) {
-        const externalResponse = chatAssistantResponseSchema.safeParse(n8nResult.data)
-        if (externalResponse.success) {
-          console.info("N8N chat webhook accepted", {
-            requestId: payload.requestId,
-            status: n8nResult.status,
-          })
-          return NextResponse.json(externalResponse.data)
-        }
-
-        console.error("N8N chat webhook returned invalid payload", {
-          requestId: payload.requestId,
-          status: n8nResult.status,
-          data: n8nResult.data,
-        })
-      } else if (n8nResult) {
-        console.error("N8N chat webhook failed", {
-          requestId: payload.requestId,
-          status: n8nResult.status,
-          error: n8nResult.error,
-          data: n8nResult.data,
-        })
-      }
-    }
-
     await dbConnect()
 
     const t = (es: string, en: string) => (locale === "en" ? en : es)
