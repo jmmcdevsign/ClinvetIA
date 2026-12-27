@@ -17,7 +17,7 @@ import {
   type ChatSlot,
   type ChatState,
 } from "@/lib/chat-contract"
-import { generateMokaReply } from "@/lib/moka-ai"
+import { generateMokaReply, mokaGuardrailReply } from "@/lib/moka-ai"
 import {
   createMokaBooking,
   sendBookingSummaryEmailFromChat,
@@ -582,6 +582,8 @@ export async function POST(req: Request) {
       })
     }
 
+    const guardrail = !wantsCancel && !wantsReschedule ? mokaGuardrailReply(message, locale) : null
+    if (guardrail) return respond({ reply: guardrail, state: { ...current, step: current.step === "await_more_help" ? "await_more_help" : "idle", objectionAttempts: 0 } })
     if (current.step === "idle" && /\b(clinvetia|clinvetia\.com|que es clinvetia|quien sois|quienes sois|what is clinvetia|who are you)\b/i.test(lower)) {
       return respond({
         reply: t(
@@ -1499,7 +1501,7 @@ export async function POST(req: Request) {
                 `Listo, tu nueva cita ${nextBooking.id} quedó reagendada para ${current.selectedSlot.label}. ¿Necesitas algo más?`,
                 `Done, your new booking ${nextBooking.id} was rescheduled to ${current.selectedSlot.label}. Do you need anything else?`,
               ),
-          state: { intent: "none", step: "await_more_help", objectionAttempts: 0 },
+          state: { intent: "none", step: "await_more_help", objectionAttempts: 0, targetBookingId: nextBooking.id, targetBookingToken: nextBooking.accessToken, email: current.email, phone: current.phone },
           booking: {
             bookingId: nextBooking.id,
             accessToken: nextBooking.accessToken,
@@ -1557,7 +1559,7 @@ export async function POST(req: Request) {
               `Listo, tu demo quedó reservada para ${current.selectedSlot.label}. Tu ID de cita es ${created.booking.id}. El correo de confirmación no salió; guárdate el ID y escríbenos si no te llega.`,
               `Done, your demo is booked for ${current.selectedSlot.label}. Your booking ID is ${created.booking.id}. The confirmation email did not go out; keep the ID and write to us if it does not arrive.`,
             ),
-        state: { intent: "none", step: "await_more_help", objectionAttempts: 0 },
+        state: { intent: "none", step: "await_more_help", objectionAttempts: 0, targetBookingId: created.booking.id, targetBookingToken: created.booking.accessToken, email: current.email, phone: current.phone },
         booking: {
           bookingId: created.booking.id,
           accessToken: created.booking.accessToken,
@@ -1568,7 +1570,7 @@ export async function POST(req: Request) {
       })
     }
 
-    if (current.step === "await_more_help") {
+    if (current.step === "await_more_help" && !wantsCancel && !wantsReschedule && !wantsBooking) {
       if (isNegative(lower)) {
         return respond({
           reply: t(
