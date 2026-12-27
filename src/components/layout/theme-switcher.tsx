@@ -26,7 +26,7 @@ export function ThemeSwitcher() {
     setMounted(true)
   }, [])
 
-  const current = THEMES.find((t) => t.value === theme) ?? THEMES[0]
+  const current = THEMES.find((t) => t.value === theme) ?? THEMES[2]
   const CurrentIcon = current.icon
 
   return (

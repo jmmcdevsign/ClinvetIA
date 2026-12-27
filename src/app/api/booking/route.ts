@@ -12,6 +12,7 @@ import { appendBookingEmailEvent } from "@/lib/booking-communication"
 import { leadSummaryEmail } from "@/lib/emails"
 import { buildICS } from "@/lib/ics"
 import { rescheduleExistingBooking } from "@/lib/booking-reschedule"
+import { hasCompleteRoi } from "@/lib/roi"
 import {
   buildBookingDateTime,
   buildBookingRange,
@@ -137,6 +138,23 @@ export async function POST(req: Request) {
     }
 
     await dbConnect()
+
+    // Sin ROI completo no se crea ninguna cita nueva.
+    const roiSession = parsed.sessionToken
+      ? await Session.findOne({ token: parsed.sessionToken }).select("roi").lean()
+      : null
+    const roiContact = parsed.sessionToken
+      ? await Contact.findOne({ sessionToken: parsed.sessionToken }).select("roi").lean()
+      : null
+    if (!hasCompleteRoi(roiSession as never) && !hasCompleteRoi(roiContact as never)) {
+      return NextResponse.json(
+        {
+          error: "Antes de reservar, completa tu cálculo ROI.",
+          code: "roi_required",
+        },
+        { status: 403 }
+      )
+    }
 
     const existingContact = parsed.sessionToken
       ? await Contact.findOne({ sessionToken: parsed.sessionToken }).select("_id").lean()

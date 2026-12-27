@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { NextResponse } from "next/server"
 import { Types } from "mongoose"
 import { z } from "zod"
@@ -5,25 +6,24 @@ import { dbConnect } from "@/lib/db"
 import { Booking } from "@/models/Booking"
 import { Session } from "@/models/Session"
 import { Contact } from "@/models/Contact"
-import { sendBrevoEmail } from "@/lib/brevo"
-import { leadSummaryEmail } from "@/lib/emails"
-import { buildICS } from "@/lib/ics"
-import { appendBookingEmailEvent, ensureBookingGoogleMeetLink } from "@/lib/booking-communication"
 import { rescheduleExistingBooking } from "@/lib/booking-reschedule"
 import { clearRoiForBookingContext } from "@/lib/roi-cleanup"
 import { DEMO_BOOKABLE_TIME_SLOTS } from "@/lib/demo-schedule"
 import { detectChatIntents, wantsRoiCalculator } from "@/lib/chat-intents"
 import {
   chatAssistantRequestSchema,
-  chatAssistantResponseSchema,
   type ChatHistoryMessage,
   type ChatLocale,
   type ChatSlot,
   type ChatState,
-  type N8nChatWebhookPayload,
 } from "@/lib/chat-contract"
-import { callN8nChatWebhook, isN8nChatConfigured } from "@/lib/n8n-integration"
-import { buildBookingRange, formatBookingDate } from "@/lib/booking-date"
+import { generateMokaReply } from "@/lib/moka-ai"
+import {
+  createMokaBooking,
+  sendBookingSummaryEmailFromChat,
+} from "@/lib/moka-booking"
+import { hasCompleteRoi } from "@/lib/roi"
+import { deleteBookingFromGoogleCalendar, syncBookingToGoogleCalendar } from "@/lib/google-calendar"
 
 const schema = chatAssistantRequestSchema
 
@@ -317,23 +317,6 @@ function compactHistoryAndSummary(
   return { history: recent, summary: nextSummary }
 }
 
-const CHAT_SYSTEM_PROMPT = [
-  "Eres Moka, la asistente comercial de Clinvetia para clínicas veterinarias.",
-  "Tu objetivo es responder bien, sonar humana y mover la conversación hacia una demo o consultoría cuando encaje.",
-  "Si detectas interés claro, dolor operativo o una pregunta sobre capacidades, ofrece una demo de forma natural en el mismo mensaje o en el siguiente.",
-  "No esperes demasiado para proponer ver el caso aplicado a la clínica si ya hay contexto suficiente.",
-  "Si el usuario pregunta por la calculadora ROI, explícale de forma simple qué datos usa, qué estima y para qué sirve antes o después de abrirla según encaje.",
-  "No eres un chatbot genérico ni hablas como una consultora corporativa.",
-  "No menciones IA, herramientas, APIs, prompts ni procesos internos.",
-  "Habla de forma cercana, comercial, breve y segura.",
-  "Normalmente usa 1 a 3 frases y una sola pregunta por mensaje.",
-  "Responde primero a la duda real del usuario antes de empujar el siguiente paso.",
-  "Si el usuario solo saluda, saluda de forma natural y haz una pregunta suave.",
-  "Valida la fricción del usuario antes de redirigir y usa lo que dijo como contexto.",
-  "Si hay objeción, responde con empatía y vuelve a abrir con curiosidad o un ejemplo práctico.",
-  "Evita frases robóticas: 'Excelente pregunta', 'No entendí tu mensaje', 'Te explico', 'Interesante. Me dices...'.",
-  "No inventes precios ni promesas no confirmadas.",
-].join(" ")
 
 function buildConversationContext(params: {
   userMessage: string
@@ -375,106 +358,7 @@ async function generateConversationalReply(params: {
   chatSummary?: string | null
   history: ChatHistoryMessage[]
 }) {
-  const geminiApiKey = process.env.GEMINI_API_KEY
-  const geminiPreferredModel = process.env.GEMINI_MODEL || "gemini-2.5-flash"
-  const geminiModels = Array.from(new Set([geminiPreferredModel, "gemini-2.0-flash", "gemini-2.0-flash-lite"]))
-  const contextualInput = buildConversationContext(params)
-
-  for (const model of geminiModels) {
-    if (!geminiApiKey) break
-    try {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: CHAT_SYSTEM_PROMPT }],
-            },
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: contextualInput }],
-              },
-            ],
-            generationConfig: {
-              temperature: 0.8,
-              maxOutputTokens: 220,
-            },
-          }),
-          cache: "no-store",
-        },
-      )
-      if (!res.ok) {
-        continue
-      }
-      const data = (await res.json()) as {
-        candidates?: Array<{
-          content?: {
-            parts?: Array<{ text?: string }>
-          }
-        }>
-      }
-      const text = data.candidates
-        ?.map((candidate) => candidate.content?.parts?.map((part) => part.text || "").join("\n") || "")
-        .join("\n")
-        .trim()
-      if (text && text.length >= 40) return { text, provider: "gemini" as const }
-    } catch {
-      continue
-    }
-  }
-
-  const openaiApiKey = process.env.OPENAI_API_KEY
-  const openaiPreferredModel = process.env.OPENAI_MODEL || "gpt-4.1-mini"
-  const openaiModels = Array.from(new Set([openaiPreferredModel, "gpt-4o-mini", "gpt-4.1-mini"]))
-
-  for (const model of openaiModels) {
-    if (!openaiApiKey) break
-    try {
-      const res = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${openaiApiKey}`,
-        },
-        body: JSON.stringify({
-          model,
-          input: [
-            { role: "system", content: CHAT_SYSTEM_PROMPT },
-            { role: "user", content: contextualInput },
-          ],
-          max_output_tokens: 220,
-        }),
-        cache: "no-store",
-      })
-      if (!res.ok) {
-        continue
-      }
-      const data = (await res.json()) as {
-        output_text?: string
-        output?: Array<{
-          content?: Array<{ type?: string; text?: string }>
-        }>
-      }
-      const fromOutputText = data.output_text?.trim()
-      if (fromOutputText) return { text: fromOutputText, provider: "openai" as const }
-      const fromBlocks = data.output
-        ?.flatMap((item) => item.content || [])
-        .filter((part) => part?.type === "output_text" || part?.type === "text")
-        .map((part) => part?.text || "")
-        .join("\n")
-        .trim()
-      if (fromBlocks) return { text: fromBlocks, provider: "openai" as const }
-    } catch {
-      continue
-    }
-  }
-
-  return null
+  return generateMokaReply(buildConversationContext(params))
 }
 
 function formatDateLabel(date: Date, time: string, locale: ChatLocale = "es") {
@@ -506,22 +390,6 @@ async function findActiveBooking(params: { sessionToken?: string | null; booking
   return null
 }
 
-function hasCompleteRoi(session: {
-  roi?: {
-    monthlyPatients?: number | null
-    averageTicket?: number | null
-    conversionLoss?: number | null
-    roi?: number | null
-  } | null
-} | null) {
-  if (!session?.roi) return false
-  return (
-    typeof session.roi.monthlyPatients === "number" &&
-    typeof session.roi.averageTicket === "number" &&
-    typeof session.roi.conversionLoss === "number" &&
-    typeof session.roi.roi === "number"
-  )
-}
 
 async function buildSlots(limit = 3, locale: ChatLocale = "es") {
   const results: ChatSlot[] = []
@@ -558,157 +426,6 @@ async function buildSlots(limit = 3, locale: ChatLocale = "es") {
     }
   }
   return results
-}
-
-function buildLeadNameFromEmail(email: string) {
-  const local = email.split("@")[0] || "Cliente"
-  const sanitized = local.replace(/[._-]+/g, " ").trim()
-  return sanitized.length > 1 ? sanitized[0].toUpperCase() + sanitized.slice(1) : "Cliente"
-}
-
-async function upsertContactForChat(params: {
-  bookingId: string
-  sessionToken?: string | null
-  email: string
-  phone: string
-  roi?: {
-    monthlyPatients?: number | null
-    averageTicket?: number | null
-    conversionLoss?: number | null
-    roi?: number | null
-  } | null
-}) {
-  const nombre = buildLeadNameFromEmail(params.email)
-  const payload = {
-    nombre,
-    email: params.email,
-    telefono: params.phone,
-    clinica: "Pendiente de completar",
-    mensaje: "Reserva creada desde chat asistido",
-    bookingId: params.bookingId,
-    sessionToken: params.sessionToken ?? null,
-    roi: params.roi ?? {},
-  }
-
-  const existingRaw = await Contact.findOne({ bookingId: params.bookingId }).select("_id").lean<{ _id: unknown } | null>()
-  const existing = Array.isArray(existingRaw) ? existingRaw[0] : existingRaw
-  if (existing?._id) {
-    await Contact.updateOne({ _id: existing._id }, { $set: payload })
-    return
-  }
-  await Contact.create(payload)
-}
-
-async function sendBookingSummaryEmailFromChat(params: {
-  bookingId: string
-  date: Date
-  time: string
-  duration: number
-  email: string
-  phone: string
-  operatorEmail?: string | null
-  subject?: string
-  emailEventCategory?: string
-  emailMessage?: string
-  sessionToken?: string | null
-  roi?: {
-    monthlyPatients?: number | null
-    averageTicket?: number | null
-    conversionLoss?: number | null
-    roi?: number | null
-  } | null
-}) {
-  const supportEmail = process.env.BREVO_REPLY_TO || "info@clinvetia.com"
-  const brandName = "Clinvetia"
-  const name = buildLeadNameFromEmail(params.email)
-  const dateLabel = formatBookingDate(params.date, "es-ES", { weekday: "long", day: "numeric", month: "long" })
-  const meetingLink = await ensureBookingGoogleMeetLink(params.bookingId)
-  const { start, end } = buildBookingRange(params.date, params.time, params.duration)
-  const ics = buildICS({
-    uid: params.bookingId,
-    start,
-    end,
-    summary: "Demo Clinvetia",
-    description: `Demo personalizada con Clinvetia. Enlace Google Meet: ${meetingLink}`,
-    location: meetingLink,
-    url: meetingLink,
-    timeZone: "Europe/Madrid",
-    organizerEmail: supportEmail,
-    attendeeEmail: params.email,
-  })
-
-  await upsertContactForChat({
-    bookingId: params.bookingId,
-    sessionToken: params.sessionToken ?? null,
-    email: params.email,
-    phone: params.phone,
-    roi: params.roi ?? null,
-  })
-
-  const subject = params.subject || "Tu cita está confirmada"
-  const roiForEmail = params.roi
-    ? {
-        monthlyPatients: params.roi.monthlyPatients ?? undefined,
-        averageTicket: params.roi.averageTicket ?? undefined,
-        conversionLoss: params.roi.conversionLoss ?? undefined,
-        roi: params.roi.roi ?? undefined,
-      }
-    : null
-  const message = params.emailMessage || "Reserva creada desde chat asistido"
-  const htmlContent = leadSummaryEmail({
-    brandName,
-    nombre: name,
-    email: params.email,
-    telefono: params.phone,
-    clinica: "Pendiente de completar",
-    mensaje: message,
-    supportEmail,
-    booking: {
-      dateLabel,
-      timeLabel: params.time,
-      duration: params.duration,
-      meetingLink,
-    },
-    roi: roiForEmail,
-  })
-
-  const deliveryTargets = Array.from(
-    new Set(
-      [params.email, supportEmail, params.operatorEmail].filter(
-        (value): value is string => Boolean(value)
-      )
-    )
-  )
-  let allDelivered = true
-  for (const target of deliveryTargets) {
-    const emailResult = await sendBrevoEmail({
-      to: [{ email: target, name: target === params.email ? name : brandName }],
-      subject,
-      htmlContent,
-      attachments: [{
-        name: "clinvetia-cita.ics",
-        content: Buffer.from(ics).toString("base64"),
-        contentType: "text/calendar",
-      }],
-      replyTo: { email: supportEmail },
-    })
-
-    allDelivered &&= emailResult.ok
-
-    await appendBookingEmailEvent({
-      bookingId: params.bookingId,
-      category: params.emailEventCategory || "customer_summary",
-      subject,
-      intendedRecipient: params.email ?? null,
-      deliveredTo: target,
-      status: emailResult.ok ? "sent" : "failed",
-      error: emailResult.ok ? null : emailResult.error ?? "Email delivery failed",
-      message,
-      googleMeetLink: meetingLink,
-    })
-  }
-
-  return allDelivered
 }
 
 async function findRescheduleTarget(params: {
@@ -757,62 +474,33 @@ async function findRescheduleTarget(params: {
   return null
 }
 
+const chatBuckets = new Map<string, { count: number; resetAt: number }>()
+
+function chatRateLimited(req: Request): boolean {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
+  const key = createHash("sha256").update(ip).digest("hex")
+  const now = Date.now()
+  const bucket = chatBuckets.get(key)
+  if (!bucket || bucket.resetAt < now) {
+    chatBuckets.set(key, { count: 1, resetAt: now + 5 * 60_000 })
+    if (chatBuckets.size > 5000) chatBuckets.clear()
+    return false
+  }
+  bucket.count += 1
+  return bucket.count > 30
+}
+
 export async function POST(req: Request) {
   try {
+    if (chatRateLimited(req)) {
+      return NextResponse.json(
+        { error: "Moka está recibiendo muchos mensajes. Espera un momento y vuelve a intentarlo." },
+        { status: 429 },
+      )
+    }
     const body = await req.json()
     const parsed = schema.parse(body)
     const locale: ChatLocale = parsed.locale === "en" ? "en" : "es"
-    const bypassHeader = req.headers.get("x-clinvetia-chat-bypass-n8n")?.trim()
-    const canBypassN8n = Boolean(
-      bypassHeader &&
-        process.env.N8N_CHAT_WEBHOOK_SECRET &&
-        bypassHeader === process.env.N8N_CHAT_WEBHOOK_SECRET,
-    )
-
-    if (!canBypassN8n && isN8nChatConfigured()) {
-      const payload: N8nChatWebhookPayload = {
-        event: "chat.message",
-        channel: "web",
-        source: "website-chatbot",
-        requestId: crypto.randomUUID(),
-        sentAt: new Date().toISOString(),
-        message: parsed.message,
-        locale,
-        history: parsed.history ?? [],
-        state: parsed.state,
-        sessionToken: typeof parsed.sessionToken === "string" && parsed.sessionToken.trim().length > 0 ? parsed.sessionToken.trim() : null,
-        bookingToken: typeof parsed.bookingToken === "string" && parsed.bookingToken.trim().length > 0 ? parsed.bookingToken.trim() : null,
-        pathname: typeof parsed.pathname === "string" && parsed.pathname.trim().length > 0 ? parsed.pathname.trim() : null,
-        pageUrl: typeof parsed.pageUrl === "string" && parsed.pageUrl.trim().length > 0 ? parsed.pageUrl.trim() : null,
-      }
-
-      const n8nResult = await callN8nChatWebhook(payload)
-
-      if (n8nResult?.ok && n8nResult.data) {
-        const externalResponse = chatAssistantResponseSchema.safeParse(n8nResult.data)
-        if (externalResponse.success) {
-          console.info("N8N chat webhook accepted", {
-            requestId: payload.requestId,
-            status: n8nResult.status,
-          })
-          return NextResponse.json(externalResponse.data)
-        }
-
-        console.error("N8N chat webhook returned invalid payload", {
-          requestId: payload.requestId,
-          status: n8nResult.status,
-          data: n8nResult.data,
-        })
-      } else if (n8nResult) {
-        console.error("N8N chat webhook failed", {
-          requestId: payload.requestId,
-          status: n8nResult.status,
-          error: n8nResult.error,
-          data: n8nResult.data,
-        })
-      }
-    }
-
     await dbConnect()
 
     const t = (es: string, en: string) => (locale === "en" ? en : es)
@@ -984,6 +672,34 @@ export async function POST(req: Request) {
       })
     }
 
+    if (current.step === "idle" && wantsBooking && !wantsReschedule && !wantsCancel && hasValidRoiSession && !activeBooking) {
+      const slots = await buildSlots(3, locale)
+      if (!slots.length) {
+        return respond({
+          reply: t(
+            "Ahora mismo no tengo huecos disponibles. Prueba en unos minutos.",
+            "I don't have available slots right now. Please try again in a few minutes.",
+          ),
+          state: { intent: "none", step: "idle", objectionAttempts: 0 },
+        })
+      }
+      return respond({
+        reply: t(
+          `Perfecto, con tu ROI hecho te dejo tres huecos para la demo:\n1) ${slots[0].label}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\n¿Cuál te encaja mejor?`,
+          `Perfect, with your ROI done here are three demo slots:\n1) ${slots[0].label}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\nWhich one works best for you?`,
+        ),
+        state: {
+          intent: "book",
+          step: "await_slot",
+          proposedSlots: slots,
+          selectedSlot: null,
+          email: null,
+          phone: null,
+          objectionAttempts: 0,
+        },
+      })
+    }
+
     if (current.intent === "book" && current.step !== "idle" && !hasValidRoiSession) {
       return respond({
         reply: t(
@@ -992,16 +708,6 @@ export async function POST(req: Request) {
         ),
         openRoiCalculator: true,
         state: { intent: "none", step: "idle" },
-      })
-    }
-
-    if (current.intent === "book" && current.step !== "idle") {
-      return respond({
-        reply: t(
-          "Para reservar una cita nueva necesitamos tus datos de contacto completos. Haz la reserva desde la web y yo me encargo de reagendar o cancelar cuando lo necesites.",
-          "To book a new appointment we need your full contact details. Please book through the website and I can handle rescheduling or cancellation whenever you need.",
-        ),
-        state: { intent: "none", step: "idle", objectionAttempts: 0 },
       })
     }
 
@@ -1041,13 +747,32 @@ export async function POST(req: Request) {
     }
 
     if (current.step === "idle" && current.leadContext === "__demo_offer__" && (isAffirmative(lower) || wantsNewBooking(lower) || (wantsBooking && !wantsReschedule && !wantsCancel))) {
+      if (!hasValidRoiSession) {
+        return respond({
+          reply: t(
+            "Perfecto. Antes de enseñarte horarios, hagamos tu cálculo ROI para orientar mejor la demo. Te abro la calculadora.",
+            "Perfect. Before I show you the time slots, let's do your ROI calculation so we can tailor the demo better. I'll open the calculator.",
+          ),
+          openRoiCalculator: true,
+          state: { intent: "none", step: "idle", objectionAttempts: 0, qualificationStage: 0, leadContext: null },
+        })
+      }
+      const slots = await buildSlots(3, locale)
       return respond({
         reply: t(
-          "Perfecto. Antes de enseñarte horarios, hagamos tu cálculo ROI para orientar mejor la demo. Te abro la calculadora.",
-          "Perfect. Before I show you the time slots, let's do your ROI calculation so we can tailor the demo better. I'll open the calculator.",
+          `Perfecto. Te dejo tres huecos para la demo:\n1) ${slots[0]?.label || "-"}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\n¿Cuál te encaja mejor?`,
+          `Perfect. Here are three demo slots:\n1) ${slots[0]?.label || "-"}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\nWhich one works best for you?`,
         ),
-        openRoiCalculator: true,
-        state: { intent: "none", step: "idle", objectionAttempts: 0, qualificationStage: 0, leadContext: null },
+        state: {
+          intent: "book",
+          step: "await_slot",
+          proposedSlots: slots,
+          selectedSlot: null,
+          email: null,
+          phone: null,
+          objectionAttempts: 0,
+          leadContext: null,
+        },
       })
     }
 
@@ -1476,6 +1201,9 @@ export async function POST(req: Request) {
           bookingSessionToken: null,
           contactSessionToken: null,
         })
+        await deleteBookingFromGoogleCalendar(
+          (targetBooking as { googleCalendarEventId?: string | null }).googleCalendarEventId,
+        )
         await Booking.updateOne({ _id: targetBooking._id }, { $set: { status: "cancelled" } })
         return respond({
           reply: t(
@@ -1717,6 +1445,31 @@ export async function POST(req: Request) {
           })
         }
         const nextBooking = rescheduled.booking
+        await deleteBookingFromGoogleCalendar(
+          (targetBooking as { googleCalendarEventId?: string | null }).googleCalendarEventId,
+        )
+        const syncedReschedule = await syncBookingToGoogleCalendar({
+          bookingId: nextBooking.id,
+          date: nextBooking.date,
+          time: nextBooking.time,
+          duration: nextBooking.duration,
+          attendeeEmail: current.email || null,
+          operatorEmail: nextBooking.operatorEmail ?? null,
+        })
+        if (syncedReschedule) {
+          await Booking.updateOne(
+            { _id: nextBooking.id },
+            {
+              $set: {
+                googleCalendarEventId: syncedReschedule.eventId,
+                googleCalendarHtmlLink: syncedReschedule.htmlLink,
+                ...(syncedReschedule.googleMeetLink
+                  ? { googleMeetLink: syncedReschedule.googleMeetLink }
+                  : {}),
+              },
+            },
+          )
+        }
         const customerEmail = current.email || null
         const customerPhone = current.phone || null
         let emailDelivered = false
@@ -1757,12 +1510,61 @@ export async function POST(req: Request) {
         })
       }
 
+      if (!hasValidRoiSession) {
+        return respond({
+          reply: t(
+            "Antes de crear la cita necesito tu cálculo ROI. Te abro la calculadora y seguimos desde ahí.",
+            "Before creating the booking I need your ROI calculation. I'll open the calculator and we'll continue from there.",
+          ),
+          openRoiCalculator: true,
+          state: { intent: "none", step: "idle", objectionAttempts: 0 },
+        })
+      }
+      const created = await createMokaBooking({
+        slot: current.selectedSlot,
+        email: current.email || "",
+        phone: current.phone || "",
+        sessionToken: sessionToken ?? null,
+        roi: activeSession?.roi ?? null,
+      })
+      if (!created.ok) {
+        const slots = await buildSlots(3, locale)
+        return respond({
+          reply:
+            created.reason === "roi_required"
+              ? t(
+                  "Antes de crear la cita necesito tu cálculo ROI. Te abro la calculadora.",
+                  "Before creating the booking I need your ROI calculation. I'll open the calculator.",
+                )
+              : t(
+                  "Ese horario se acaba de ocupar. Te dejo tres opciones nuevas.",
+                  "That slot was just taken. Here are three new options.",
+                ),
+          ...(created.reason === "roi_required" ? { openRoiCalculator: true } : {}),
+          state:
+            created.reason === "roi_required"
+              ? { intent: "none", step: "idle", objectionAttempts: 0 }
+              : { ...current, proposedSlots: slots, selectedSlot: null, step: "await_slot" },
+        })
+      }
       return respond({
-        reply: t(
-          "Gracias. Para crear citas nuevas necesitamos cerrar tus datos en el formulario web. Yo me quedo disponible para reagendar o cancelar cualquier cita existente.",
-          "Thanks. To create new bookings we need to complete your details in the web form. I'm available here to reschedule or cancel any existing booking.",
-        ),
-        state: { intent: "none", step: "idle", objectionAttempts: 0 },
+        reply: created.emailDelivered
+          ? t(
+              `Listo, tu demo quedó reservada para ${current.selectedSlot.label}. Te he enviado el correo de confirmación con el enlace y la invitación de calendario. Tu ID de cita es ${created.booking.id}.`,
+              `Done, your demo is booked for ${current.selectedSlot.label}. I sent you the confirmation email with the link and calendar invite. Your booking ID is ${created.booking.id}.`,
+            )
+          : t(
+              `Listo, tu demo quedó reservada para ${current.selectedSlot.label}. Tu ID de cita es ${created.booking.id}. El correo de confirmación no salió; guárdate el ID y escríbenos si no te llega.`,
+              `Done, your demo is booked for ${current.selectedSlot.label}. Your booking ID is ${created.booking.id}. The confirmation email did not go out; keep the ID and write to us if it does not arrive.`,
+            ),
+        state: { intent: "none", step: "await_more_help", objectionAttempts: 0 },
+        booking: {
+          bookingId: created.booking.id,
+          accessToken: created.booking.accessToken,
+          date: created.booking.date.toISOString(),
+          time: created.booking.time,
+          duration: created.booking.duration,
+        },
       })
     }
 
