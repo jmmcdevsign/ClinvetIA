@@ -15,7 +15,7 @@ import { GlassCard } from "@/components/ui/GlassCard"
 import { Icon } from "@/components/ui/icon"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { VideoEmbed } from "@/components/marketing/video-embed"
-import { sortedVideos } from "@/lib/videos"
+import { blogPostPath, sortedVideos } from "@/lib/videos"
 
 const FLOW_STEPS = [
   {
@@ -72,7 +72,7 @@ export default function BlogPage() {
               className="mx-auto mb-6 h-16 w-auto md:h-20"
             />
             <Badge variant="default" className="mb-6">
-              Blog
+              Blog · Casos reales de clínica, paso a paso
             </Badge>
             <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-6xl">
               Clinvetia en vídeo:{" "}
@@ -100,6 +100,14 @@ export default function BlogPage() {
                     {featured.title}
                   </h2>
                   <p className="text-muted-foreground">{featured.description}</p>
+                  <p className="mt-4">
+                    <Link
+                      href={blogPostPath(featured)}
+                      className="font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      Leer el caso completo
+                    </Link>
+                  </p>
                   {featured.topics.length > 0 && (
                     <ul className="mt-4 flex flex-wrap gap-2" aria-label="Temas del vídeo">
                       {featured.topics.map((topic) => (
@@ -199,7 +207,11 @@ export default function BlogPage() {
                         {formatDate(video.publishedAt)}
                         {video.duration ? ` · ${video.duration}` : ""}
                       </p>
-                      <h3 className="mb-2 text-xl font-bold">{video.title}</h3>
+                      <h3 className="mb-2 text-xl font-bold">
+                      <Link href={blogPostPath(video)} className="hover:underline">
+                        {video.title}
+                      </Link>
+                    </h3>
                       <p className="text-sm text-muted-foreground">
                         {video.description}
                       </p>
