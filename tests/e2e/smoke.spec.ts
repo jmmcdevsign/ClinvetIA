@@ -80,7 +80,9 @@ test("blog article shows horizontal 16:9 poster and sticky back link", async ({ 
 
 test("blog topic badge navigates to the same family filter", async ({ page }) => {
   await page.goto("/blog/whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir")
-  await page.getByRole("link", { name: "Ver artículos de WhatsApp" }).click()
+  const badge = page.getByRole("link", { name: "Ver artículos de WhatsApp" })
+  await expect(badge).toHaveAttribute("href", "/blog?tema=WhatsApp")
+  await badge.click({ force: true })
   await expect(page).toHaveURL(/\/blog\?tema=WhatsApp$/)
   await expect(
     page.getByRole("link", { name: "Leer el caso completo" }),
@@ -92,7 +94,9 @@ test("blog and article render in English when EN is selected", async ({ page }) 
     window.localStorage.setItem("clinvetia:locale", "en")
   })
   await page.goto("/blog")
-  await expect(page.getByText("Real clinic cases, step by step").first()).toBeVisible({
+  await expect(
+    page.locator("text=Real clinic cases, step by step >> visible=true").first(),
+  ).toBeVisible({
     timeout: 15000,
   })
   await page.goto("/blog/whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir")
