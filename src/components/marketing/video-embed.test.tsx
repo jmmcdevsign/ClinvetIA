@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { VideoEmbed } from "@/components/marketing/video-embed"
@@ -41,5 +41,38 @@ describe("VideoEmbed", () => {
     const poster = container.querySelector("img")
     expect(poster).toHaveAttribute("src", "/blog/poster-estilo-videos-clinvetia.svg")
     expect(poster?.className).toContain("object-cover")
+  })
+
+  it("loads the YouTube iframe only after pressing play", () => {
+    const { container } = render(
+      <VideoEmbed video={{ ...base, format: "long", youtubeId: "abc123" }} />,
+    )
+    expect(container.querySelector("iframe")).toBeNull()
+    fireEvent.click(screen.getByRole("button", { name: /reproducir vídeo/i }))
+    const iframe = container.querySelector("iframe")
+    expect(iframe?.getAttribute("src")).toContain("youtube-nocookie.com/embed/abc123")
+    expect(iframe?.parentElement?.className).toContain("aspect-video")
+  })
+
+  it("renders a native vertical player with poster for a Short file", () => {
+    const { container } = render(
+      <VideoEmbed
+        video={{ ...base, format: "short", videoUrl: "https://example.com/short.mp4" }}
+      />,
+    )
+    const player = container.querySelector("video")
+    expect(player).toHaveAttribute("data-video-format", "short")
+    expect(player).toHaveAttribute(
+      "poster",
+      "/blog/poster-estilo-videos-clinvetia.svg",
+    )
+    expect(player?.className).toContain("aspect-[9/16]")
+  })
+
+  it("falls back to the logo when the video has no poster", () => {
+    const { container } = render(
+      <VideoEmbed video={{ ...base, poster: undefined, posterVertical: undefined }} />,
+    )
+    expect(container.querySelector("img")?.getAttribute("src")).toContain("logo")
   })
 })
