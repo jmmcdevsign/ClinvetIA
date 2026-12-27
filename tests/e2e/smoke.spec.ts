@@ -27,6 +27,15 @@ test("/contacto renders contact flow", async ({ page }) => {
   await expect(page.locator('input[name="nombre"]').first()).toBeVisible({ timeout: 15000 })
 })
 
+test("/videos renders the long-video section", async ({ page }) => {
+  await page.goto("/videos")
+  await page.waitForLoadState("domcontentloaded")
+
+  await expect(page).toHaveURL(/\/videos$/)
+  await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible({ timeout: 15000 })
+  await expect(page.locator('a[href="/videos"]').first()).toBeVisible({ timeout: 15000 })
+})
+
 test("/admin/estadisticas requires an admin session", async ({ page }) => {
   await page.goto("/admin/estadisticas")
   await expect(page).toHaveURL(/\/admin\/login$/, { timeout: 30000 })

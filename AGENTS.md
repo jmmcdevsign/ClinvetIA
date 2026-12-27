@@ -71,7 +71,7 @@ El estilo no es glassmorphism plano. Es **Liquid Glass**: cada componente se tra
 | **Destructive** | Rojo-Rosa `#f5576c` | Rojo `#ef4444` |
 | **Accent** | Cian-Azul `#00f2fe` | Azul `#3b82f6` |
 
-- **Dark Mode** es el tema principal (`defaultTheme="dark"`) — Primary = Neon Green
+- **Tema por defecto: sistema** (`defaultTheme="system"`, sigue `prefers-color-scheme`); Dark Mode — Primary = Neon Green
 - **Light Mode** disponible como "Light Frost" — Primary = Neon Cyan
 
 ### Sistema de colores (CSS Variables)

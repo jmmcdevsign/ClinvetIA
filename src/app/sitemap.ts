@@ -29,6 +29,7 @@ const routes = [
   { path: "/whatsapp-business-para-veterinarias", lastModified: "2026-03-22", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/seguimiento-postoperatorio-veterinario", lastModified: "2026-03-22", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/recepcion-veterinaria-con-ia", lastModified: "2026-03-21", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/videos", lastModified: "2026-12-27", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/recursos-ia-veterinaria", lastModified: "2026-03-21", changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/privacy", lastModified: "2026-02-01", changeFrequency: "yearly" as const, priority: 0.3 },
   { path: "/terms", lastModified: "2026-02-01", changeFrequency: "yearly" as const, priority: 0.3 },

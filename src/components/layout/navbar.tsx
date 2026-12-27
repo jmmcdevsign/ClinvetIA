@@ -19,6 +19,7 @@ const NAV_LINKS = [
   { href: "/solucion",       label: "Solución"        },
   { href: "/escenarios",     label: "Escenarios"      },
   { href: "/como-funciona",  label: "Cómo funciona"  },
+  { href: "/videos",         label: "Vídeos"         },
   { href: "/contacto",      label: "Contacto"       },
 ] as const
 

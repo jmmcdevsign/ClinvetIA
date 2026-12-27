@@ -5,7 +5,8 @@
  *
  * Wrapper sobre `next-themes` que:
  *  - Aplica la clase `dark` al <html> (Tailwind darkMode: "class").
- *  - Establece "dark" como tema por defecto (modo Neon).
+ *  - Establece "system" como tema por defecto: sigue prefers-color-scheme
+ *    del dispositivo hasta que la persona elija Dark Neon o Light Frost.
  *  - Evita el flash de tema incorrecto (disableTransitionOnChange opcional).
  *
  * Uso en src/app/layout.tsx:
@@ -24,7 +25,7 @@ export function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"          // Aplica class="dark" al <html>
-      defaultTheme="dark"        // Dark Neon como modo predeterminado
+      defaultTheme="system"      // Por defecto, el tema del sistema
       enableSystem={true}        // Respeta prefers-color-scheme si el usuario no eligió
       disableTransitionOnChange  // Evita flash de estilos al cambiar tema
       {...props}
