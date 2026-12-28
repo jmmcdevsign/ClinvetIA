@@ -1,5 +1,19 @@
 import { expect, test } from "@playwright/test"
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem(
+      "cookie_consent",
+      JSON.stringify({
+        scope: "none",
+        necessary: true,
+        analytics: false,
+        marketing: false,
+      }),
+    )
+  })
+})
+
 test("home renders primary marketing actions", async ({ page }) => {
   await page.goto("/")
   await page.waitForLoadState("domcontentloaded")
@@ -70,8 +84,9 @@ test("blog article shows horizontal 16:9 poster and sticky back link", async ({ 
 
   const back = page.getByRole("link", { name: "Volver al blog" })
   await expect(back).toBeVisible()
-  await page.evaluate(() => window.scrollTo(0, 900))
-  await expect(back).toBeInViewport()
+  await page.mouse.move(640, 360)
+  await page.mouse.wheel(0, 900)
+  await expect(back).toBeInViewport({ timeout: 15000 })
   const backdrop = await back.evaluate(
     (el) => getComputedStyle(el).backdropFilter,
   )
@@ -82,7 +97,10 @@ test("blog topic badge navigates to the same family filter", async ({ page }) =>
   await page.goto("/blog/whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir")
   const badge = page.getByRole("link", { name: "Ver artículos de WhatsApp" })
   await expect(badge).toHaveAttribute("href", "/blog?tema=WhatsApp")
-  await badge.click({ force: true })
+  await page.mouse.move(640, 360)
+  await page.mouse.wheel(0, 900)
+  await expect(badge).toBeInViewport({ timeout: 15000 })
+  await badge.click()
   await expect(page).toHaveURL(/\/blog\?tema=WhatsApp$/)
   await expect(
     page.getByRole("link", { name: "Leer el caso completo" }),

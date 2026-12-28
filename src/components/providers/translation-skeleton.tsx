@@ -15,30 +15,29 @@ const TranslationSkeletonContext = createContext<TranslationSkeletonContextValue
 
 export function TranslationSkeletonProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("es")
+  const [localeReady, setLocaleReady] = useState(false)
 
   useEffect(() => {
     const saved = typeof window !== "undefined" ? window.localStorage.getItem(localeStorageKey) : null
     if (saved) {
       setLocaleState(normalizeLocale(saved))
-      return
-    }
-    if (typeof document !== "undefined") {
+    } else if (typeof document !== "undefined") {
       setLocaleState(normalizeLocale(document.documentElement.lang))
-      return
-    }
-    if (typeof navigator !== "undefined") {
+    } else if (typeof navigator !== "undefined") {
       setLocaleState(normalizeLocale(navigator.language))
     }
+    setLocaleReady(true)
   }, [])
 
   useEffect(() => {
+    if (!localeReady) return
     if (typeof document !== "undefined") {
       document.documentElement.lang = locale
     }
     if (typeof window !== "undefined") {
       window.localStorage.setItem(localeStorageKey, locale)
     }
-  }, [locale])
+  }, [locale, localeReady])
 
   const setLocale = useCallback((nextLocale: Locale) => {
     setLocaleState(nextLocale)
