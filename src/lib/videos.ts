@@ -7,6 +7,9 @@
  * YouTube) y aparecerá automáticamente en la página, del más reciente al
  * más antiguo. No inventes fechas ni duraciones: usa las reales del vídeo.
  */
+/** Vídeo largo horizontal 16:9 o Short vertical 9:16. */
+export type VideoFormat = "long" | "short"
+
 export interface ClinvetiaVideo {
   slug: string
   title: string
@@ -20,8 +23,15 @@ export interface ClinvetiaVideo {
   /** URL directa del archivo de vídeo, si no está en YouTube. */
   videoUrl?: string
   topics: readonly string[]
-  /** Imagen póster del vídeo, si tiene una propia. */
+  /**
+   * Formato del vídeo: "long" horizontal 16:9 (por defecto) o "short"
+   * vertical 9:16. Si falta, se infiere de una URL /shorts/.
+   */
+  format?: VideoFormat
+  /** Póster en la orientación del formato (16:9 largo, 9:16 Short). */
   poster?: string
+  /** Póster vertical 9:16, para reutilizar la pieza como Short. */
+  posterVertical?: string
   /** Párrafos del artículo del blog. */
   body?: readonly string[]
 }
@@ -34,7 +44,9 @@ export const clinvetiaVideos: readonly ClinvetiaVideo[] = [
       "Cómo Clinvetia atiende por WhatsApp fuera de horario, clasifica la urgencia veterinaria y cierra la cita sin cargar a recepción.",
     publishedAt: "2026-12-27",
     topics: ["WhatsApp", "Urgencias", "Triaje", "Agenda"],
-    poster: "/blog/poster-estilo-videos-clinvetia.svg",
+    format: "long",
+    poster: "/blog/poster-horizontal-clinvetia.svg",
+    posterVertical: "/blog/poster-estilo-videos-clinvetia.svg",
     body: [
       "Son las 23:00 y una persona dueña escribe a la clínica porque su mascota no quiere comer y tiene la tripa hinchada. Si nadie responde, esa urgencia puede acabar en otra clínica.",
       "Clinvetia entiende la consulta, clasifica la urgencia, verifica la agenda y propone el hueco que encaja. No diagnostica: clasifica y deriva, y la decisión clínica sigue siendo del equipo veterinario.",
@@ -59,4 +71,54 @@ export function videoBySlug(slug: string): ClinvetiaVideo | undefined {
 
 export function blogPostPath(video: ClinvetiaVideo): string {
   return `/blog/${video.slug}`
+}
+
+/** Formato efectivo: el declarado o el inferido de una URL de Shorts. */
+export function videoFormat(video: ClinvetiaVideo): VideoFormat {
+  if (video.format) return video.format
+  const url = video.videoUrl ?? ""
+  return /\/shorts\//.test(url) ? "short" : "long"
+}
+
+/** Póster que toca según la orientación del vídeo. */
+export function videoPoster(video: ClinvetiaVideo): string | undefined {
+  return videoFormat(video) === "short"
+    ? (video.posterVertical ?? video.poster)
+    : video.poster
+}
+
+/** Clases del contenedor: 16:9 a todo el ancho o 9:16 centrado y acotado. */
+export function videoFrameClass(video: ClinvetiaVideo): string {
+  return videoFormat(video) === "short"
+    ? "aspect-[9/16] w-full max-w-[min(100%,26rem)] mx-auto"
+    : "aspect-video w-full"
+}
+
+/** Ruta del blog filtrado por familia/tema (destino de los badges). */
+export function topicPath(topic: string): string {
+  return `/blog?tema=${encodeURIComponent(topic)}`
+}
+
+/** Artículos de la misma familia/tema, del más reciente al más antiguo. */
+export function videosByTopic(
+  topic: string,
+  videos: readonly ClinvetiaVideo[] = clinvetiaVideos,
+): ClinvetiaVideo[] {
+  const wanted = topic.trim().toLocaleLowerCase("es-ES")
+  return sortedVideos(videos).filter((video) =>
+    video.topics.some((t) => t.toLocaleLowerCase("es-ES") === wanted),
+  )
+}
+
+/** Otros artículos que comparten algún tema con este. */
+export function relatedVideos(
+  video: ClinvetiaVideo,
+  videos: readonly ClinvetiaVideo[] = clinvetiaVideos,
+): ClinvetiaVideo[] {
+  const topics = new Set(video.topics.map((t) => t.toLocaleLowerCase("es-ES")))
+  return sortedVideos(videos).filter(
+    (other) =>
+      other.slug !== video.slug &&
+      other.topics.some((t) => topics.has(t.toLocaleLowerCase("es-ES"))),
+  )
 }

@@ -41,7 +41,7 @@ export default function MarketingLayout({
   return (
     <>
       <SmoothScroll />
-      <div className="flex min-h-screen flex-col overflow-x-hidden max-w-full">
+      <div className="flex min-h-screen flex-col overflow-x-clip max-w-full">
         <Navbar />
         <main className="flex-1 pt-16 max-w-full">
           {children}
