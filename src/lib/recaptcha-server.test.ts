@@ -105,7 +105,7 @@ describe("verifyRecaptchaToken with Google Cloud Fraud Defense", () => {
 
     const result = await verifyRecaptchaToken({ token: "t", action: "session_create" })
 
-    expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable" })
+    expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable", configError: true })
   })
 
   it("fails closed when the assessment API errors and no legacy secret exists", async () => {
@@ -113,7 +113,7 @@ describe("verifyRecaptchaToken with Google Cloud Fraud Defense", () => {
 
     const result = await verifyRecaptchaToken({ token: "t", action: "admin_login" })
 
-    expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable" })
+    expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable", configError: true })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 

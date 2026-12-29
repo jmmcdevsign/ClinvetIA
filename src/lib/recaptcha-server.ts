@@ -4,6 +4,7 @@ export type RecaptchaVerifyResult = {
   score?: number
   reasons?: string[]
   assessmentName?: string
+  configError?: boolean
 }
 
 const DEV_BYPASS_TOKEN = "recaptcha-dev-bypass-token"
@@ -47,7 +48,7 @@ async function verifyLegacy(params: {
   const secret = process.env.RECAPTCHA_SECRET_KEY
   if (!secret) {
     if (process.env.NODE_ENV === "production") {
-      return { ok: false, reason: "Missing reCAPTCHA credentials" }
+      return { ok: false, reason: "Missing reCAPTCHA credentials", configError: true }
     }
     return { ok: true, reason: "recaptcha-dev-bypass", score: 1 }
   }
@@ -66,10 +67,10 @@ async function verifyLegacy(params: {
       cache: "no-store",
       signal: AbortSignal.timeout(ASSESSMENT_TIMEOUT_MS),
     })
-    if (!res.ok) return { ok: false, reason: "reCAPTCHA verification unavailable" }
+    if (!res.ok) return { ok: false, reason: "reCAPTCHA verification unavailable", configError: true }
     response = (await res.json()) as RecaptchaLegacyResponse
   } catch {
-    return { ok: false, reason: "reCAPTCHA verification unavailable" }
+    return { ok: false, reason: "reCAPTCHA verification unavailable", configError: true }
   }
 
   if (!response?.success) {
@@ -78,7 +79,7 @@ async function verifyLegacy(params: {
       console.error(
         "reCAPTCHA siteverify returned invalid-keys: RECAPTCHA_SECRET_KEY does not match NEXT_PUBLIC_RECAPTCHA_SITE_KEY",
       )
-      return { ok: false, reason: "reCAPTCHA verification unavailable", score: response?.score }
+      return { ok: false, reason: "reCAPTCHA verification unavailable", score: response?.score, configError: true }
     }
     return {
       ok: false,
@@ -150,7 +151,7 @@ export async function verifyRecaptchaToken(params: {
       if (process.env.RECAPTCHA_SECRET_KEY) {
         return verifyLegacy({ token, action, minScore, ip })
       }
-      return { ok: false, reason: "reCAPTCHA verification unavailable" }
+      return { ok: false, reason: "reCAPTCHA verification unavailable", configError: true }
     }
     response = (await res.json()) as RecaptchaAssessmentResponse
   } catch {
@@ -158,7 +159,7 @@ export async function verifyRecaptchaToken(params: {
     if (process.env.RECAPTCHA_SECRET_KEY) {
       return verifyLegacy({ token, action, minScore, ip })
     }
-    return { ok: false, reason: "reCAPTCHA verification unavailable" }
+    return { ok: false, reason: "reCAPTCHA verification unavailable", configError: true }
   }
 
   const score = response?.riskAnalysis?.score

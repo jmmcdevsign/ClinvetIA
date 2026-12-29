@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto"
+
 import { NextResponse } from "next/server"
 import { z } from "zod"
 import { dbConnect } from "@/lib/db"
@@ -24,6 +26,24 @@ interface SessionLeanView {
   }
 }
 
+const buckets = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT = 20
+const RATE_WINDOW_MS = 10 * 60_000
+
+function rateLimited(req: Request): boolean {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
+  const key = createHash("sha256").update(ip).digest("hex")
+  const now = Date.now()
+  const bucket = buckets.get(key)
+  if (!bucket || bucket.resetAt < now) {
+    buckets.set(key, { count: 1, resetAt: now + RATE_WINDOW_MS })
+    if (buckets.size > 5000) buckets.clear()
+    return false
+  }
+  bucket.count += 1
+  return bucket.count > RATE_LIMIT
+}
+
 const sessionSchema = z.object({
   recaptchaToken: z.string().min(10).optional(),
   roi: z
@@ -40,6 +60,9 @@ export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => ({}))
     const parsed = sessionSchema.parse(body)
+    if (rateLimited(req)) {
+      return NextResponse.json({ error: "Too many requests" }, { status: 429 })
+    }
     if (parsed.recaptchaToken) {
       const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null
       const recaptcha = await verifyRecaptchaToken({
@@ -49,8 +72,11 @@ export async function POST(req: Request) {
         ip,
         userAgent: req.headers.get("user-agent"),
       })
-      if (!recaptcha.ok) {
+      if (!recaptcha.ok && !recaptcha.configError) {
         return NextResponse.json({ error: recaptcha.reason || "reCAPTCHA validation failed" }, { status: 400 })
+      }
+      if (!recaptcha.ok) {
+        console.error("reCAPTCHA misconfigured; allowing ROI session creation under rate limit")
       }
     }
 
