@@ -1472,17 +1472,17 @@ export async function POST(req: Request) {
             },
           )
         }
-        const customerEmail = current.email || null
-        const customerPhone = current.phone || null
+        const customerEmail = current.email || rescheduled.contact?.email || null
+        const customerPhone = current.phone || rescheduled.contact?.telefono || null
         let emailDelivered = false
-        if (customerEmail && customerPhone) {
+        if (customerEmail) {
           emailDelivered = await sendBookingSummaryEmailFromChat({
             bookingId: nextBooking.id,
             date: nextBooking.date,
             time: nextBooking.time,
             duration: nextBooking.duration,
             email: customerEmail,
-            phone: customerPhone,
+            phone: customerPhone || "",
             operatorEmail: nextBooking.operatorEmail ?? null,
             subject: "Tu demo ha sido reagendada",
             emailEventCategory: "booking_rescheduled",
@@ -1501,7 +1501,7 @@ export async function POST(req: Request) {
                 `Listo, tu nueva cita ${nextBooking.id} quedó reagendada para ${current.selectedSlot.label}. ¿Necesitas algo más?`,
                 `Done, your new booking ${nextBooking.id} was rescheduled to ${current.selectedSlot.label}. Do you need anything else?`,
               ),
-          state: { intent: "none", step: "await_more_help", objectionAttempts: 0, targetBookingId: nextBooking.id, targetBookingToken: nextBooking.accessToken, email: current.email, phone: current.phone },
+          state: { intent: "none", step: "await_more_help", objectionAttempts: 0, targetBookingId: nextBooking.id, targetBookingToken: nextBooking.accessToken, email: customerEmail, phone: customerPhone },
           booking: {
             bookingId: nextBooking.id,
             accessToken: nextBooking.accessToken,
