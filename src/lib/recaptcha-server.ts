@@ -130,10 +130,18 @@ export async function verifyRecaptchaToken(params: {
       },
     )
     if (!res.ok) {
+      console.error(`reCAPTCHA Enterprise assessment failed with HTTP ${res.status}`)
+      if (process.env.RECAPTCHA_SECRET_KEY) {
+        return verifyLegacy({ token, action, minScore, ip })
+      }
       return { ok: false, reason: "reCAPTCHA verification unavailable" }
     }
     response = (await res.json()) as RecaptchaAssessmentResponse
   } catch {
+    console.error("reCAPTCHA Enterprise assessment request failed")
+    if (process.env.RECAPTCHA_SECRET_KEY) {
+      return verifyLegacy({ token, action, minScore, ip })
+    }
     return { ok: false, reason: "reCAPTCHA verification unavailable" }
   }
 

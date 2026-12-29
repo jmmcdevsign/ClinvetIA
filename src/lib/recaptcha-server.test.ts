@@ -80,15 +80,26 @@ describe("verifyRecaptchaToken with Google Cloud Fraud Defense", () => {
     ).resolves.toMatchObject({ ok: false, reason: "Low reCAPTCHA score", reasons: ["AUTOMATION"] })
   })
 
-  it("fails closed when the assessment API errors, without legacy downgrade", async () => {
+  it("falls back to legacy siteverify when the assessment API errors", async () => {
     process.env.RECAPTCHA_SECRET_KEY = "legacy-secret"
-    fetchMock.mockResolvedValue(jsonResponse({ error: {} }, false))
+    fetchMock
+      .mockResolvedValueOnce({ ok: false, status: 403, json: async () => ({ error: {} }) })
+      .mockResolvedValueOnce(jsonResponse({ success: true, action: "admin_login", score: 0.9 }))
+
+    const result = await verifyRecaptchaToken({ token: "t", action: "admin_login" })
+
+    expect(result).toMatchObject({ ok: true, score: 0.9 })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock.mock.calls[1][0]).toContain("recaptcha/api/siteverify")
+  })
+
+  it("fails closed when the assessment API errors and no legacy secret exists", async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 403, json: async () => ({ error: {} }) })
 
     const result = await verifyRecaptchaToken({ token: "t", action: "admin_login" })
 
     expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable" })
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    expect(fetchMock.mock.calls[0][0]).not.toContain("siteverify")
   })
 
   it("uses legacy siteverify only when Enterprise is not configured", async () => {
