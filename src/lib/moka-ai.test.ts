@@ -65,7 +65,7 @@ describe("mokaGuardrailReply escenarios",()=>{
   ["garantízame 500 clientes","No garantizamos"],["resultados asegurados?","No garantizamos"],
  ]
  it.each(cases)("%s",(msg,expected)=>{expect(mokaGuardrailReply(msg)).toContain(expected)})
- it("no intercepta conversación normal",()=>{expect(mokaGuardrailReply("quiero una demo para mi clínica")).toBeNull()})
+ it("no intercepta conversación normal",()=>{expect(mokaGuardrailReply("quiero una demo para mi clínica")).toBeNull();expect(mokaGuardrailReply("perdemos citas por WhatsApp por la noche")).toBeNull();expect(mokaGuardrailReply("we lose bookings on WhatsApp at night","en")).toBeNull()})
 })
 
 describe("English",()=>{it.each([["fixed price please","fixed price"],["my dog is vomiting, what medicine","do not diagnose"],["integrate SAP payroll?","do not do that"],["guarantee 500 clients","do not guarantee"]])("%s",(m,e)=>expect(mokaGuardrailReply(m,"en")).toContain(e))})

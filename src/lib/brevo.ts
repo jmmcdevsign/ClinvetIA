@@ -58,7 +58,7 @@ async function sendFallbackEmail(params:{to:{email:string;name?:string}[];subjec
  const resendKey=process.env.RESEND_API_KEY?.trim()
  if(resendKey){
   try{const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${resendKey}`,"Content-Type":"application/json"},body:JSON.stringify({from:`${sender.name} <${process.env.RESEND_FROM_EMAIL||sender.email}>`,to:params.to.map(x=>x.email),subject:params.subject,html:params.htmlContent,reply_to:params.replyTo?.email,attachments:params.attachments?.map(a=>({filename:a.name,content:a.content}))}),signal:AbortSignal.timeout(10_000)})
-  if(r.ok)return{ok:true};return{ok:false,error:`Resend ${r.status}`}}catch(e){return{ok:false,error:e instanceof Error?e.message:"Resend error"}}
+  if(r.ok)return{ok:true};console.error("Resend delivery failed, trying SMTP",{status:r.status})}catch(e){console.error("Resend delivery failed, trying SMTP",{error:e instanceof Error?e.message:"Resend error"})}
  }
  const host=process.env.MAIL_SMTP_HOST||process.env.MAIL_SHARED_SMTP_HOST
  const user=process.env.MAIL_SMTP_USER||process.env.MAIL_SHARED_SMTP_USER
