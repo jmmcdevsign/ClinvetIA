@@ -5,6 +5,26 @@ type BrevoAttachment = {
   contentType?: string
 }
 
+function htmlToText(html: string) {
+  return html
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n\s*\n+/g, "\n\n")
+    .trim()
+}
+
+function recipientDomains(to: { email: string }[]) {
+  return Array.from(new Set(to.map((x) => x.email.split("@")[1]?.toLowerCase()).filter(Boolean)))
+}
+
 export async function sendBrevoEmail(params: {
   to: { email: string; name?: string }[]
   subject: string
@@ -31,6 +51,7 @@ export async function sendBrevoEmail(params: {
     to: params.to,
     subject: params.subject,
     htmlContent: params.htmlContent,
+    textContent: htmlToText(params.htmlContent),
     attachment: params.attachments,
     replyTo: params.replyTo,
   }
@@ -45,8 +66,15 @@ export async function sendBrevoEmail(params: {
         signal: AbortSignal.timeout(10_000),
       })
       if (res.ok) {
-        console.info("Email delivered", { provider: "brevo", recipients: params.to.length })
-        return { ok: true }
+        const data = (await res.json().catch(() => null)) as { messageId?: string } | null
+        console.info("Email delivered", {
+          provider: "brevo",
+          recipients: params.to.length,
+          recipientDomains: recipientDomains(params.to),
+          attachments: params.attachments?.map((a) => a.name) ?? [],
+          messageId: data?.messageId ?? null,
+        })
+        return { ok: true, provider: "brevo", messageId: data?.messageId ?? null }
       }
       lastError = `Brevo ${res.status}: ${(await res.text()).slice(0, 300)}`
       if (res.status < 500 && res.status !== 429) break
@@ -80,6 +108,7 @@ async function sendFallbackEmail(
           to: params.to.map((x) => x.email),
           subject: params.subject,
           html: params.htmlContent,
+          text: htmlToText(params.htmlContent),
           reply_to: params.replyTo?.email,
           attachments: params.attachments?.map((a) => ({
             filename: a.name,
@@ -90,8 +119,14 @@ async function sendFallbackEmail(
         signal: AbortSignal.timeout(10_000),
       })
       if (r.ok) {
-        console.info("Email delivered", { provider: "resend", recipients: params.to.length })
-        return { ok: true }
+        const data = (await r.json().catch(() => null)) as { id?: string } | null
+        console.info("Email delivered", {
+          provider: "resend",
+          recipients: params.to.length,
+          recipientDomains: recipientDomains(params.to),
+          messageId: data?.id ?? null,
+        })
+        return { ok: true, provider: "resend", messageId: data?.id ?? null }
       }
       errors.push(`Resend ${r.status}: ${(await r.text()).slice(0, 200)}`)
     } catch (e) {
@@ -118,6 +153,7 @@ async function sendFallbackEmail(
         to: params.to.map((x) => x.email),
         subject: params.subject,
         html: params.htmlContent,
+        text: htmlToText(params.htmlContent),
         replyTo: params.replyTo?.email,
         attachments: params.attachments?.map((a) => ({
           filename: a.name,
@@ -134,9 +170,11 @@ async function sendFallbackEmail(
         provider: "smtp",
         host,
         recipients: params.to.length,
+        recipientDomains: recipientDomains(params.to),
         attachments: params.attachments?.map((a) => a.name) ?? [],
+        messageId: (info as { messageId?: string })?.messageId ?? null,
       })
-      return { ok: true }
+      return { ok: true, provider: "smtp", messageId: (info as { messageId?: string })?.messageId ?? null }
     } catch (e) {
       errors.push(e instanceof Error ? e.message : "SMTP error")
     }
