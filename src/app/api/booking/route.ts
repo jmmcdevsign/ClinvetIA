@@ -240,6 +240,59 @@ export async function POST(req: Request) {
     booking.googleMeetLink = buildGoogleMeetLink(booking._id.toString())
     await booking.save()
 
+    // Flujo web ROI -> contacto -> demo: el contacto puede existir antes
+    // que la reserva (bookingId null). Al crear la demo hay que vincularlo
+    // y enviar confirmación con .ics al cliente y a info@ (supportEmail).
+    if (parsed.sessionToken) {
+      const contact = await Contact.findOne({ sessionToken: parsed.sessionToken })
+        .sort({ createdAt: -1 })
+        .lean<ContactLeanView | null>()
+      if (contact?.email) {
+        await Contact.updateOne({ _id: contact._id }, { $set: { bookingId: booking._id } })
+        const supportEmail = process.env.BREVO_REPLY_TO || "info@clinvetia.com"
+        const { start, end } = buildBookingRange(booking.date, booking.time, booking.duration)
+        const dateLabel = formatBookingDate(booking.date, "es-ES", { weekday: "long", day: "numeric", month: "long" })
+        const subject = "Tu demo esta confirmada"
+        const htmlContent = leadSummaryEmail({
+          brandName: "Clinvetia",
+          nombre: contact.nombre || "Cliente",
+          email: contact.email,
+          telefono: contact.telefono || "",
+          clinica: contact.clinica || "",
+          mensaje: contact.mensaje || "Reserva de demo desde la web.",
+          supportEmail,
+          booking: { dateLabel, timeLabel: booking.time, duration: booking.duration, meetingLink: booking.googleMeetLink },
+          roi: contact.roi ?? null,
+        })
+        const ics = buildICS({
+          uid: booking._id.toString(), start, end,
+          summary: "Demo Clinvetia",
+          description: `Demo personalizada con Clinvetia. Enlace Google Meet: ${booking.googleMeetLink}`,
+          location: booking.googleMeetLink, url: booking.googleMeetLink,
+          timeZone: "Europe/Madrid", organizerEmail: supportEmail, attendeeEmail: contact.email,
+        })
+        const targets = Array.from(new Set([contact.email, supportEmail].filter(Boolean)))
+        for (const target of targets) {
+          const result = await sendBrevoEmail({
+            to: [{ email: target, name: target === contact.email ? contact.nombre || "Cliente" : "Clinvetia" }],
+            subject: target === contact.email ? subject : "Nuevo lead con reserva demo",
+            htmlContent,
+            attachments: [{ name: "clinvetia-demo.ics", content: Buffer.from(ics).toString("base64"), contentType: "text/calendar" }],
+            replyTo: { email: target === contact.email ? supportEmail : contact.email },
+          })
+          if (!result.ok) console.error("Demo confirmation email failed", { target, error: result.error })
+          await appendBookingEmailEvent({
+            bookingId: booking._id.toString(),
+            category: target === contact.email ? "customer_summary" : "internal_notification",
+            subject, intendedRecipient: contact.email, deliveredTo: target,
+            status: result.ok ? "sent" : "failed", error: result.error ?? null,
+            message: contact.mensaje || "Reserva de demo desde la web.",
+            googleMeetLink: booking.googleMeetLink,
+          })
+        }
+      }
+    }
+
     return NextResponse.json({
       bookingId: booking._id.toString(),
       accessToken,
