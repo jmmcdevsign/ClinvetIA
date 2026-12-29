@@ -44,7 +44,10 @@ export async function sendBrevoEmail(params: {
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(10_000),
       })
-      if (res.ok) return { ok: true }
+      if (res.ok) {
+        console.info("Email delivered", { provider: "brevo", recipients: params.to.length })
+        return { ok: true }
+      }
       lastError = `Brevo ${res.status}: ${(await res.text()).slice(0, 300)}`
       if (res.status < 500 && res.status !== 429) break
     } catch (e) { lastError = e instanceof Error ? e.message : "Brevo network error" }
@@ -86,7 +89,10 @@ async function sendFallbackEmail(
         }),
         signal: AbortSignal.timeout(10_000),
       })
-      if (r.ok) return { ok: true }
+      if (r.ok) {
+        console.info("Email delivered", { provider: "resend", recipients: params.to.length })
+        return { ok: true }
+      }
       errors.push(`Resend ${r.status}: ${(await r.text()).slice(0, 200)}`)
     } catch (e) {
       errors.push(e instanceof Error ? e.message : "Resend error")
@@ -107,7 +113,7 @@ async function sendFallbackEmail(
       const secureEnv = process.env.MAIL_SMTP_SECURE || process.env.MAIL_SHARED_SMTP_SECURE
       const secure = secureEnv ? ["true", "1", "yes"].includes(secureEnv.toLowerCase()) : port === 465
       const tx = nodemailer.createTransport({ host, port, secure, auth: { user, pass } })
-      await tx.sendMail({
+      const info = await tx.sendMail({
         from: `"${sender.name}" <${sender.email}>`,
         to: params.to.map((x) => x.email),
         subject: params.subject,
@@ -120,6 +126,16 @@ async function sendFallbackEmail(
           contentDisposition: "attachment" as const,
         })),
       })
+      const rejected = (info as { rejected?: unknown[] })?.rejected ?? []
+      if (rejected.length) {
+        throw new Error(`SMTP rejected ${rejected.length} recipient(s)`)
+      }
+      console.info("Email delivered", {
+        provider: "smtp",
+        host,
+        recipients: params.to.length,
+        attachments: params.attachments?.map((a) => a.name) ?? [],
+      })
       return { ok: true }
     } catch (e) {
       errors.push(e instanceof Error ? e.message : "SMTP error")
@@ -130,5 +146,8 @@ async function sendFallbackEmail(
     console.error("Email fallback delivery failed", { error: errors.join("; ").slice(0, 300) })
     return { ok: false, error: errors.join("; ") }
   }
-  return { ok: false, error: "no fallback configured (RESEND_API_KEY or MAIL_SMTP_*)" }
+  console.error("Email fallback delivery failed", {
+    error: "no fallback configured (RESEND_API_KEY or MAIL_SMTP_*/MAIL_SHARED_SMTP_*)",
+  })
+  return { ok: false, error: "no fallback configured (RESEND_API_KEY or MAIL_SMTP_*/MAIL_SHARED_SMTP_*)" }
 }
