@@ -93,12 +93,27 @@ describe("verifyRecaptchaToken with Google Cloud Fraud Defense", () => {
     expect(fetchMock.mock.calls[1][0]).toContain("recaptcha/api/siteverify")
   })
 
+  it("maps legacy invalid-keys to a configuration error, not a user error", async () => {
+    process.env.RECAPTCHA_SECRET_KEY = "legacy-secret"
+    fetchMock
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 400,
+        json: async () => ({ error: { status: "INVALID_ARGUMENT", message: "site key not found" } }),
+      })
+      .mockResolvedValueOnce(jsonResponse({ success: false, "error-codes": ["invalid-keys"] }))
+
+    const result = await verifyRecaptchaToken({ token: "t", action: "session_create" })
+
+    expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable", configError: true })
+  })
+
   it("fails closed when the assessment API errors and no legacy secret exists", async () => {
     fetchMock.mockResolvedValue({ ok: false, status: 403, json: async () => ({ error: {} }) })
 
     const result = await verifyRecaptchaToken({ token: "t", action: "admin_login" })
 
-    expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable" })
+    expect(result).toMatchObject({ ok: false, reason: "reCAPTCHA verification unavailable", configError: true })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 

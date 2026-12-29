@@ -93,3 +93,21 @@ hacen falta `BREVO_API_KEY` y `BREVO_SENDER_EMAIL` en Vercel (y
 correo está configurado. Las variables `AUTHSERVER_URL` /
 `AUTHSERVER_FORGOT_PASSWORD_URL` solo se usan si se quiere redirigir el enlace
 antiguo (GET) a un authserver externo.
+
+## 7) Diagnóstico 2026-12-29: `invalid-keys` en la modal ROI
+
+Producción: el assessment Enterprise devuelve HTTP 400 en `/api/session`
+(acción `session_create`) y en login, y el fallback clásico responde
+`invalid-keys`, es decir, `RECAPTCHA_SECRET_KEY` no corresponde a
+`NEXT_PUBLIC_RECAPTCHA_SITE_KEY`. Se fijó
+`RECAPTCHA_ENTERPRISE_PROJECT_ID=clinvetia-1772377654049` en Vercel
+Production y se redesplegó; Enterprise siguió en HTTP 400, así que la causa
+está en Google Cloud: la site key no pertenece a ese proyecto, la API key de
+servidor tiene restricciones incompatibles (referrer/IP/API) o la clave no es
+score-based para `clinvetia.com`/`www.clinvetia.com`. El servidor ahora loga
+status y mensaje de Google (sin claves ni tokens) y mapea `invalid-keys` a
+«reCAPTCHA verification unavailable». Arreglo de raíz: en Google Cloud,
+confirmar/crear en el mismo proyecto la clave score-based de Clinvetia y una
+API key de servidor restringida solo por API a reCAPTCHA Enterprise, poner
+site key + API key en Vercel, redesplegar, verificar ROI/login y retirar
+`RECAPTCHA_SECRET_KEY`.
