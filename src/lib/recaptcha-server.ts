@@ -73,9 +73,16 @@ async function verifyLegacy(params: {
   }
 
   if (!response?.success) {
+    const codes = response?.["error-codes"] ?? []
+    if (codes.includes("invalid-keys")) {
+      console.error(
+        "reCAPTCHA siteverify returned invalid-keys: RECAPTCHA_SECRET_KEY does not match NEXT_PUBLIC_RECAPTCHA_SITE_KEY",
+      )
+      return { ok: false, reason: "reCAPTCHA verification unavailable", score: response?.score }
+    }
     return {
       ok: false,
-      reason: response?.["error-codes"]?.join(", ") || "Invalid reCAPTCHA",
+      reason: codes.join(", ") || "Invalid reCAPTCHA",
       score: response?.score,
     }
   }
@@ -130,7 +137,16 @@ export async function verifyRecaptchaToken(params: {
       },
     )
     if (!res.ok) {
-      console.error(`reCAPTCHA Enterprise assessment failed with HTTP ${res.status}`)
+      const detail = (await res.json().catch(() => null)) as {
+        error?: { status?: string; message?: string }
+      } | null
+      const googleStatus = detail?.error?.status?.slice(0, 80)
+      const googleMessage = detail?.error?.message?.slice(0, 300)
+      console.error(
+        `reCAPTCHA Enterprise assessment failed with HTTP ${res.status}` +
+          (googleStatus ? ` status=${googleStatus}` : "") +
+          (googleMessage ? ` message=${googleMessage}` : ""),
+      )
       if (process.env.RECAPTCHA_SECRET_KEY) {
         return verifyLegacy({ token, action, minScore, ip })
       }
