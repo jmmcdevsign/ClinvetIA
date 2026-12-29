@@ -15,6 +15,7 @@ beforeEach(() => {
   process.env.RECAPTCHA_ENTERPRISE_PROJECT_ID = "project-id"
   process.env.RECAPTCHA_ENTERPRISE_API_KEY = "api-key"
   delete process.env.RECAPTCHA_SECRET_KEY
+  delete process.env.RECAPTCHA_MODE
 })
 
 afterEach(() => {
@@ -23,6 +24,7 @@ afterEach(() => {
   delete process.env.RECAPTCHA_ENTERPRISE_PROJECT_ID
   delete process.env.RECAPTCHA_ENTERPRISE_API_KEY
   delete process.env.RECAPTCHA_SECRET_KEY
+  delete process.env.RECAPTCHA_MODE
 })
 
 describe("verifyRecaptchaToken with Google Cloud Fraud Defense", () => {
@@ -126,6 +128,18 @@ describe("verifyRecaptchaToken with Google Cloud Fraud Defense", () => {
     const result = await verifyRecaptchaToken({ token: "t", action: "admin_login" })
 
     expect(result.ok).toBe(true)
+    expect(fetchMock.mock.calls[0][0]).toContain("recaptcha/api/siteverify")
+  })
+
+  it("uses classic siteverify in classic mode even if Enterprise vars exist", async () => {
+    process.env.RECAPTCHA_MODE = "classic"
+    process.env.RECAPTCHA_SECRET_KEY = "legacy-secret"
+    fetchMock.mockResolvedValue(jsonResponse({ success: true, action: "session_create", score: 0.9 }))
+
+    const result = await verifyRecaptchaToken({ token: "t", action: "session_create" })
+
+    expect(result.ok).toBe(true)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
     expect(fetchMock.mock.calls[0][0]).toContain("recaptcha/api/siteverify")
   })
 

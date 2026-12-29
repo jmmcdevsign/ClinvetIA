@@ -112,6 +112,10 @@ export async function verifyRecaptchaToken(params: {
     return { ok: true, reason: "recaptcha-dev-bypass", score: 1 }
   }
 
+  if (process.env.RECAPTCHA_MODE === "classic") {
+    return verifyLegacy({ token, action, minScore, ip })
+  }
+
   const config = enterpriseConfig()
   if (!config) {
     return verifyLegacy({ token, action, minScore, ip })
