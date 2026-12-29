@@ -52,8 +52,11 @@ la acción del token coincida exactamente y que el score alcance el umbral.
 Ajusta los umbrales con el tráfico real que muestra la consola de Google Cloud
 antes de endurecerlos.
 
-Si la API de assessments falla (red, cuota o error HTTP) la verificación
-**falla cerrada**: no se rebaja a la verificación clásica.
+Si la API de assessments falla (red, cuota o error HTTP) y existe
+`RECAPTCHA_SECRET_KEY`, se verifica con la API clásica `siteverify` de la
+misma clave (acción y umbral se siguen exigiendo); sin clave clásica, la
+verificación **falla cerrada**. El estado HTTP del fallo Enterprise queda en
+los logs del servidor para diagnosticar la configuración de Google Cloud.
 
 ## 4) Anotaciones de login
 
