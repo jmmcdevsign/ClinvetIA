@@ -94,10 +94,14 @@ export async function getRecaptchaToken(action: string) {
   }
 
   let token = ""
-  try {
-    token = await executeEnterprise(siteKey, action)
-  } catch {
+  if (process.env.NEXT_PUBLIC_RECAPTCHA_MODE === "classic") {
     token = await executeClassic(siteKey, action)
+  } else {
+    try {
+      token = await executeEnterprise(siteKey, action)
+    } catch {
+      token = await executeClassic(siteKey, action)
+    }
   }
 
   if (!token) {
