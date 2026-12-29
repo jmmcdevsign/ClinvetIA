@@ -54,17 +54,81 @@ export async function sendBrevoEmail(params: {
   return fallback.ok ? fallback : { ok: false, error: `${lastError}; fallback: ${fallback.error}` }
 }
 
-async function sendFallbackEmail(params:{to:{email:string;name?:string}[];subject:string;htmlContent:string;attachments?:BrevoAttachment[];replyTo?:{email:string}},sender:{email:string;name:string}){
- const resendKey=process.env.RESEND_API_KEY?.trim()
- if(resendKey){
-  try{const r=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:`Bearer ${resendKey}`,"Content-Type":"application/json"},body:JSON.stringify({from:`${sender.name} <${process.env.RESEND_FROM_EMAIL||sender.email}>`,to:params.to.map(x=>x.email),subject:params.subject,html:params.htmlContent,reply_to:params.replyTo?.email,attachments:params.attachments?.map(a=>({filename:a.name,content:a.content}))}),signal:AbortSignal.timeout(10_000)})
-  if(r.ok)return{ok:true};return{ok:false,error:`Resend ${r.status}`}}catch(e){return{ok:false,error:e instanceof Error?e.message:"Resend error"}}
- }
- const host=process.env.MAIL_SMTP_HOST||process.env.MAIL_SHARED_SMTP_HOST
- const user=process.env.MAIL_SMTP_USER||process.env.MAIL_SHARED_SMTP_USER
- const pass=process.env.MAIL_SMTP_PASS||process.env.MAIL_SHARED_SMTP_PASS
- if(host&&user&&pass){
-  try{const port=Number(process.env.MAIL_SMTP_PORT||465);const tx=nodemailer.createTransport({host,port,secure:port===465,auth:{user,pass}});await tx.sendMail({from:`"${sender.name}" <${sender.email}>`,to:params.to.map(x=>x.email),subject:params.subject,html:params.htmlContent,replyTo:params.replyTo?.email,attachments:params.attachments?.map(a=>({filename:a.name,content:Buffer.from(a.content,"base64"),contentType:a.contentType}))});return{ok:true}}catch(e){return{ok:false,error:e instanceof Error?e.message:"SMTP error"}}
- }
- return{ok:false,error:"no fallback configured (RESEND_API_KEY or MAIL_SMTP_*)"}
+async function sendFallbackEmail(
+  params: {
+    to: { email: string; name?: string }[]
+    subject: string
+    htmlContent: string
+    attachments?: BrevoAttachment[]
+    replyTo?: { email: string }
+  },
+  sender: { email: string; name: string },
+) {
+  const errors: string[] = []
+
+  const resendKey = process.env.RESEND_API_KEY?.trim()
+  if (resendKey) {
+    try {
+      const r = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: `${sender.name} <${process.env.RESEND_FROM_EMAIL || sender.email}>`,
+          to: params.to.map((x) => x.email),
+          subject: params.subject,
+          html: params.htmlContent,
+          reply_to: params.replyTo?.email,
+          attachments: params.attachments?.map((a) => ({
+            filename: a.name,
+            content: a.content,
+            content_type: a.contentType,
+          })),
+        }),
+        signal: AbortSignal.timeout(10_000),
+      })
+      if (r.ok) return { ok: true }
+      errors.push(`Resend ${r.status}: ${(await r.text()).slice(0, 200)}`)
+    } catch (e) {
+      errors.push(e instanceof Error ? e.message : "Resend error")
+    }
+    console.error("Resend delivery failed, trying SMTP fallback", {
+      error: errors[errors.length - 1]?.slice(0, 200),
+    })
+  }
+
+  const host = process.env.MAIL_SMTP_HOST || process.env.MAIL_SHARED_SMTP_HOST
+  const user = process.env.MAIL_SMTP_USER || process.env.MAIL_SHARED_SMTP_USER
+  const pass = process.env.MAIL_SMTP_PASS || process.env.MAIL_SHARED_SMTP_PASS
+  if (host && user && pass) {
+    try {
+      const port = Number(
+        process.env.MAIL_SMTP_PORT || process.env.MAIL_SHARED_SMTP_PORT || 465,
+      )
+      const secureEnv = process.env.MAIL_SMTP_SECURE || process.env.MAIL_SHARED_SMTP_SECURE
+      const secure = secureEnv ? ["true", "1", "yes"].includes(secureEnv.toLowerCase()) : port === 465
+      const tx = nodemailer.createTransport({ host, port, secure, auth: { user, pass } })
+      await tx.sendMail({
+        from: `"${sender.name}" <${sender.email}>`,
+        to: params.to.map((x) => x.email),
+        subject: params.subject,
+        html: params.htmlContent,
+        replyTo: params.replyTo?.email,
+        attachments: params.attachments?.map((a) => ({
+          filename: a.name,
+          content: Buffer.from(a.content, "base64"),
+          contentType: a.contentType,
+          contentDisposition: "attachment" as const,
+        })),
+      })
+      return { ok: true }
+    } catch (e) {
+      errors.push(e instanceof Error ? e.message : "SMTP error")
+    }
+  }
+
+  if (errors.length) {
+    console.error("Email fallback delivery failed", { error: errors.join("; ").slice(0, 300) })
+    return { ok: false, error: errors.join("; ") }
+  }
+  return { ok: false, error: "no fallback configured (RESEND_API_KEY or MAIL_SMTP_*)" }
 }

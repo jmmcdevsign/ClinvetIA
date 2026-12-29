@@ -87,13 +87,14 @@ export async function sendBookingSummaryEmailFromChat(params: {
     uid: params.bookingId,
     start,
     end,
-    summary: "Demo Clinvetia",
+    summary: params.emailEventCategory === "booking_rescheduled" ? "Demo Clinvetia (reagendada)" : "Demo Clinvetia",
     description: `Demo personalizada con Clinvetia. Enlace Google Meet: ${meetingLink}`,
     location: meetingLink,
     url: meetingLink,
     timeZone: "Europe/Madrid",
     organizerEmail: supportEmail,
     attendeeEmail: params.email,
+    sequence: params.emailEventCategory === "booking_rescheduled" ? 1 : 0,
   })
 
   await upsertContactForChat({
@@ -145,7 +146,7 @@ export async function sendBookingSummaryEmailFromChat(params: {
       subject,
       htmlContent,
       attachments: [{
-        name: "clinvetia-cita.ics",
+        name: params.emailEventCategory === "booking_rescheduled" ? "clinvetia-demo-reagendada.ics" : "clinvetia-cita.ics",
         content: Buffer.from(ics).toString("base64"),
         contentType: "text/calendar",
       }],
@@ -153,6 +154,14 @@ export async function sendBookingSummaryEmailFromChat(params: {
     })
 
     allDelivered &&= emailResult.ok
+    if (!emailResult.ok) {
+      console.error("Booking summary email failed", {
+        bookingId: params.bookingId,
+        target,
+        category: params.emailEventCategory || "customer_summary",
+        error: emailResult.error,
+      })
+    }
 
     await appendBookingEmailEvent({
       bookingId: params.bookingId,

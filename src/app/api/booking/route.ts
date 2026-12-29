@@ -515,6 +515,7 @@ export async function PATCH(req: Request) {
         timeZone: "Europe/Madrid",
         organizerEmail: supportEmail,
         attendeeEmail: contact.email,
+        sequence: 1,
       })
       const deliveryTargets = Array.from(
         new Set(
@@ -537,6 +538,9 @@ export async function PATCH(req: Request) {
           replyTo: { email: supportEmail },
         })
 
+        if (!result.ok) {
+          console.error("Rescheduled demo email failed", { target, error: result.error })
+        }
         await appendBookingEmailEvent({
           bookingId: nextBooking.id,
           category: "booking_rescheduled",
