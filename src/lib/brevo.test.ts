@@ -87,6 +87,30 @@ describe("sendBrevoEmail fallback", () => {
     )
   })
 
+  it("destinatario rechazado por SMTP es fallo, no éxito silencioso", async () => {
+    process.env.BREVO_API_KEY = "x"
+    process.env.BREVO_SENDER_EMAIL = "info@clinvetia.com"
+    process.env.MAIL_SHARED_SMTP_HOST = "smtp.buzondecorreo.com"
+    process.env.MAIL_SHARED_SMTP_USER = "info@clinvetia.com"
+    process.env.MAIL_SHARED_SMTP_PASS = "pass"
+    process.env.MAIL_SHARED_SMTP_PORT = "465"
+    process.env.MAIL_SHARED_SMTP_SECURE = "true"
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("inactive", { status: 401 }))
+    sendMail.mockResolvedValueOnce({ rejected: ["a@b.com"], accepted: [] })
+    const r = await sendBrevoEmail({
+      to: [{ email: "a@b.com" }],
+      subject: "Tu demo ha sido reagendada",
+      htmlContent: "ok",
+      attachments: [{ name: "clinvetia-demo-reagendada.ics", content: "eA==" }],
+    })
+    expect(r.ok).toBe(false)
+    expect(r.error).toContain("SMTP rejected")
+    expect(createTransport).toHaveBeenCalledWith(
+      expect.objectContaining({ host: "smtp.buzondecorreo.com", port: 465, secure: true }),
+    )
+  })
+
   it("informa causa si no hay fallback", async () => {
     process.env.BREVO_API_KEY = "x"
     process.env.BREVO_SENDER_EMAIL = "info@clinvetia.com"
