@@ -29,6 +29,26 @@ afterEach(() => {
 })
 
 describe("sendBrevoEmail fallback", () => {
+  it("Brevo OK devuelve messageId y envia texto plano", async () => {
+    process.env.BREVO_API_KEY = "x"
+    process.env.BREVO_SENDER_EMAIL = "info@clinvetia.com"
+    const f = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ messageId: "msg-1" }), { status: 201 }),
+    )
+    await expect(
+      sendBrevoEmail({
+        to: [{ email: "cliente@gmail.com" }],
+        subject: "Tu demo esta confirmada",
+        htmlContent: "<p>Hola</p><p>Demo</p>",
+        attachments: [{ name: "clinvetia-demo.ics", content: "eA==", contentType: "text/calendar" }],
+      }),
+    ).resolves.toEqual({ ok: true, provider: "brevo", messageId: "msg-1" })
+    const body = JSON.parse(String(f.mock.calls[0][1]?.body))
+    expect(body.to).toEqual([{ email: "cliente@gmail.com" }])
+    expect(body.textContent).toContain("Hola")
+    expect(body.attachment[0].name).toBe("clinvetia-demo.ics")
+  })
+
   it("usa Resend si Brevo falla", async () => {
     process.env.BREVO_API_KEY = "x"
     process.env.BREVO_SENDER_EMAIL = "info@clinvetia.com"
@@ -45,7 +65,7 @@ describe("sendBrevoEmail fallback", () => {
         htmlContent: "<p>ok</p>",
         attachments: [{ name: "c.ics", content: "eA==" }],
       }),
-    ).resolves.toEqual({ ok: true })
+    ).resolves.toMatchObject({ ok: true })
     expect(f).toHaveBeenCalledTimes(2)
     expect(String(f.mock.calls[1][0])).toContain("resend")
   })
@@ -70,7 +90,7 @@ describe("sendBrevoEmail fallback", () => {
         htmlContent: "<p>ok</p>",
         attachments: [{ name: "clinvetia-demo-reagendada.ics", content: "eA==", contentType: "text/calendar" }],
       }),
-    ).resolves.toEqual({ ok: true })
+    ).resolves.toMatchObject({ ok: true })
     expect(createTransport).toHaveBeenCalledWith(
       expect.objectContaining({ host: "smtp.example.com", port: 587, secure: false }),
     )
