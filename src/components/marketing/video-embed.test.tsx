@@ -104,7 +104,11 @@ describe("VideoEmbed", () => {
     fireEvent.click(screen.getByRole("button", { name: /silenciar/i }))
     expect(screen.getByRole("button", { name: /activar sonido/i })).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
-    expect(container.querySelector("[data-video-format]")?.className).toContain("fixed")
+    expect(container.querySelector("[data-video-stage]")?.className).toContain("fixed")
     expect(screen.getByRole("button", { name: /salir de pantalla completa/i })).toBeTruthy()
+    // Fullscreen va a la izquierda, antes que volumen, para que Moka no lo tape
+    const fs = screen.getByRole("button", { name: /salir de pantalla completa/i })
+    expect(fs.compareDocumentPosition(slider) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(container.querySelector("[data-video-stage]")).toBeTruthy()
   })
 })
