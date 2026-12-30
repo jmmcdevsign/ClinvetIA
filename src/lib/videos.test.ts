@@ -27,7 +27,9 @@ describe("videos", () => {
     const [post] = clinvetiaVideos
     expect(post.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
     expect(post.format).toBe("long")
-    expect(post.poster).toBe("/blog/poster-horizontal-clinvetia.svg")
+    expect(post.slug).toBe("whatsapp-urgencias-veterinarias-fuera-de-horario")
+    expect(post.youtubeId).toBe("6APC1e76oEM")
+    expect(post.poster).toBe("/blog/portada-whatsapp-23h.svg")
     expect(post.posterVertical).toBe("/blog/poster-estilo-videos-clinvetia.svg")
     expect(videoBySlug(post.slug)).toBe(post)
     expect(blogPostPath(post)).toBe(`/blog/${post.slug}`)
@@ -83,7 +85,7 @@ describe("familias del blog", () => {
     expect(topicPath("WhatsApp")).toBe("/blog?tema=WhatsApp")
     expect(topicPath("Cita confirmada")).toBe("/blog?tema=Cita%20confirmada")
     expect(videosByTopic("whatsapp").map((v) => v.slug)).toEqual([
-      "whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir",
+      "whatsapp-urgencias-veterinarias-fuera-de-horario",
     ])
     expect(videosByTopic("Inexistente")).toEqual([])
     const [post] = clinvetiaVideos
