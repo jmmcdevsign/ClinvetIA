@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Play } from "lucide-react"
+import { Maximize, Minimize, Pause, Play } from "lucide-react"
 import {
   videoFormat,
   videoFrameClass,
@@ -12,84 +12,182 @@ import {
 } from "@/lib/videos"
 
 /**
- * Fachada de vídeo: no carga YouTube (ni sus cookies) hasta que la persona
- * pulsa reproducir. Sin youtubeId usa el reproductor nativo con videoUrl.
- * El marco sigue la orientación: largo horizontal 16:9 a todo el ancho,
- * Short vertical 9:16 centrado y acotado; el póster lo cubre sin bandas.
+ * Reproductor Clinvetia, igual que el de jmmcdevsign pero con los colores
+ * Clinvetia: fachada con póster sin cargar YouTube hasta pulsar, chrome
+ * propio, toque en pantalla para play/pause y fullscreen del contenedor
+ * custom (nunca abre YouTube). En iPhone Safari, sin Fullscreen API en
+ * contenedores, usa capa fija a pantalla completa.
  */
 export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
+  const [started, setStarted] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const nativeRef = useRef<HTMLVideoElement>(null)
   const format = videoFormat(video)
   const frameClass = videoFrameClass(video)
   const poster = videoPoster(video)
 
-  if (playing && video.youtubeId) {
-    return (
-      <div
-        data-video-format={format}
-        className={`relative overflow-hidden rounded-2xl bg-black ${frameClass}`}
-      >
-        <iframe
-          src={`${youtubeEmbedUrl(video.youtubeId)}&autoplay=1`}
-          title={video.title}
-          className="absolute inset-0 h-full w-full"
-          allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-          loading="lazy"
-        />
-      </div>
+  const command = useCallback((func: "playVideo" | "pauseVideo") => {
+    iframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({ event: "command", func, args: [] }),
+      "https://www.youtube-nocookie.com",
     )
-  }
+  }, [])
 
-  if (!video.youtubeId && video.videoUrl) {
-    return (
-      <video
-        controls
-        preload="none"
-        poster={poster}
-        data-video-format={format}
-        className={`rounded-2xl bg-black object-cover ${frameClass}`}
-        aria-label={video.title}
-      >
-        <source src={video.videoUrl} />
-      </video>
-    )
-  }
+  const toggle = useCallback(() => {
+    if (!started) {
+      setStarted(true)
+      setPlaying(true)
+      return
+    }
+    if (video.youtubeId) {
+      command(playing ? "pauseVideo" : "playVideo")
+    } else if (nativeRef.current) {
+      if (playing) nativeRef.current.pause()
+      else void nativeRef.current.play()
+    }
+    setPlaying((value) => !value)
+  }, [command, playing, started, video.youtubeId])
+
+  const toggleFullscreen = useCallback(async () => {
+    const frame = frameRef.current
+    if (!frame) return
+    if (document.fullscreenElement) {
+      await document.exitFullscreen()
+      return
+    }
+    if (expanded) {
+      setExpanded(false)
+      return
+    }
+    try {
+      await frame.requestFullscreen()
+    } catch {
+      setExpanded(true)
+    }
+  }, [expanded])
+
+  useEffect(() => {
+    const onChange = () => {
+      if (!document.fullscreenElement) setExpanded(false)
+    }
+    document.addEventListener("fullscreenchange", onChange)
+    return () => document.removeEventListener("fullscreenchange", onChange)
+  }, [])
+
+  useEffect(() => {
+    if (!expanded) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = previous
+    }
+  }, [expanded])
 
   return (
-    <button
-      type="button"
-      onClick={() => setPlaying(true)}
-      aria-label={`Reproducir vídeo: ${video.title}`}
+    <div
+      ref={frameRef}
       data-video-format={format}
-      className={`group relative flex items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary/25 via-background to-secondary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${frameClass}`}
+      className={
+        expanded
+          ? "fixed inset-0 z-[100] flex items-center justify-center bg-black"
+          : `group relative overflow-hidden rounded-2xl bg-black ring-1 ring-primary/40 ${frameClass}`
+      }
     >
-      {poster ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={poster}
-          alt=""
-          width={format === "short" ? 900 : 1600}
-          height={format === "short" ? 1600 : 900}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      ) : (
-        <Image
-          src="/logo.png"
-          alt=""
-          width={96}
-          height={96}
-          className="absolute h-24 w-auto opacity-25"
-        />
-      )}
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-200 group-hover:scale-105">
-        <Play className="h-7 w-7 fill-current" aria-hidden />
-      </span>
-      {video.duration && (
-        <span className="absolute right-3 bottom-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
-          {video.duration}
-        </span>
-      )}
-    </button>
+      <div className={expanded ? `relative ${frameClass}` : "absolute inset-0"}>
+        {started && video.youtubeId ? (
+          <iframe
+            ref={iframeRef}
+            src={`${youtubeEmbedUrl(video.youtubeId)}&autoplay=1`}
+            title={video.title}
+            className="absolute inset-0 h-full w-full"
+            allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+            loading="lazy"
+          />
+        ) : started && video.videoUrl ? (
+          <video
+            ref={nativeRef}
+            autoPlay
+            playsInline
+            preload="metadata"
+            poster={poster}
+            className="absolute inset-0 h-full w-full object-cover"
+            aria-label={video.title}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          >
+            <source src={video.videoUrl} />
+          </video>
+        ) : poster ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={poster}
+            alt=""
+            width={format === "short" ? 900 : 1600}
+            height={format === "short" ? 1600 : 900}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/25 via-background to-secondary/25">
+            <Image src="/logo.png" alt="" width={96} height={96} className="h-24 w-auto opacity-25" />
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={`${playing ? "Pausar" : "Reproducir"} vídeo: ${video.title}`}
+          className="absolute inset-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {!playing && (
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/40">
+              <Play className="h-7 w-7 fill-current" aria-hidden />
+            </span>
+          )}
+        </button>
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent px-4 py-3">
+          <span className="text-xs font-bold tracking-widest text-white">
+            {"{ VIDEO // "}
+            <span className="text-secondary">CLINVETIA</span>
+            {" }"}
+          </span>
+          {video.duration && (
+            <span className="rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
+              {video.duration}
+            </span>
+          )}
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/80 to-transparent px-4 py-3">
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={playing ? "Pausar" : "Reproducir"}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground"
+          >
+            {playing ? (
+              <Pause className="h-5 w-5 fill-current" aria-hidden />
+            ) : (
+              <Play className="h-5 w-5 fill-current" aria-hidden />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => void toggleFullscreen()}
+            aria-label={expanded ? "Salir de pantalla completa" : "Pantalla completa"}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
+          >
+            {expanded ? (
+              <Minimize className="h-5 w-5" aria-hidden />
+            ) : (
+              <Maximize className="h-5 w-5" aria-hidden />
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
   )
 }

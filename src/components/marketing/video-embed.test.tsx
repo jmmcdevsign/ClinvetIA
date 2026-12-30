@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react"
+import { vi } from "vitest"
 import { describe, expect, it } from "vitest"
 
 import { VideoEmbed } from "@/components/marketing/video-embed"
@@ -18,10 +19,10 @@ describe("VideoEmbed", () => {
   it("renders a long video poster horizontal 16:9 covering the frame", () => {
     const { container } = render(<VideoEmbed video={{ ...base, format: "long" }} />)
 
-    const button = screen.getByRole("button", { name: /reproducir vídeo/i })
-    expect(button).toHaveAttribute("data-video-format", "long")
-    expect(button.className).toContain("aspect-video")
-    expect(button.className).toContain("w-full")
+    const frame = container.querySelector("[data-video-format]")
+    expect(frame).toHaveAttribute("data-video-format", "long")
+    expect(frame?.className).toContain("aspect-video")
+    expect(frame?.className).toContain("w-full")
 
     const poster = container.querySelector("img")
     expect(poster).toHaveAttribute("src", "/blog/poster-horizontal-clinvetia.svg")
@@ -32,11 +33,11 @@ describe("VideoEmbed", () => {
   it("renders a Short poster vertical 9:16 centred and width-capped", () => {
     const { container } = render(<VideoEmbed video={{ ...base, format: "short" }} />)
 
-    const button = screen.getByRole("button", { name: /reproducir vídeo/i })
-    expect(button).toHaveAttribute("data-video-format", "short")
-    expect(button.className).toContain("aspect-[9/16]")
-    expect(button.className).toContain("mx-auto")
-    expect(button.className).toContain("max-w-[min(100%,26rem)]")
+    const frame = container.querySelector("[data-video-format]")
+    expect(frame).toHaveAttribute("data-video-format", "short")
+    expect(frame?.className).toContain("aspect-[9/16]")
+    expect(frame?.className).toContain("mx-auto")
+    expect(frame?.className).toContain("max-w-[min(100%,26rem)]")
 
     const poster = container.querySelector("img")
     expect(poster).toHaveAttribute("src", "/blog/poster-estilo-videos-clinvetia.svg")
@@ -51,7 +52,8 @@ describe("VideoEmbed", () => {
     fireEvent.click(screen.getByRole("button", { name: /reproducir vídeo/i }))
     const iframe = container.querySelector("iframe")
     expect(iframe?.getAttribute("src")).toContain("youtube-nocookie.com/embed/abc123")
-    expect(iframe?.parentElement?.className).toContain("aspect-video")
+    expect(container.querySelector("[data-video-format]")?.className).toContain("aspect-video")
+    expect(iframe?.getAttribute("src")).toContain("controls=0")
   })
 
   it("renders a native vertical player with poster for a Short file", () => {
@@ -60,13 +62,14 @@ describe("VideoEmbed", () => {
         video={{ ...base, format: "short", videoUrl: "https://example.com/short.mp4" }}
       />,
     )
+    fireEvent.click(screen.getByRole("button", { name: /reproducir vídeo/i }))
     const player = container.querySelector("video")
-    expect(player).toHaveAttribute("data-video-format", "short")
+    expect(container.querySelector("[data-video-format]")).toHaveAttribute("data-video-format", "short")
     expect(player).toHaveAttribute(
       "poster",
       "/blog/poster-estilo-videos-clinvetia.svg",
     )
-    expect(player?.className).toContain("aspect-[9/16]")
+    expect(container.querySelector("[data-video-format]")?.className).toContain("aspect-[9/16]")
   })
 
   it("falls back to the logo when the video has no poster", () => {
@@ -74,5 +77,20 @@ describe("VideoEmbed", () => {
       <VideoEmbed video={{ ...base, poster: undefined, posterVertical: undefined }} />,
     )
     expect(container.querySelector("img")?.getAttribute("src")).toContain("logo")
+  })
+
+  it("toggles play/pause on tap and fullscreen on the custom container", async () => {
+    const requestFullscreen = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+      configurable: true,
+      value: requestFullscreen,
+    })
+    render(<VideoEmbed video={{ ...base, format: "long", youtubeId: "abc123" }} />)
+    fireEvent.click(screen.getByRole("button", { name: /reproducir vídeo/i }))
+    expect(screen.getByRole("button", { name: /pausar vídeo/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /pausar vídeo/i }))
+    expect(screen.getByRole("button", { name: /reproducir vídeo/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
+    expect(requestFullscreen).toHaveBeenCalled()
   })
 })
