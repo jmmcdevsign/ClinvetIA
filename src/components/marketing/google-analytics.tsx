@@ -51,7 +51,7 @@ export function GoogleAnalytics() {
     if (!pathname || isExcludedPath(pathname)) return
 
     const sync = () => {
-      const win = window as GtagWindow
+      const win = window as unknown as GtagWindow
       if (!analyticsConsentGranted()) {
         if (loadedRef.current) {
           win[`ga-disable-${MEASUREMENT_ID}`] = true
