@@ -33,7 +33,7 @@ function contrastRatio(foreground: string, background: string): number {
 }
 
 describe("Tarjeta Estándar de precios", () => {
-  it("usa degradado vivo de marca y CTA sólido, sin cristal translúcido", () => {
+  it("usa colores corporativos exactos sobre superficie legible y CTA sólido", () => {
     const cardRule = globalsCss.match(/\.pricing-featured-card \{([^}]*)\}/)?.[1] ?? ""
     const ctaRule = globalsCss.match(/\.pricing-featured-cta \{([^}]*)\}/)?.[1] ?? ""
 
@@ -43,6 +43,8 @@ describe("Tarjeta Estándar de precios", () => {
     expect(cardRule).toContain("var(--pricing-featured-from)")
     expect(cardRule).toContain("var(--pricing-featured-via)")
     expect(cardRule).toContain("var(--pricing-featured-to)")
+    expect(cardRule).toContain("var(--pricing-featured-surface)")
+    expect(pageSource).toContain("pricing-featured-frame")
     expect(cardRule).toContain("--foreground: var(--pricing-featured-foreground);")
     expect(cardRule).toContain("--muted-foreground: var(--pricing-featured-muted);")
     expect(cardRule).toContain("backdrop-filter: none;")
@@ -53,17 +55,16 @@ describe("Tarjeta Estándar de precios", () => {
   it.each([
     ["claro", ":root {"],
     ["oscuro", ".dark {"],
-  ])("todo el texto cumple WCAG AA sobre el degradado en tema %s", (_theme, blockStart) => {
-    const stops = ["--pricing-featured-from", "--pricing-featured-via", "--pricing-featured-to"].map(
-      (token) => tokenInBlock(blockStart, token),
-    )
+  ])("colores corporativos exactos y texto WCAG AA en tema %s", (_theme, blockStart) => {
+    expect(tokenInBlock(blockStart, "--pricing-featured-from")).toBe("#db2777")
+    expect(tokenInBlock(blockStart, "--pricing-featured-via")).toBe("#0284c7")
+    expect(tokenInBlock(blockStart, "--pricing-featured-to")).toBe("#16a34a")
+    const surface = tokenInBlock(blockStart, "--pricing-featured-surface")
     const foreground = tokenInBlock(blockStart, "--pricing-featured-foreground")
     const muted = tokenInBlock(blockStart, "--pricing-featured-muted")
 
-    for (const stop of stops) {
-      expect(contrastRatio(foreground, stop)).toBeGreaterThanOrEqual(4.5)
-      expect(contrastRatio(muted, stop)).toBeGreaterThanOrEqual(4.5)
-    }
+    expect(contrastRatio(foreground, surface)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(muted, surface)).toBeGreaterThanOrEqual(4.5)
     expect(
       contrastRatio(
         tokenInBlock(blockStart, "--pricing-featured-cta-foreground"),

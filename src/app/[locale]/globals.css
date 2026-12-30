@@ -23,13 +23,14 @@
   --secondary:        #db2777;          /* Pink 600 */
   --secondary-foreground: #ffffff;
 
-  --pricing-featured-from: #fce7f3;
-  --pricing-featured-via: #bae6fd;
-  --pricing-featured-to: #bbf7d0;
+  --pricing-featured-from: #db2777;
+  --pricing-featured-via: #0284c7;
+  --pricing-featured-to: #16a34a;
+  --pricing-featured-surface: #ffffff;
   --pricing-featured-foreground: #020617;
-  --pricing-featured-muted: #334155;
+  --pricing-featured-muted: #475569;
   --pricing-featured-border: rgba(15, 23, 42, 0.18);
-  --pricing-featured-badge: #9d174d;
+  --pricing-featured-badge: #db2777;
   --pricing-featured-badge-foreground: #ffffff;
   --pricing-featured-cta: #db2777;
   --pricing-featured-cta-foreground: #ffffff;
@@ -146,16 +147,17 @@
   --secondary:        #f093fb;          /* Pink (punto medio del gradiente) */
   --secondary-foreground: #0a0a0f;
 
-  --pricing-featured-from: #be185d;
-  --pricing-featured-via: #0369a1;
-  --pricing-featured-to: #047857;
-  --pricing-featured-foreground: #ffffff;
-  --pricing-featured-muted: #f1f5f9;
-  --pricing-featured-border: rgba(255, 255, 255, 0.35);
-  --pricing-featured-badge: #ffffff;
-  --pricing-featured-badge-foreground: #9d174d;
-  --pricing-featured-cta: #ffffff;
-  --pricing-featured-cta-foreground: #9d174d;
+  --pricing-featured-from: #db2777;
+  --pricing-featured-via: #0284c7;
+  --pricing-featured-to: #16a34a;
+  --pricing-featured-surface: #0f0f1a;
+  --pricing-featured-foreground: #ededed;
+  --pricing-featured-muted: #cbd5e1;
+  --pricing-featured-border: rgba(255, 255, 255, 0.18);
+  --pricing-featured-badge: #db2777;
+  --pricing-featured-badge-foreground: #ffffff;
+  --pricing-featured-cta: #db2777;
+  --pricing-featured-cta-foreground: #ffffff;
 
   /* Semánticas */
   --muted:            #1a1a2e;
@@ -621,23 +623,42 @@ html {
   box-shadow: 0 0 24px rgba(var(--secondary-rgb), 0.60), inset 0 1px 0 rgba(var(--white-rgb), 0.25);
 }
 
-.pricing-featured-card {
-  --foreground: var(--pricing-featured-foreground);
-  --muted-foreground: var(--pricing-featured-muted);
-  --border: var(--pricing-featured-border);
+.pricing-featured-frame {
   background: linear-gradient(
-    145deg,
+    135deg,
     var(--pricing-featured-from) 0%,
     var(--pricing-featured-via) 52%,
     var(--pricing-featured-to) 100%
   );
+  box-shadow:
+    0 18px 45px rgba(219, 39, 119, 0.28),
+    0 10px 35px rgba(2, 132, 199, 0.24),
+    0 10px 30px rgba(22, 163, 74, 0.20);
+}
+
+.pricing-featured-card {
+  --foreground: var(--pricing-featured-foreground);
+  --muted-foreground: var(--pricing-featured-muted);
+  --border: var(--pricing-featured-border);
+  background:
+    linear-gradient(
+      90deg,
+      var(--pricing-featured-from) 0%,
+      var(--pricing-featured-via) 52%,
+      var(--pricing-featured-to) 100%
+    ) top / 100% 10px no-repeat,
+    var(--pricing-featured-surface);
   color: var(--pricing-featured-foreground);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  box-shadow:
-    inset 0 1px 0 rgba(var(--white-rgb), 0.35),
-    0 18px 45px rgba(var(--secondary-rgb), 0.28),
-    0 10px 30px rgba(var(--primary-rgb), 0.22);
+}
+
+.pricing-featured-heart {
+  color: var(--pricing-featured-from);
+}
+
+.pricing-featured-check {
+  color: var(--pricing-featured-to);
 }
 
 .pricing-featured-cta {
