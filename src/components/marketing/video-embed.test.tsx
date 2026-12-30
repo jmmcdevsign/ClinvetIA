@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react"
+import { vi } from "vitest"
 import { describe, expect, it } from "vitest"
 
 import { VideoEmbed } from "@/components/marketing/video-embed"
@@ -76,5 +77,20 @@ describe("VideoEmbed", () => {
       <VideoEmbed video={{ ...base, poster: undefined, posterVertical: undefined }} />,
     )
     expect(container.querySelector("img")?.getAttribute("src")).toContain("logo")
+  })
+
+  it("toggles play/pause on tap and fullscreen on the custom container", async () => {
+    const requestFullscreen = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+      configurable: true,
+      value: requestFullscreen,
+    })
+    render(<VideoEmbed video={{ ...base, format: "long", youtubeId: "abc123" }} />)
+    fireEvent.click(screen.getByRole("button", { name: /reproducir vídeo/i }))
+    expect(screen.getByRole("button", { name: /pausar vídeo/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /pausar vídeo/i }))
+    expect(screen.getByRole("button", { name: /reproducir vídeo/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
+    expect(requestFullscreen).toHaveBeenCalled()
   })
 })
