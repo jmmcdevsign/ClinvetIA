@@ -599,6 +599,25 @@ html {
   box-shadow: 0 0 24px rgba(var(--secondary-rgb), 0.60), inset 0 1px 0 rgba(var(--white-rgb), 0.25);
 }
 
+.pricing-featured-card {
+  background: var(--card);
+  color: var(--card-foreground);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.pricing-featured-cta {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.pricing-featured-cta:hover {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
 .badge-destructive {
   background-color: rgba(var(--destructive-rgb), 0.12);
   border-color: rgba(var(--destructive-rgb), 0.55);
