@@ -14,6 +14,10 @@ const CookieConsent = dynamic(
   () => import("@/components/marketing/cookie-consent").then((mod) => mod.CookieConsent),
   { ssr: false }
 )
+const GoogleAnalytics = dynamic(
+  () => import("@/components/marketing/google-analytics").then((mod) => mod.GoogleAnalytics),
+  { ssr: false }
+)
 const AnalyticsTracker = dynamic(
   () => import("@/components/marketing/analytics-tracker").then((mod) => mod.AnalyticsTracker),
   { ssr: false }
@@ -30,6 +34,7 @@ export function MarketingOverlays() {
       <ChatPortal />
       <CookieConsent />
       <AnalyticsTracker />
+      <GoogleAnalytics />
       <ExitIntentGuard />
     </>
   )

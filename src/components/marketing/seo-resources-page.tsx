@@ -9,8 +9,9 @@ import { SeoCard } from "@/components/marketing/seo-card"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { getSeoLandingConfigs } from "@/lib/seo-landings"
+import { SITE_URL } from "@/lib/site-url"
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
+const appUrl = SITE_URL
 
 export function SeoResourcesPage() {
   const { locale } = useTranslationSkeleton()

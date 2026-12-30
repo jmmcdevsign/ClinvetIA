@@ -72,7 +72,7 @@ export function CookieConsent() {
         <DialogHeader className="space-y-3">
           <DialogTitle>Preferencias de cookies</DialogTitle>
           <DialogDescription className="text-base">
-            Usamos cookies necesarias para el funcionamiento del sitio y, solo si las aceptas, una medición propia y agregada de visitas y clics, sin terceros ni identificadores.
+            Usamos cookies necesarias para el funcionamiento del sitio y, solo si aceptas las analíticas, una medición propia y agregada de visitas y clics y Google Analytics 4. Sin tu aceptación no se carga ningún script de Google.
           </DialogDescription>
         </DialogHeader>
 
@@ -89,7 +89,7 @@ export function CookieConsent() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-sm font-semibold">Analíticas</Label>
-                  <p className="text-xs text-muted-foreground">Medición propia agregada de visitas y clics, sin IP ni identificadores</p>
+                  <p className="text-xs text-muted-foreground">Medición propia agregada y Google Analytics 4, solo con tu aceptación</p>
                 </div>
                 <Switch
                   checked={consent.analytics}

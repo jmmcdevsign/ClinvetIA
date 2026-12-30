@@ -7,7 +7,7 @@ import { MarketingOverlays } from "@/components/marketing/marketing-overlays"
 export const metadata: Metadata = {
   title: {
     template: "%s · Clinvetia",
-    default: "Clinvetia — Software veterinario con IA",
+    absolute: "Clinvetia — Software veterinario con IA",
   },
   description:
     "Clinvetia automatiza la gestión de tu clínica veterinaria con agentes de inteligencia artificial. Comprende consultas, clasifica urgencias y agenda citas automáticamente.",
@@ -22,12 +22,21 @@ export const metadata: Metadata = {
     siteName: "Clinvetia",
     locale: "es_ES",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Clinvetia — Software veterinario con IA",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Clinvetia — Software veterinario con IA",
     description:
       "Clinvetia automatiza la gestión de tu clínica veterinaria con agentes de inteligencia artificial. Comprende consultas, clasifica urgencias y agenda citas automáticamente.",
+    images: ["/twitter-image"],
   },
 }
 

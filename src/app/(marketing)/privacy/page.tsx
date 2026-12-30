@@ -11,11 +11,16 @@ export const metadata: Metadata = {
     title: "Política de privacidad",
     description: "Información detallada sobre cómo protegemos y gestionamos tus datos personales.",
     url: "/privacy",
+    siteName: "Clinvetia",
+    locale: "es_ES",
+    type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Clinvetia — Software veterinario con IA" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Política de privacidad",
     description: "Información detallada sobre cómo protegemos y gestionamos tus datos personales.",
+    images: ["/twitter-image"],
   },
 }
 
@@ -38,7 +43,7 @@ const sections = [
   },
   {
     title: "Estadísticas de visitas y clics",
-    content: "Con tu consentimiento para las cookies analíticas, medimos visitas, páginas vistas y clics con un sistema propio, sin servicios de analítica de terceros. Solo guardamos totales diarios agregados por página, tipo de clic, origen general y tipo de dispositivo, durante 400 días como máximo; no guardamos direcciones IP ni identificadores y no elaboramos perfiles de ninguna persona. Sin consentimiento, con las señales Do Not Track o Global Privacy Control activas, o navegando con una cuenta interna o de demostración, no se mide nada. El detalle está en la política de cookies."
+    content: "Con tu consentimiento para las cookies analíticas, medimos visitas, páginas vistas y clics con un sistema propio y, si está configurado, con Google Analytics 4 (Google), que solo se carga tras ese consentimiento; sin él no se hace ninguna petición a Google. Solo guardamos totales diarios agregados por página, tipo de clic, origen general y tipo de dispositivo, durante 400 días como máximo; no guardamos direcciones IP ni identificadores y no elaboramos perfiles de ninguna persona. Sin consentimiento, con las señales Do Not Track o Global Privacy Control activas, o navegando con una cuenta interna o de demostración, no se mide nada. El detalle está en la política de cookies."
   },
   {
     title: "Blog y vídeos",

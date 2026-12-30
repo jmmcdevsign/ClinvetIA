@@ -11,8 +11,9 @@ import { Button } from "@/components/ui/button"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { getSeoLandingConfig, type SeoLandingConfig } from "@/lib/seo-landings"
+import { SITE_URL } from "@/lib/site-url"
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
+const appUrl = SITE_URL
 
 export function SeoLandingPage({ config }: { config: SeoLandingConfig }) {
   const { locale } = useTranslationSkeleton()
@@ -84,12 +85,6 @@ export function SeoLandingPage({ config }: { config: SeoLandingConfig }) {
     audience: {
       "@type": "Audience",
       audienceType: "Clínicas veterinarias",
-    },
-    offers: {
-      "@type": "Offer",
-      url: `${appUrl}/demo`,
-      priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
     },
     url: pageUrl,
   }

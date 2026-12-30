@@ -23,10 +23,11 @@ import { CtaSection } from "@/components/marketing/cta-section"
 import { SeoLinkCluster } from "@/components/marketing/seo-link-cluster"
 import { BrandName } from "@/components/ui/brand-name"
 import { MarketingCard } from "@/components/ui/marketing-card"
+import { SITE_URL } from "@/lib/site-url"
 import { Icon } from "@/components/ui/icon"
 import { Separator } from "@/components/ui/separator"
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
+const appUrl = SITE_URL
 
 const features = [
   {
@@ -141,12 +142,6 @@ export default function SolucionPage() {
     audience: {
       "@type": "Audience",
       audienceType: "Clínicas veterinarias",
-    },
-    offers: {
-      "@type": "Offer",
-      url: `${appUrl}/demo`,
-      priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
     },
     url: `${appUrl}/solucion`,
   }

@@ -4,8 +4,9 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { SeoLinkCluster } from "@/components/marketing/seo-link-cluster"
+import { SITE_URL } from "@/lib/site-url"
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
+const appUrl = SITE_URL
 
 const FAQS = [
   {

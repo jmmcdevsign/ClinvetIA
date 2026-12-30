@@ -236,7 +236,7 @@ export default function MarketingPage() {
                         alt="Clinvetia Logo"
                         width={128}
                         height={128}
-                        loading="eager"
+                        priority
                         className="relative h-24 w-24 md:h-32 md:w-32 drop-shadow-[0_0_15px_rgba(var(--primary-rgb),0.4)]"
                       />
                     </div>
@@ -250,10 +250,10 @@ export default function MarketingPage() {
                   </motion.div>
                   <motion.h1 variants={fadeUp} className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
                     <span className="text-foreground">
-                      <TranslatableText text="Sistema de " />
+                      <TranslatableText text="Atención inteligente para " />
                     </span>
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-neon-cyan to-neon-green">
-                      <TranslatableText text="Atención Inteligente" />
+                      <TranslatableText text="clínicas veterinarias" />
                     </span>
                   </motion.h1>
           <motion.p variants={fadeUp} className="mt-6 text-lg text-muted-foreground sm:text-xl">

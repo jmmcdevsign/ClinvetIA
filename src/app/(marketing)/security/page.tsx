@@ -11,11 +11,16 @@ export const metadata: Metadata = {
     title: "Seguridad",
     description: "Detalles sobre nuestras medidas de seguridad y protección de la infraestructura.",
     url: "/security",
+    siteName: "Clinvetia",
+    locale: "es_ES",
+    type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Clinvetia — Software veterinario con IA" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Seguridad",
     description: "Detalles sobre nuestras medidas de seguridad y protección de la infraestructura.",
+    images: ["/twitter-image"],
   },
 }
 
