@@ -6,6 +6,7 @@ import { blogPostPath, clinvetiaVideos, sortedVideos } from "@/lib/videos"
 const routes = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/demo", changeFrequency: "monthly" as const, priority: 0.9 },
+  { path: "/precios", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/calculadora", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/contacto", changeFrequency: "monthly" as const, priority: 0.9 },
   { path: "/solucion", changeFrequency: "monthly" as const, priority: 0.8 },

@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest"
+
+import sitemap from "@/app/sitemap"
+import { pricingBreadcrumbSchema, pricingPlans, pricingSchema } from "./pricing"
+
+describe("planes de precios", () => {
+  it("Piloto cuesta 149 €/mes y Estándar 297 €/mes", () => {
+    expect(pricingPlans).toHaveLength(2)
+    expect(pricingPlans[0]).toMatchObject({ id: "piloto", priceEurPerMonth: 149 })
+    expect(pricingPlans[1]).toMatchObject({ id: "estandar", priceEurPerMonth: 297 })
+  })
+
+  it("solo promete triaje, agenda y recordatorios, sin WhatsApp operativo", () => {
+    const allowed = [
+      "Triaje de consultas con IA",
+      "Agenda y gestión de citas",
+      "Recordatorios automáticos",
+      "Todo lo del plan Piloto",
+    ]
+    for (const plan of pricingPlans) {
+      for (const feature of plan.features) {
+        expect(allowed).toContain(feature)
+      }
+    }
+    expect(JSON.stringify(pricingPlans)).not.toMatch(/whatsapp/i)
+  })
+
+  it("el plan Estándar es el destacado e incluye todo lo del Piloto", () => {
+    const estandar = pricingPlans[1]
+    expect(estandar.featured).toBe(true)
+    expect(pricingPlans[0].featured).toBe(false)
+    for (const feature of pricingPlans[0].features) {
+      expect(estandar.features).toContain(feature)
+    }
+  })
+})
+
+describe("schema de precios", () => {
+  it("publica una Offer mensual en EUR por plan, IVA no incluido", () => {
+    const schema = pricingSchema()
+    expect(schema["@type"]).toBe("Product")
+    expect(schema.url).toBe("https://www.clinvetia.com/precios")
+    expect(schema.offers).toHaveLength(2)
+    expect(schema.offers.map((offer) => offer.price)).toEqual([149, 297])
+    for (const offer of schema.offers) {
+      expect(offer["@type"]).toBe("Offer")
+      expect(offer.priceCurrency).toBe("EUR")
+      expect(offer.priceSpecification).toMatchObject({
+        "@type": "UnitPriceSpecification",
+        billingDuration: "P1M",
+        valueAddedTaxIncluded: false,
+      })
+    }
+  })
+
+  it("el breadcrumb apunta a la URL canónica de precios", () => {
+    const breadcrumb = pricingBreadcrumbSchema()
+    expect(breadcrumb.itemListElement[1]).toMatchObject({
+      position: 2,
+      name: "Precios",
+      item: "https://www.clinvetia.com/precios",
+    })
+  })
+
+  it("el sitemap incluye /precios una sola vez", () => {
+    const urls = sitemap().map((entry) => entry.url)
+    expect(urls.filter((url) => url === "https://www.clinvetia.com/precios")).toHaveLength(1)
+  })
+})

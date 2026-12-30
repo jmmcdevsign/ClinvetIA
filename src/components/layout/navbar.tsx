@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: "/escenarios",     label: "Escenarios"      },
   { href: "/como-funciona",  label: "Cómo funciona"  },
   { href: "/blog",           label: "Blog"           },
+  { href: "/precios",        label: "Precios"        },
   { href: "/contacto",      label: "Contacto"       },
 ] as const
 
