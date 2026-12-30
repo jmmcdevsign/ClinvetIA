@@ -1,0 +1,168 @@
+import Link from "next/link"
+import { ArrowRight, CheckCircle2, Crown, Heart, Languages, PawPrint, ShieldCheck } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { GlassCard } from "@/components/ui/GlassCard"
+import { Icon } from "@/components/ui/icon"
+import { TranslatableText } from "@/components/providers/translation-skeleton"
+import { pricingBreadcrumbSchema, pricingPlans, pricingSchema, type PricingPlan } from "@/lib/pricing"
+import { cn } from "@/lib/utils"
+
+const TRUST_ITEMS = [
+  {
+    icon: ShieldCheck,
+    title: "Sin permanencia",
+    description: "Cancela cuando quieras",
+  },
+  {
+    icon: Languages,
+    title: "Soporte en español",
+    description: "Te atendemos en tu idioma",
+  },
+  {
+    icon: PawPrint,
+    title: "Pensado para clínicas",
+    description: "Hecho para clínicas veterinarias",
+  },
+] as const
+
+function PlanCard({ plan }: { plan: PricingPlan }) {
+  const card = (
+    <GlassCard
+      variant={plan.featured ? "secondary" : "default"}
+      className={cn("flex h-full flex-col p-8", plan.featured && "rounded-[calc(1rem-2px)]")}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <Badge variant={plan.featured ? "secondary" : "primary"} className="text-sm uppercase">
+          {plan.featured ? <Icon icon={Crown} size="sm" variant="secondary" aria-hidden /> : null}
+          <TranslatableText text={plan.badge} />
+        </Badge>
+        {plan.featured ? <Icon icon={Heart} size="lg" variant="secondary" aria-hidden /> : null}
+      </div>
+
+      <h2 className="mt-6 text-4xl font-bold tracking-tight text-foreground">
+        <TranslatableText text={plan.name} />
+      </h2>
+      <p className="mt-3 min-h-12 text-base leading-relaxed text-muted-foreground">
+        <TranslatableText text={plan.description} />
+      </p>
+
+      <p className="mt-6 flex items-baseline gap-1.5">
+        <span className="text-5xl font-bold tracking-tight text-foreground">
+          {plan.priceEurPerMonth}€
+        </span>
+        <span className="text-base text-muted-foreground">
+          /<TranslatableText text="mes" />
+        </span>
+      </p>
+      <p className="mt-1.5 text-sm text-muted-foreground">
+        <TranslatableText text="IVA no incluido. Sin permanencia." />
+      </p>
+
+      <ul className="mt-7 flex flex-col gap-3.5 border-t border-border/60 pt-7">
+        {plan.features.map((feature) => (
+          <li key={feature} className="flex items-start gap-2.5 text-base text-foreground/90">
+            <Icon
+              icon={CheckCircle2}
+              size="default"
+              variant={plan.featured ? "secondary" : "primary"}
+              className="mt-0.5 shrink-0"
+              aria-hidden
+            />
+            <TranslatableText text={feature} />
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto pt-9">
+        <Button
+          variant={plan.featured ? "secondary" : "default"}
+          size="lg"
+          className="w-full"
+          asChild
+        >
+          <Link href="/demo" aria-label={`Reservar demo del plan ${plan.name}`}>
+            <TranslatableText text="Reservar demo" />
+            <Icon icon={ArrowRight} size="sm" aria-hidden />
+          </Link>
+        </Button>
+      </div>
+    </GlassCard>
+  )
+
+  if (!plan.featured) return card
+
+  return (
+    <div className="rounded-2xl bg-gradient-to-br from-secondary via-accent to-primary p-[2px] shadow-[0_0_35px_rgba(var(--secondary-rgb),0.35),0_0_70px_rgba(var(--primary-rgb),0.20)]">
+      {card}
+    </div>
+  )
+}
+
+export default function PreciosPage() {
+  return (
+    <div className="container mx-auto px-4 py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingBreadcrumbSchema()) }}
+      />
+
+      <div className="mx-auto max-w-5xl">
+        <div className="text-center">
+          <Badge variant="secondary" className="text-sm">
+            <Icon icon={Heart} size="sm" variant="secondary" aria-hidden />
+            <TranslatableText text="Para clínicas que quieren crecer" />
+          </Badge>
+          <h1 className="mt-5 text-5xl font-bold tracking-tight text-foreground md:text-6xl">
+            <TranslatableText text="Precios" />
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <TranslatableText text="Planes claros, sin permanencia. Elige cómo empezar y escala cuando tu clínica lo necesite." />
+          </p>
+          <div
+            aria-hidden
+            className="mx-auto mt-6 h-1 w-56 rounded-full bg-gradient-to-r from-secondary via-accent to-primary"
+          />
+        </div>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-2 md:items-stretch">
+          {pricingPlans.map((plan) => (
+            <PlanCard key={plan.id} plan={plan} />
+          ))}
+        </div>
+
+        <GlassCard className="mt-8 p-6">
+          <ul className="grid gap-6 sm:grid-cols-3">
+            {TRUST_ITEMS.map((item) => (
+              <li key={item.title} className="flex items-start gap-3">
+                <Icon icon={item.icon} size="lg" variant="primary" className="shrink-0" aria-hidden />
+                <span>
+                  <span className="block font-semibold text-foreground">
+                    <TranslatableText text={item.title} />
+                  </span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">
+                    <TranslatableText text={item.description} />
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </GlassCard>
+
+        <p className="mt-10 text-center text-base text-muted-foreground">
+          <TranslatableText text="¿No sabes qué plan elegir?" />{" "}
+          <Link
+            href="/contacto"
+            className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+          >
+            <TranslatableText text="Escríbenos y te recomendamos el ideal" /> →
+          </Link>
+        </p>
+      </div>
+    </div>
+  )
+}
