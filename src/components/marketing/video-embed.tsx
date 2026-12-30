@@ -47,7 +47,7 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
       nativeRef.current.volume = nextVolume / 100
       nativeRef.current.muted = nextMuted || nextVolume === 0
     }
-  }, [command, video.youtubeId, video.videoUrl])
+  }, [command, video.youtubeId])
 
   const changeVolume = (value: number) => {
     setVolume(value)
@@ -74,7 +74,7 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
       else void nativeRef.current.play()
     }
     setPlaying((value) => !value)
-  }, [command, playing, started, video.youtubeId])
+  }, [command, playing, started, video.youtubeId, video.videoUrl])
 
   const toggleFullscreen = useCallback(async () => {
     const frame = frameRef.current
