@@ -588,6 +588,17 @@ html {
   box-shadow: 0 0 18px rgba(var(--secondary-rgb), 0.50), inset 0 1px 0 rgba(var(--white-rgb), 0.20);
 }
 
+.badge-featured {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--secondary-foreground);
+  box-shadow: 0 0 18px rgba(var(--secondary-rgb), 0.45), inset 0 1px 0 rgba(var(--white-rgb), 0.25);
+}
+.badge-featured:hover {
+  background-color: var(--secondary);
+  box-shadow: 0 0 24px rgba(var(--secondary-rgb), 0.60), inset 0 1px 0 rgba(var(--white-rgb), 0.25);
+}
+
 .badge-destructive {
   background-color: rgba(var(--destructive-rgb), 0.12);
   border-color: rgba(var(--destructive-rgb), 0.55);
