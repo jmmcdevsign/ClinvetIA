@@ -1,8 +1,8 @@
 /**
  * Vídeos largos de Clinvetia publicados en la web (/blog).
  *
- * Flujo editorial acordado: cada lunes se publica un vídeo largo aquí y su
- * Short en Instagram y Facebook. Para añadir un vídeo, agrega una entrada a
+ * Flujo editorial acordado: cada jueves se publica un vídeo largo aquí y su
+ * Short en Instagram y Facebook (jmmcdevsign sale los lunes). Para añadir un vídeo, agrega una entrada a
  * `clinvetiaVideos` con su `youtubeId` (o `videoUrl` si se aloja fuera de
  * YouTube) y aparecerá automáticamente en la página, del más reciente al
  * más antiguo. No inventes fechas ni duraciones: usa las reales del vídeo.
@@ -62,7 +62,7 @@ export function sortedVideos(
 }
 
 export function youtubeEmbedUrl(youtubeId: string): string {
-  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?rel=0`
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?rel=0&controls=0&enablejsapi=1&playsinline=1&modestbranding=1&iv_load_policy=3`
 }
 
 export function videoBySlug(slug: string): ClinvetiaVideo | undefined {

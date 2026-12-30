@@ -44,7 +44,7 @@ describe("videos", () => {
 
   it("builds a privacy-enhanced YouTube embed URL", () => {
     expect(youtubeEmbedUrl("abc123")).toBe(
-      "https://www.youtube-nocookie.com/embed/abc123?rel=0",
+      "https://www.youtube-nocookie.com/embed/abc123?rel=0&controls=0&enablejsapi=1&playsinline=1&modestbranding=1&iv_load_policy=3",
     )
   })
 
