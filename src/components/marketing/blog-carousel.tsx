@@ -183,7 +183,7 @@ export function BlogCarousel({
               <GlassCard className="h-full p-4">
                 <Link
                   href={blogPostPath(video)}
-                  aria-label={`Leer el caso completo: ${video.title}`}
+                  aria-label={`Abrir el artículo: ${video.title}`}
                   className="relative block aspect-video overflow-hidden rounded-2xl bg-black ring-1 ring-white/10"
                   draggable={false}
                 >
