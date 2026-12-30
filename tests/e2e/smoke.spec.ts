@@ -97,8 +97,7 @@ test("blog topic badge navigates to the same family filter", async ({ page }) =>
   await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
   const badge = page.getByRole("link", { name: "Ver artículos de WhatsApp" })
   await expect(badge).toHaveAttribute("href", "/blog?tema=WhatsApp")
-  await page.mouse.move(640, 360)
-  await page.mouse.wheel(0, 900)
+  await badge.scrollIntoViewIfNeeded()
   await expect(badge).toBeInViewport({ timeout: 15000 })
   await badge.click()
   await expect(page).toHaveURL(/\/blog\?tema=WhatsApp$/)
@@ -122,6 +121,6 @@ test("blog and article render in English when EN is selected", async ({ page }) 
     timeout: 15000,
   })
   await expect(
-    page.getByRole("heading", { name: /The 11 pm WhatsApp/ }),
+    page.getByRole("heading", { name: /The 11pm WhatsApp/ }),
   ).toBeVisible()
 })
