@@ -72,7 +72,7 @@ test("/admin/login renders admin access", async ({ page }) => {
 })
 
 test("blog article shows horizontal 16:9 poster and sticky back link", async ({ page }) => {
-  await page.goto("/blog/whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir")
+  await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
   await page.waitForLoadState("domcontentloaded")
 
   const poster = page.locator('img[src="/blog/poster-horizontal-clinvetia.svg"]').first()
@@ -94,7 +94,7 @@ test("blog article shows horizontal 16:9 poster and sticky back link", async ({ 
 })
 
 test("blog topic badge navigates to the same family filter", async ({ page }) => {
-  await page.goto("/blog/whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir")
+  await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
   const badge = page.getByRole("link", { name: "Ver artículos de WhatsApp" })
   await expect(badge).toHaveAttribute("href", "/blog?tema=WhatsApp")
   await page.mouse.move(640, 360)
@@ -117,7 +117,7 @@ test("blog and article render in English when EN is selected", async ({ page }) 
   ).toBeVisible({
     timeout: 15000,
   })
-  await page.goto("/blog/whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir")
+  await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
   await expect(page.getByRole("link", { name: "Back to blog" })).toBeVisible({
     timeout: 15000,
   })

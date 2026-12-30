@@ -93,4 +93,18 @@ describe("VideoEmbed", () => {
     fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
     expect(requestFullscreen).toHaveBeenCalled()
   })
+
+  it("has volume slider and mute, and falls back to fixed fullscreen without API", () => {
+    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", { configurable: true, value: undefined })
+    const { container } = render(<VideoEmbed video={{ ...base, format: "long", youtubeId: "abc123" }} />)
+    fireEvent.click(screen.getByRole("button", { name: /reproducir vídeo/i }))
+    const slider = screen.getByLabelText(/volumen/i)
+    fireEvent.change(slider, { target: { value: "30" } })
+    expect(slider).toHaveValue("30")
+    fireEvent.click(screen.getByRole("button", { name: /silenciar/i }))
+    expect(screen.getByRole("button", { name: /activar sonido/i })).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
+    expect(container.querySelector("[data-video-format]")?.className).toContain("fixed")
+    expect(screen.getByRole("button", { name: /salir de pantalla completa/i })).toBeTruthy()
+  })
 })

@@ -1,49 +1,14 @@
 import Image from "next/image"
 import Link from "next/link"
-import {
-  CalendarCheck2,
-  CalendarDays,
-  Clapperboard,
-  ListChecks,
-  MessageSquare,
-  Play,
-} from "lucide-react"
+import { Play } from "lucide-react"
 
 import { Badge, badgeVariants } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { GlassCard } from "@/components/ui/GlassCard"
-import { Icon } from "@/components/ui/icon"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { VideoEmbed } from "@/components/marketing/video-embed"
 import { BlogDate } from "@/components/marketing/blog-date"
 import { blogPostPath, sortedVideos, topicPath, videosByTopic } from "@/lib/videos"
-
-const FLOW_STEPS = [
-  {
-    title: "WhatsApp",
-    text: "La persona dueña escribe a la clínica como siempre, también fuera de horario.",
-    icon: MessageSquare,
-    variant: "primary" as const,
-  },
-  {
-    title: "Triaje",
-    text: "Clinvetia entiende el caso, clasifica la urgencia y recoge lo esencial. No diagnostica: decide el equipo veterinario.",
-    icon: ListChecks,
-    variant: "secondary" as const,
-  },
-  {
-    title: "Agenda",
-    text: "Comprueba la disponibilidad real y propone el hueco que encaja con el caso.",
-    icon: CalendarDays,
-    variant: "primary" as const,
-  },
-  {
-    title: "Cita confirmada",
-    text: "La cita queda cerrada con su recordatorio, sin llamadas perdidas ni recepción desbordada.",
-    icon: CalendarCheck2,
-    variant: "secondary" as const,
-  },
-] as const
 
 export default async function BlogPage({
   searchParams,
@@ -118,7 +83,6 @@ export default async function BlogPage({
                   <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">
                     {featured.title}
                   </h2>
-                  <p className="text-muted-foreground">{featured.description}</p>
                   <p className="mt-4">
                     <Link
                       href={blogPostPath(featured)}
@@ -153,14 +117,14 @@ export default async function BlogPage({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/blog/poster-horizontal-clinvetia.svg"
-                    alt="Póster del primer vídeo largo de Clinvetia: clínica luminosa, WhatsApp, triaje, agenda y cita confirmada"
+                    alt="Clinvetia"
                     width={1600}
                     height={900}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                   <span className="absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white">
                     <Play className="h-4 w-4 fill-current" aria-hidden />
-                    El primer vídeo largo está en producción
+                    Clinvetia
                   </span>
                 </div>
                 <div className="flex flex-col gap-3 px-2 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
@@ -180,41 +144,6 @@ export default async function BlogPage({
               </GlassCard>
             )}
           </div>
-        </div>
-      </section>
-
-      {/* ── ASÍ ES CADA VÍDEO ─────────────────────────────────────────────── */}
-      <section className="pb-16 md:pb-24" aria-label="Así es cada vídeo">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
-            <Badge variant="secondary" className="mb-4">
-              <Clapperboard className="h-4 w-4" aria-hidden /> El formato
-            </Badge>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight md:text-4xl">
-              Un caso, cuatro pasos,{" "}
-              <span className="text-gradient-secondary">sin humo</span>
-            </h2>
-            <p className="text-muted-foreground">
-              Clínica luminosa y tranquila, con el equipo y la mascota
-              protagonistas, y la demo siempre igual que en la web.
-            </p>
-          </div>
-          <ol className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FLOW_STEPS.map((step, index) => (
-              <li key={step.title}>
-                <GlassCard variant={step.variant} className="h-full">
-                  <div className="mb-4 flex items-center justify-between">
-                    <Icon icon={step.icon} size="lg" variant={step.variant} aria-hidden />
-                    <span className="text-sm font-bold text-muted-foreground">
-                      {index + 1}/4
-                    </span>
-                  </div>
-                  <h3 className="mb-2 text-lg font-bold">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground">{step.text}</p>
-                </GlassCard>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -240,9 +169,6 @@ export default async function BlogPage({
                         {video.title}
                       </Link>
                     </h3>
-                      <p className="text-sm text-muted-foreground">
-                        {video.description}
-                      </p>
                     </div>
                   </GlassCard>
                 </li>
