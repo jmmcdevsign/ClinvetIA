@@ -38,19 +38,25 @@ export interface ClinvetiaVideo {
 
 export const clinvetiaVideos: readonly ClinvetiaVideo[] = [
   {
-    slug: "whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir",
-    title: "El WhatsApp de las 23 h: la urgencia que no espera a que abras",
+    slug: "whatsapp-urgencias-veterinarias-fuera-de-horario",
+    title: "El WhatsApp de las 23h: la urgencia que no espera a que abras",
     description:
-      "Cómo Clinvetia atiende por WhatsApp fuera de horario, clasifica la urgencia veterinaria y cierra la cita sin cargar a recepción.",
-    publishedAt: "2026-12-27",
+      "Qué pasa con las consultas veterinarias que llegan de noche por WhatsApp y cómo clasificarlas por urgencia y cerrar la cita sin cargar a recepción.",
+    publishedAt: "2026-12-30",
+    duration: "1:30",
+    youtubeId: "6APC1e76oEM",
     topics: ["WhatsApp", "Urgencias", "Triaje", "Agenda"],
     format: "long",
-    poster: "/blog/poster-horizontal-clinvetia.svg",
+    poster: "/blog/portada-whatsapp-23h.svg",
     posterVertical: "/blog/poster-estilo-videos-clinvetia.svg",
     body: [
-      "Son las 23:00 y una persona dueña escribe a la clínica porque su mascota no quiere comer y tiene la tripa hinchada. Si nadie responde, esa urgencia puede acabar en otra clínica.",
-      "Clinvetia entiende la consulta, clasifica la urgencia, verifica la agenda y propone el hueco que encaja. No diagnostica: clasifica y deriva, y la decisión clínica sigue siendo del equipo veterinario.",
-      "El resultado es una cita cerrada con su recordatorio, sin llamadas perdidas ni recepción desbordada al abrir.",
+      "Son las 23:00. La clínica está cerrada, recepción ya no está, y un dueño escribe por WhatsApp: «Toby no quiere comer y tiene la tripa hinchada».",
+      "Ese mensaje no puede esperar a mañana, pero tampoco debería depender de que alguien del equipo esté pendiente del móvil toda la noche. Y si nadie responde, esa urgencia no desaparece: se va a otra clínica.",
+      "Responder rápido no basta. El problema de fuera de horario no es solo contestar. Es entender qué está pasando, clasificar si es una urgencia o algo que puede esperar a primera hora, mirar la disponibilidad real de la agenda y cerrar la cita. Cuatro pasos que, hechos a mano y de madrugada, cargan justo a la persona que más falta hace por la mañana: recepción.",
+      "Así se resuelve el flujo. Con Clinvetia, la consulta entra por WhatsApp, se entiende y se clasifica por urgencia, y se cruza con la agenda para proponer el hueco que encaja. El dueño recibe la cita confirmada y su recordatorio, y el equipo se encuentra por la mañana el caso ordenado, con su prioridad ya marcada.",
+      "Importante: la IA no diagnostica. Clasifica y deriva; la decisión clínica sigue siendo del veterinario, como debe ser.",
+      "Lo que gana la clínica: ninguna consulta nocturna queda sin respuesta, recepción deja de ser el cuello de botella y el dueño siente que su clínica está ahí también a las 23:00. No es un chatbot que contesta por contestar: es un sistema de atención inteligente pensado para clínicas veterinarias.",
+      "¿Tu clínica responde fuera de horario? Reserva una demo en clinvetia.com y te enseñamos el flujo completo, de la consulta a la cita confirmada.",
     ],
   },
 ]
