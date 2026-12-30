@@ -126,7 +126,6 @@ export default async function BlogPostPage({
                 </div>
               ) : null}
               <div className="px-2 pt-6">
-                <p className="text-lg text-muted-foreground">{video.description}</p>
                 {video.body?.map((paragraph) => (
                   <p key={paragraph} className="mt-4 text-muted-foreground">
                     {paragraph}
@@ -176,7 +175,7 @@ export default async function BlogPostPage({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Síguenos en Instagram
+                      Ver los Shorts en Instagram
                     </a>
                   </Button>
                 </div>
