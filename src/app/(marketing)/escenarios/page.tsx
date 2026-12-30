@@ -240,8 +240,12 @@ export default function EscenariosPage() {
                 >
                   <Image src={caso.imagen} alt={caso.titulo} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   
-                  <div className="absolute inset-0 bg-background/80 backdrop-blur-md opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 pointer-events-none md:pointer-events-auto">
-                    <div className="grid w-full max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div
+                    data-escenario-overlay=""
+                    data-lenis-prevent
+                    className="absolute inset-0 flex max-h-full overflow-y-auto overscroll-contain bg-background/80 p-4 opacity-0 backdrop-blur-md transition-opacity duration-300 pointer-events-none [touch-action:pan-y] md:pointer-events-auto md:group-hover:opacity-100"
+                  >
+                    <div data-escenario-texto="" className="m-auto grid w-full max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
                       <DetailBox label="Problema" text={caso.descripcion} className="border-destructive/30 bg-destructive/10 text-destructive" fullWidth />
                       <DetailBox label="Mensaje" text={caso.mensaje} icon={MessageSquare} className="border-white/10 bg-white/5 text-primary" />
                       <DetailBox label="Sistema" text={caso.sistema} icon={Cog} className="border-white/10 bg-white/5 text-secondary" />

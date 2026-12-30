@@ -227,3 +227,47 @@ test("blog carousel filters posts by tag chips and badges on mobile", async ({
   await expect(page).toHaveURL(/\/blog$/)
   await expect(carousel.locator("[data-carousel-item]")).toHaveCount(1)
 })
+
+test("escenarios desktop hover overlay scrolls internally instead of cutting text", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 700 })
+  await page.goto("/escenarios")
+  const overlay = page.locator("[data-escenario-overlay]").first()
+  await overlay.scrollIntoViewIfNeeded()
+  await overlay.hover()
+  await expect(overlay).toHaveCSS("opacity", "1")
+  await expect(overlay).toHaveCSS("overflow-y", "auto")
+
+  const metrics = await overlay.evaluate((el) => ({
+    scrollHeight: el.scrollHeight,
+    clientHeight: el.clientHeight,
+    scrollTop: el.scrollTop,
+  }))
+  expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight)
+  expect(metrics.scrollTop).toBe(0)
+  // La primera caja no queda cortada por arriba al abrir el hover.
+  await expect(overlay.getByText("Problema", { exact: true })).toBeVisible()
+
+  const box = await overlay.boundingBox()
+  expect(box).not.toBeNull()
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
+  await page.mouse.wheel(0, 600)
+  await expect
+    .poll(() => overlay.evaluate((el) => el.scrollTop))
+    .toBeGreaterThan(0)
+
+  // Al final del scroll interno se alcanza la última caja, sin corte.
+  await overlay.evaluate((el) => {
+    el.scrollTop = el.scrollHeight
+  })
+  const resultado = overlay.getByText(
+    "El perro es atendido a primera hora, evitando complicaciones.",
+  )
+  await expect(resultado).toBeVisible()
+  const resultadoBox = await resultado.boundingBox()
+  expect(resultadoBox).not.toBeNull()
+  expect(resultadoBox!.y + resultadoBox!.height).toBeLessThanOrEqual(
+    box!.y + box!.height + 1,
+  )
+})
