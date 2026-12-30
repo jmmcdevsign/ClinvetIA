@@ -46,8 +46,8 @@ describe("Badge featured (Más elegido)", () => {
   it("el fondo es sólido y el texto usa el token de contraste", () => {
     const rule = globalsCss.match(/\.badge-featured \{([^}]*)\}/)?.[1] ?? ""
 
-    expect(rule).toContain("background-color: var(--secondary);")
-    expect(rule).toContain("color: var(--secondary-foreground);")
+    expect(rule).toContain("background-color: var(--pricing-featured-badge);")
+    expect(rule).toContain("color: var(--pricing-featured-badge-foreground);")
     expect(rule).not.toMatch(/background-color:\s*rgba/)
   })
 
@@ -55,8 +55,8 @@ describe("Badge featured (Más elegido)", () => {
     ["claro", ":root {"],
     ["oscuro", ".dark {"],
   ])("cumple WCAG AA (≥4.5:1) en tema %s", (_theme, blockStart) => {
-    const background = tokenInBlock(blockStart, "--secondary")
-    const foreground = tokenInBlock(blockStart, "--secondary-foreground")
+    const background = tokenInBlock(blockStart, "--pricing-featured-badge")
+    const foreground = tokenInBlock(blockStart, "--pricing-featured-badge-foreground")
 
     expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5)
   })

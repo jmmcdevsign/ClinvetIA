@@ -33,33 +33,48 @@ function contrastRatio(foreground: string, background: string): number {
 }
 
 describe("Tarjeta Estándar de precios", () => {
-  it("usa superficie sólida y CTA sólido, sin cristal translúcido", () => {
+  it("usa colores corporativos exactos sobre superficie legible y CTA sólido", () => {
     const cardRule = globalsCss.match(/\.pricing-featured-card \{([^}]*)\}/)?.[1] ?? ""
     const ctaRule = globalsCss.match(/\.pricing-featured-cta \{([^}]*)\}/)?.[1] ?? ""
 
     expect(pageSource).toContain("pricing-featured-card")
     expect(pageSource).toContain("pricing-featured-cta")
-    expect(cardRule).toContain("background: var(--card);")
-    expect(cardRule).toContain("color: var(--card-foreground);")
+    expect(cardRule).toContain("linear-gradient(")
+    expect(cardRule).toContain("var(--pricing-featured-from)")
+    expect(cardRule).toContain("var(--pricing-featured-via)")
+    expect(cardRule).toContain("var(--pricing-featured-to)")
+    expect(cardRule).toContain("var(--pricing-featured-surface)")
+    expect(pageSource).toContain("pricing-featured-frame")
+    expect(cardRule).toContain("--foreground: var(--pricing-featured-foreground);")
+    expect(cardRule).toContain("--muted-foreground: var(--pricing-featured-muted);")
     expect(cardRule).toContain("backdrop-filter: none;")
-    expect(cardRule).not.toMatch(/background:\s*(rgba|linear-gradient)/)
-    expect(ctaRule).toContain("background-color: var(--secondary);")
-    expect(ctaRule).toContain("color: var(--secondary-foreground);")
+    expect(ctaRule).toContain("background-color: var(--pricing-featured-cta);")
+    expect(ctaRule).toContain("color: var(--pricing-featured-cta-foreground);")
   })
 
   it.each([
     ["claro", ":root {"],
     ["oscuro", ".dark {"],
-  ])("todo el texto cumple WCAG AA en tema %s", (_theme, blockStart) => {
-    const card = tokenInBlock(blockStart, "--card")
+  ])("colores corporativos exactos y texto WCAG AA en tema %s", (_theme, blockStart) => {
+    expect(tokenInBlock(blockStart, "--pricing-featured-from")).toBe("#db2777")
+    expect(tokenInBlock(blockStart, "--pricing-featured-via")).toBe("#0284c7")
+    expect(tokenInBlock(blockStart, "--pricing-featured-to")).toBe("#16a34a")
+    const surface = tokenInBlock(blockStart, "--pricing-featured-surface")
+    const foreground = tokenInBlock(blockStart, "--pricing-featured-foreground")
+    const muted = tokenInBlock(blockStart, "--pricing-featured-muted")
 
-    expect(contrastRatio(tokenInBlock(blockStart, "--card-foreground"), card)).toBeGreaterThanOrEqual(4.5)
-    expect(contrastRatio(tokenInBlock(blockStart, "--foreground"), card)).toBeGreaterThanOrEqual(4.5)
-    expect(contrastRatio(tokenInBlock(blockStart, "--muted-foreground"), card)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(foreground, surface)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(muted, surface)).toBeGreaterThanOrEqual(4.5)
     expect(
       contrastRatio(
-        tokenInBlock(blockStart, "--secondary-foreground"),
-        tokenInBlock(blockStart, "--secondary"),
+        tokenInBlock(blockStart, "--pricing-featured-cta-foreground"),
+        tokenInBlock(blockStart, "--pricing-featured-cta"),
+      ),
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrastRatio(
+        tokenInBlock(blockStart, "--pricing-featured-badge-foreground"),
+        tokenInBlock(blockStart, "--pricing-featured-badge"),
       ),
     ).toBeGreaterThanOrEqual(4.5)
   })

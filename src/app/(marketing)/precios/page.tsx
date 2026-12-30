@@ -40,7 +40,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
           {plan.featured ? <Icon icon={Crown} size="sm" aria-hidden /> : null}
           <TranslatableText text={plan.badge} />
         </Badge>
-        {plan.featured ? <Icon icon={Heart} size="lg" variant="secondary" aria-hidden /> : null}
+        {plan.featured ? <Icon icon={Heart} size="lg" variant="secondary" className="pricing-featured-heart" aria-hidden /> : null}
       </div>
 
       <h2 className="mt-6 text-4xl font-bold tracking-tight text-foreground">
@@ -69,7 +69,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
               icon={CheckCircle2}
               size="default"
               variant={plan.featured ? "secondary" : "primary"}
-              className="mt-0.5 shrink-0"
+              className={cn("mt-0.5 shrink-0", plan.featured && "pricing-featured-check")}
               aria-hidden
             />
             <TranslatableText text={feature} />
@@ -96,7 +96,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
   if (!plan.featured) return card
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-secondary via-accent to-primary p-[2px] shadow-[0_0_35px_rgba(var(--secondary-rgb),0.35),0_0_70px_rgba(var(--primary-rgb),0.20)]">
+    <div className="pricing-featured-frame rounded-2xl p-[2px]">
       {card}
     </div>
   )
