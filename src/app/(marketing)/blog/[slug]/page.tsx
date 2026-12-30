@@ -7,18 +7,21 @@ import { Button } from "@/components/ui/button"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { VideoEmbed } from "@/components/marketing/video-embed"
 import { BlogDate } from "@/components/marketing/blog-date"
+import { SITE_URL } from "@/lib/site-url"
 import {
   blogPostPath,
   clinvetiaVideos,
+  iso8601Duration,
   videoBySlug,
   videoFormat,
   videoFrameClass,
   videoPoster,
   relatedVideos,
   topicPath,
+  youtubeEmbedUrl,
 } from "@/lib/videos"
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
+const appUrl = SITE_URL
 
 export function generateStaticParams() {
   return clinvetiaVideos.map((video) => ({ slug: video.slug }))
@@ -33,6 +36,8 @@ export async function generateMetadata({
   const video = videoBySlug(slug)
   if (!video) return {}
   const path = blogPostPath(video)
+  const socialImage =
+    video.poster && !video.poster.endsWith(".svg") ? video.poster : "/opengraph-image"
   return {
     title: video.title,
     description: video.description,
@@ -43,15 +48,18 @@ export async function generateMetadata({
       title: `${video.title} · Blog Clinvetia`,
       description: video.description,
       url: path,
+      siteName: "Clinvetia",
+      locale: "es_ES",
       publishedTime: video.publishedAt,
+      modifiedTime: video.publishedAt,
       tags: [...video.topics],
-      images: video.poster ? [{ url: video.poster, alt: video.title }] : undefined,
+      images: [{ url: socialImage, alt: video.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${video.title} · Blog Clinvetia`,
       description: video.description,
-      images: video.poster ? [video.poster] : undefined,
+      images: [socialImage === "/opengraph-image" ? "/twitter-image" : socialImage],
     },
   }
 }
@@ -65,18 +73,56 @@ export default async function BlogPostPage({
   const video = videoBySlug(slug)
   if (!video) notFound()
 
+  const postUrl = `${appUrl}${blogPostPath(video)}`
+  const thumbnailUrl =
+    video.poster && !video.poster.endsWith(".svg")
+      ? `${appUrl}${video.poster}`
+      : `${appUrl}/opengraph-image`
+  const organization = { "@type": "Organization", name: "Clinvetia", url: appUrl }
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": video.youtubeId || video.videoUrl ? "VideoObject" : "BlogPosting",
-    headline: video.title,
-    name: video.title,
-    description: video.description,
-    datePublished: video.publishedAt,
-    url: `${appUrl}${blogPostPath(video)}`,
-    image: video.poster ? `${appUrl}${video.poster}` : undefined,
-    author: { "@type": "Organization", name: "Clinvetia", url: appUrl },
-    publisher: { "@type": "Organization", name: "Clinvetia", url: appUrl },
-    keywords: video.topics.join(", "),
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: video.title,
+        description: video.description,
+        datePublished: video.publishedAt,
+        dateModified: video.publishedAt,
+        inLanguage: "es-ES",
+        url: postUrl,
+        mainEntityOfPage: postUrl,
+        image: thumbnailUrl,
+        author: organization,
+        publisher: organization,
+        keywords: video.topics.join(", "),
+      },
+      ...(video.youtubeId || video.videoUrl
+        ? [
+            {
+              "@type": "VideoObject",
+              name: video.title,
+              description: video.description,
+              thumbnailUrl,
+              uploadDate: video.publishedAt,
+              duration: iso8601Duration(video.duration),
+              inLanguage: "es-ES",
+              url: postUrl,
+              ...(video.youtubeId
+                ? { embedUrl: youtubeEmbedUrl(video.youtubeId) }
+                : { contentUrl: video.videoUrl }),
+              publisher: organization,
+            },
+          ]
+        : []),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: appUrl },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${appUrl}/blog` },
+          { "@type": "ListItem", position: 3, name: video.title, item: postUrl },
+        ],
+      },
+    ],
   }
 
   return (

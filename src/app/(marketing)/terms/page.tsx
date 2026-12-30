@@ -11,11 +11,16 @@ export const metadata: Metadata = {
     title: "Términos de uso",
     description: "Términos y condiciones legales para el uso de la plataforma Clinvetia.",
     url: "/terms",
+    siteName: "Clinvetia",
+    locale: "es_ES",
+    type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Clinvetia — Software veterinario con IA" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Términos de uso",
     description: "Términos y condiciones legales para el uso de la plataforma Clinvetia.",
+    images: ["/twitter-image"],
   },
 }
 

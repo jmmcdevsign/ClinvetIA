@@ -124,3 +124,20 @@ export function relatedVideos(
       other.topics.some((t) => topics.has(t.toLocaleLowerCase("es-ES"))),
   )
 }
+
+/** Duración legible ("1:30" o "1:02:03") a ISO 8601 ("PT1M30S") para VideoObject. */
+export function iso8601Duration(duration: string | undefined): string | undefined {
+  if (!duration) return undefined
+  const parts = duration.split(":").map((part) => Number(part))
+  if (parts.length < 2 || parts.length > 3 || parts.some((part) => !Number.isInteger(part) || part < 0)) {
+    return undefined
+  }
+  const [hours, minutes, seconds] =
+    parts.length === 3 ? parts : [0, parts[0], parts[1]]
+  const segments = [
+    hours > 0 ? `${hours}H` : "",
+    minutes > 0 ? `${minutes}M` : "",
+    seconds > 0 || (hours === 0 && minutes === 0) ? `${seconds}S` : "",
+  ].join("")
+  return `PT${segments}`
+}

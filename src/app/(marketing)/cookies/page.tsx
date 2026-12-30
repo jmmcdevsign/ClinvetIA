@@ -11,11 +11,16 @@ export const metadata: Metadata = {
     title: "Política de cookies",
     description: "Información sobre cómo utilizamos las cookies para mejorar tu experiencia.",
     url: "/cookies",
+    siteName: "Clinvetia",
+    locale: "es_ES",
+    type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Clinvetia — Software veterinario con IA" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Política de cookies",
     description: "Información sobre cómo utilizamos las cookies para mejorar tu experiencia.",
+    images: ["/twitter-image"],
   },
 }
 
@@ -30,7 +35,7 @@ const sections = [
   },
   {
     title: "Cookies Analíticas (medición propia)",
-    content: "Solo si aceptas la categoría analítica, contamos visitas, páginas vistas y clics en enlaces con un sistema propio de Clinvetia, sin Google Analytics ni ningún otro tercero. Guardamos únicamente totales diarios agregados por página, tipo de clic, origen general (directo, buscadores, redes sociales u otros sitios) y tipo de dispositivo (móvil, tableta o escritorio). No guardamos tu dirección IP, ni identificadores de usuario o de dispositivo, ni el historial de navegación de ninguna persona, y los totales se borran automáticamente a los 400 días. La cookie cookie_analytics solo recuerda tu elección durante 180 días."
+    content: "Solo si aceptas la categoría analítica, contamos visitas, páginas vistas y clics en enlaces con un sistema propio de Clinvetia y, si está configurado, con Google Analytics 4 (Google), que solo se carga tras tu aceptación: sin ella no se hace ninguna petición a Google. Guardamos únicamente totales diarios agregados por página, tipo de clic, origen general (directo, buscadores, redes sociales u otros sitios) y tipo de dispositivo (móvil, tableta o escritorio). No guardamos tu dirección IP, ni identificadores de usuario o de dispositivo, ni el historial de navegación de ninguna persona, y los totales se borran automáticamente a los 400 días. La cookie cookie_analytics solo recuerda tu elección durante 180 días."
   },
   {
     title: "Qué no se mide nunca",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
   blogPostPath,
+  iso8601Duration,
   clinvetiaVideos,
   sortedVideos,
   videoBySlug,
@@ -92,5 +93,20 @@ describe("familias del blog", () => {
     expect(relatedVideos(post, [post, sibling]).map((v) => v.slug)).toEqual([
       "otro-caso",
     ])
+  })
+})
+
+describe("iso8601Duration", () => {
+  it("convierte duraciones legibles a ISO 8601", () => {
+    expect(iso8601Duration("1:30")).toBe("PT1M30S")
+    expect(iso8601Duration("0:45")).toBe("PT45S")
+    expect(iso8601Duration("1:02:03")).toBe("PT1H2M3S")
+    expect(iso8601Duration("2:00")).toBe("PT2M")
+  })
+
+  it("devuelve undefined sin duración válida", () => {
+    expect(iso8601Duration(undefined)).toBeUndefined()
+    expect(iso8601Duration("90")).toBeUndefined()
+    expect(iso8601Duration("a:b")).toBeUndefined()
   })
 })

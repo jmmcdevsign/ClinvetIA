@@ -9,8 +9,7 @@ import { GlobalBackground } from "@/components/ui/global-background";
 import { Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import "./[locale]/globals.css";
-
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
+import { SITE_URL as appUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
@@ -38,10 +37,10 @@ export const metadata: Metadata = {
     description: "Software veterinario potenciado con IA. Más tiempo para tus pacientes, menos papeleo.",
     images: [
       {
-        url: "/logo.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Clinvetia",
+        alt: "Clinvetia — Software veterinario con IA",
       },
     ],
   },
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Clinvetia - Software Veterinario con IA",
     description: "Software veterinario potenciado con IA. Más tiempo para tus pacientes, menos papeleo.",
-    images: ["/logo.png"],
+    images: ["/twitter-image"],
   },
   robots: {
     index: true,
@@ -69,7 +68,9 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
+    google:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      process.env.GOOGLE_SITE_VERIFICATION,
   },
 };
 
@@ -93,7 +94,11 @@ export default function RootLayout({
               name: "Clinvetia",
               url: appUrl,
               logo: `${appUrl}/logo.png`,
-              sameAs: [],
+              email: "info@clinvetia.com",
+              sameAs: [
+                "https://instagram.com/clinvetia",
+                "https://www.youtube.com/@clinvetia",
+              ],
             }),
           }}
         />
@@ -106,11 +111,8 @@ export default function RootLayout({
               name: "Clinvetia",
               applicationCategory: "BusinessApplication",
               operatingSystem: "Web",
-              offers: {
-                "@type": "Offer",
-                price: "0",
-                priceCurrency: "EUR",
-              },
+              description:
+                "Software veterinario con IA para atención, triaje y agenda en clínicas veterinarias.",
               url: appUrl,
               inLanguage: "es-ES",
             }),
@@ -124,7 +126,7 @@ export default function RootLayout({
               "@type": "WebSite",
               name: "Clinvetia",
               url: appUrl,
-              inLanguage: "es",
+              inLanguage: "es-ES",
             }),
           }}
         />

@@ -1,13 +1,8 @@
 import type { MetadataRoute } from "next"
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
-const host = (() => {
-  try {
-    return new URL(appUrl).hostname
-  } catch {
-    return "clinvetia.com"
-  }
-})()
+import { SITE_URL } from "@/lib/site-url"
+
+const host = new URL(SITE_URL).hostname
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -15,10 +10,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/dashboard", "/bookings", "/contacts", "/users", "/audit", "/mail", "/login"],
+        disallow: ["/api/", "/admin", "/admin/", "/dashboard", "/bookings", "/contacts", "/users", "/audit", "/mail", "/login", "/calendar", "/demo-playbook", "/estadisticas"],
       },
     ],
-    sitemap: `${appUrl}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
     host,
   }
 }
