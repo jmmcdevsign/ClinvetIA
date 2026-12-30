@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from "lucide-react"
+import { Maximize, Minimize, Pause, Play, Volume2, VolumeX, X } from "lucide-react"
 import {
   videoFormat,
   videoFrameClass,
@@ -76,54 +76,152 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
     setPlaying((value) => !value)
   }, [command, playing, started, video.youtubeId, video.videoUrl])
 
-  const toggleFullscreen = useCallback(async () => {
+  const nativeActiveRef = useRef(false)
+
+  const exitFullscreen = useCallback(() => {
+    setExpanded(false)
+    nativeActiveRef.current = false
+    setNativeFs(false)
+    const doc = document as Document & { webkitExitFullscreen?: () => Promise<void> }
+    try {
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+      else if (doc.webkitExitFullscreen) void doc.webkitExitFullscreen()
+    } catch {
+      // El modo inmersivo fijo ya se ha cerrado; el nativo es solo mejora.
+    }
+  }, [])
+
+  const toggleFullscreen = useCallback(() => {
     const frame = frameRef.current
     if (!frame) return
-    if (document.fullscreenElement) {
-      await document.exitFullscreen()
+    if (expanded || nativeActiveRef.current) {
+      exitFullscreen()
       return
     }
-    if (expanded) {
-      setExpanded(false)
-      return
-    }
+    // SIEMPRE primero el modo inmersivo fijo (100dvw/100dvh): en iPhone
+    // Safari no hay Fullscreen API para contenedores y depender de ella
+    // dejaba el botón sin efecto visible. El nativo se intenta después,
+    // solo como mejora, y si falla o no existe se mantiene el fijo.
+    setExpanded(true)
     try {
-      const el = frame as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> }
-      if (el.requestFullscreen) await el.requestFullscreen()
-      else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen()
-      else setExpanded(true)
+      const el = frame as HTMLElement & {
+        webkitRequestFullscreen?: () => Promise<void> | void
+      }
+      const request = el.requestFullscreen
+        ? el.requestFullscreen()
+        : el.webkitRequestFullscreen
+          ? el.webkitRequestFullscreen()
+          : undefined
+      if (request && typeof request.catch === "function") {
+        request.catch(() => {
+          nativeActiveRef.current = false
+          setNativeFs(false)
+        })
+      }
     } catch {
-      setExpanded(true)
+      nativeActiveRef.current = false
+      setNativeFs(false)
     }
-  }, [expanded])
+  }, [expanded, exitFullscreen])
 
   useEffect(() => {
     const onChange = () => {
-      setNativeFs(Boolean(document.fullscreenElement))
-      if (!document.fullscreenElement) setExpanded(false)
+      const active = Boolean(document.fullscreenElement)
+      if (active) {
+        nativeActiveRef.current = true
+        setNativeFs(true)
+      } else if (nativeActiveRef.current) {
+        // Esc del navegador salió del nativo: salir también del inmersivo.
+        nativeActiveRef.current = false
+        setNativeFs(false)
+        setExpanded(false)
+      }
     }
     document.addEventListener("fullscreenchange", onChange)
-    return () => document.removeEventListener("fullscreenchange", onChange)
+    document.addEventListener("webkitfullscreenchange", onChange)
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange)
+      document.removeEventListener("webkitfullscreenchange", onChange)
+    }
   }, [])
 
   useEffect(() => {
     if (!expanded) return
-    const previous = document.body.style.overflow
+    const previousBodyOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
     document.body.style.overflow = "hidden"
-    return () => {
-      document.body.style.overflow = previous
+    document.documentElement.style.overflow = "hidden"
+    // Causa raíz en iPhone: un ancestro con backdrop-filter/filter/transform
+    // (la tarjeta Liquid Glass) crea bloque contenedor y el `fixed inset-0`
+    // quedaba atrapado dentro de la tarjeta en vez de ocupar el viewport.
+    // Se neutralizan esos ancestros mientras dura el inmersivo (quedan
+    // tapados por el overlay oscuro) y se restauran al salir, sin mover
+    // el iframe de sitio para no reiniciar la reproducción.
+    const neutralized: Array<{
+      el: HTMLElement
+      backdropFilter: string
+      filter: string
+      transform: string
+      willChange: string
+      contain: string
+    }> = []
+    let ancestor =
+      document.querySelector('[data-video-immersive="true"]')?.parentElement ?? null
+    while (ancestor && ancestor !== document.body) {
+      const style = window.getComputedStyle(ancestor)
+      if (
+        style.backdropFilter !== "none" ||
+        style.filter !== "none" ||
+        style.transform !== "none" ||
+        style.willChange.includes("transform") ||
+        style.contain !== "none"
+      ) {
+        neutralized.push({
+          el: ancestor,
+          backdropFilter: ancestor.style.backdropFilter,
+          filter: ancestor.style.filter,
+          transform: ancestor.style.transform,
+          willChange: ancestor.style.willChange,
+          contain: ancestor.style.contain,
+        })
+        ancestor.style.backdropFilter = "none"
+        ancestor.style.setProperty("-webkit-backdrop-filter", "none")
+        ancestor.style.filter = "none"
+        ancestor.style.transform = "none"
+        ancestor.style.willChange = "auto"
+        ancestor.style.contain = "none"
+      }
+      ancestor = ancestor.parentElement
     }
-  }, [expanded])
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") exitFullscreen()
+    }
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+      for (const item of neutralized) {
+        item.el.style.backdropFilter = item.backdropFilter
+        item.el.style.removeProperty("-webkit-backdrop-filter")
+        item.el.style.filter = item.filter
+        item.el.style.transform = item.transform
+        item.el.style.willChange = item.willChange
+        item.el.style.contain = item.contain
+      }
+      document.removeEventListener("keydown", onKeyDown)
+    }
+  }, [expanded, exitFullscreen])
 
   const isFullscreen = expanded || nativeFs
   return (
     <div
       ref={frameRef}
       data-video-stage=""
+      data-video-immersive={expanded ? "true" : "false"}
       className={
         expanded
-          ? "fixed inset-0 z-[100] flex items-center justify-center bg-black p-0"
-          : "relative rounded-[1.75rem] bg-[#04060c] p-2 shadow-[0_24px_70px_-18px_rgba(2,6,23,0.85)] ring-1 ring-black/60 sm:p-3 [&:fullscreen]:flex [&:fullscreen]:items-center [&:fullscreen]:justify-center [&:fullscreen]:rounded-none [&:fullscreen]:bg-black [&:fullscreen]:p-0"
+          ? "fixed inset-0 z-[9999] flex h-[100dvh] w-[100dvw] items-center justify-center bg-black p-0"
+          : "relative rounded-[1.75rem] bg-[#04060c] p-2 shadow-[0_24px_70px_-18px_rgba(2,6,23,0.85)] ring-1 ring-black/60 sm:p-3 [&:fullscreen]:flex [&:fullscreen]:h-full [&:fullscreen]:w-full [&:fullscreen]:items-center [&:fullscreen]:justify-center [&:fullscreen]:rounded-none [&:fullscreen]:bg-black [&:fullscreen]:p-0"
       }
     >
     <div
@@ -188,20 +286,32 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
           )}
         </button>
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-12 items-center justify-between bg-black/95 px-3 sm:px-4">
+        <div className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-black/95 px-3 sm:px-4 ${isFullscreen ? "h-[calc(3rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)]" : "pointer-events-none h-12"}`}>
           <span className="text-xs font-bold tracking-widest text-white">
             {"{ VIDEO // "}
             <span className="text-secondary">CLINVETIA</span>
             {" }"}
           </span>
-          {video.duration && (
-            <span className="rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
-              {video.duration}
-            </span>
-          )}
+          <span className="flex items-center gap-2">
+            {video.duration && (
+              <span className="rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
+                {video.duration}
+              </span>
+            )}
+            {isFullscreen && (
+              <button
+                type="button"
+                onClick={exitFullscreen}
+                aria-label="Cerrar pantalla completa"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white"
+              >
+                <X className="h-5 w-5" aria-hidden />
+              </button>
+            )}
+          </span>
         </div>
 
-        <div className={`absolute inset-x-0 bottom-0 z-10 flex h-14 items-center gap-1.5 bg-black/95 py-2 pl-2 sm:gap-3 sm:pl-4 ${isFullscreen ? "pr-3 sm:pr-4" : "pr-24 [@media(orientation:landscape)]:pr-4"}`}>
+        <div className={`absolute inset-x-0 bottom-0 z-10 flex items-center gap-1.5 bg-black/95 py-2 pl-2 sm:gap-3 sm:pl-4 ${isFullscreen ? "h-[calc(3.5rem+env(safe-area-inset-bottom))] pb-[calc(0.5rem+env(safe-area-inset-bottom))] pr-3 [@media(orientation:landscape)]:gap-3 [@media(orientation:landscape)]:pr-4 [@media(orientation:portrait)]:gap-1.5" : "h-14 pr-24 [@media(orientation:landscape)]:pr-4"}`}>
           <button
             type="button"
             onClick={toggle}
@@ -230,7 +340,7 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
             <button type="button" onClick={toggleMute} aria-label={muted || volume === 0 ? "Activar sonido" : "Silenciar"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/60 text-white">
               {muted || volume === 0 ? <VolumeX className="h-5 w-5" aria-hidden /> : <Volume2 className="h-5 w-5" aria-hidden />}
             </button>
-            <input type="range" min={0} max={100} value={muted ? 0 : volume} onChange={(e) => changeVolume(Number(e.target.value))} aria-label="Volumen" className="w-full min-w-0 max-w-24 flex-1 accent-[var(--secondary)] [@media(orientation:landscape)]:max-w-44 sm:max-w-44" />
+            <input type="range" min={0} max={100} value={muted ? 0 : volume} onChange={(e) => changeVolume(Number(e.target.value))} aria-label="Volumen" className="w-full min-w-0 max-w-20 flex-1 accent-[var(--secondary)] [@media(orientation:landscape)]:max-w-44 sm:max-w-44" />
           </div>
         </div>
       </div>

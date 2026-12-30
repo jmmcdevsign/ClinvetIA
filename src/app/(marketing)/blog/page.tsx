@@ -8,6 +8,7 @@ import { GlassCard } from "@/components/ui/GlassCard"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { VideoEmbed } from "@/components/marketing/video-embed"
 import { BlogDate } from "@/components/marketing/blog-date"
+import { BlogCarousel } from "@/components/marketing/blog-carousel"
 import { blogPostPath, sortedVideos, topicPath, videosByTopic } from "@/lib/videos"
 
 export default async function BlogPage({
@@ -17,7 +18,7 @@ export default async function BlogPage({
 }) {
   const { tema } = await searchParams
   const videos = tema ? videosByTopic(tema) : sortedVideos()
-  const [featured, ...rest] = videos
+  const [featured] = videos
 
   return (
     <div className="relative">
@@ -147,36 +148,17 @@ export default async function BlogPage({
         </div>
       </section>
 
-      {/* ── ARCHIVO ───────────────────────────────────────────────────────── */}
-      {rest.length > 0 && (
-        <section className="pb-16 md:pb-24" aria-label="Vídeos anteriores">
-          <div className="container mx-auto px-4">
-            <h2 className="mx-auto mb-8 max-w-6xl text-3xl font-bold tracking-tight">
-              Vídeos anteriores
-            </h2>
-            <ul className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-              {rest.map((video) => (
-                <li key={video.slug}>
-                  <GlassCard className="h-full p-4">
-                    <VideoEmbed video={video} />
-                    <div className="px-2 pt-4">
-                      <p className="mb-1 text-sm font-medium text-muted-foreground">
-                        <BlogDate isoDate={video.publishedAt} />
-                        {video.duration ? ` · ${video.duration}` : ""}
-                      </p>
-                      <h3 className="mb-2 text-xl font-bold">
-                      <Link href={blogPostPath(video)} className="hover:underline">
-                        {video.title}
-                      </Link>
-                    </h3>
-                    </div>
-                  </GlassCard>
-                </li>
-              ))}
-            </ul>
+      {/* ── CARRUSEL DE POSTS/VÍDEOS POR ETIQUETA ────────────────────────── */}
+      <section className="pb-16 md:pb-24" aria-label="Posts y vídeos por etiqueta">
+        <div className="container mx-auto px-4">
+          <h2 className="mx-auto mb-8 max-w-6xl text-3xl font-bold tracking-tight">
+            Posts y vídeos
+          </h2>
+          <div className="mx-auto max-w-6xl">
+            <BlogCarousel videos={sortedVideos()} initialTag={tema} />
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       <CtaSection
         badge="¿Lo vemos en tu clínica?"

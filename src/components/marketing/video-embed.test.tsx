@@ -111,4 +111,52 @@ describe("VideoEmbed", () => {
     expect(fs.compareDocumentPosition(slider) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(container.querySelector("[data-video-stage]")).toBeTruthy()
   })
+
+  it("stays in fixed immersive mode when requestFullscreen rejects (iPhone Safari)", async () => {
+    const requestFullscreen = vi.fn().mockRejectedValue(new Error("not supported"))
+    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+      configurable: true,
+      value: requestFullscreen,
+    })
+    const { container } = render(
+      <div data-glass-card="" style={{ backdropFilter: "blur(12px)" }}>
+        <VideoEmbed video={{ ...base, format: "long", youtubeId: "abc123" }} />
+      </div>,
+    )
+    fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
+    const stage = container.querySelector("[data-video-stage]")
+    expect(requestFullscreen).toHaveBeenCalled()
+    expect(stage).toHaveAttribute("data-video-immersive", "true")
+    expect(stage?.className).toContain("fixed")
+    expect(stage?.className).toContain("w-[100dvw]")
+    expect(stage?.className).toContain("h-[100dvh]")
+    expect(stage?.className).toContain("z-[9999]")
+    expect(document.body.style.overflow).toBe("hidden")
+    // El ancestro con backdrop-filter deja de atrapar el fixed.
+    const card = container.querySelector("[data-glass-card]") as HTMLElement
+    expect(card.style.backdropFilter).toBe("none")
+    // Esc sale del inmersivo y restaura scroll y ancestro.
+    fireEvent.keyDown(document, { key: "Escape" })
+    expect(stage).toHaveAttribute("data-video-immersive", "false")
+    expect(stage?.className).not.toContain("fixed")
+    expect(document.body.style.overflow).not.toBe("hidden")
+    expect(card.style.backdropFilter).toBe("blur(12px)")
+  })
+
+  it("enters immersive immediately and exits with the close button", () => {
+    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+      configurable: true,
+      value: vi.fn().mockResolvedValue(undefined),
+    })
+    const { container } = render(
+      <VideoEmbed video={{ ...base, format: "long", youtubeId: "abc123" }} />,
+    )
+    fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
+    const stage = container.querySelector("[data-video-stage]")
+    expect(stage).toHaveAttribute("data-video-immersive", "true")
+    expect(stage?.className).toContain("fixed")
+    fireEvent.click(screen.getByRole("button", { name: /cerrar pantalla completa/i }))
+    expect(stage).toHaveAttribute("data-video-immersive", "false")
+    expect(document.body.style.overflow).not.toBe("hidden")
+  })
 })
