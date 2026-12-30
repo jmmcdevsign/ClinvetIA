@@ -115,23 +115,32 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
     }
   }, [expanded])
 
+  const isFullscreen = expanded || nativeFs
   return (
     <div
       ref={frameRef}
-      data-video-format={format}
+      data-video-stage=""
       className={
         expanded
-          ? "fixed inset-0 z-[100] flex items-center justify-center bg-black"
-          : `group relative overflow-hidden rounded-2xl bg-black ring-1 ring-primary/40 ${frameClass}`
+          ? "fixed inset-0 z-[100] flex items-center justify-center bg-black p-0"
+          : "relative rounded-[1.75rem] bg-[#04060c] p-2 shadow-[0_24px_70px_-18px_rgba(2,6,23,0.85)] ring-1 ring-black/60 sm:p-3 [&:fullscreen]:flex [&:fullscreen]:items-center [&:fullscreen]:justify-center [&:fullscreen]:rounded-none [&:fullscreen]:bg-black [&:fullscreen]:p-0"
       }
     >
-      <div className={expanded ? "relative h-full w-full" : "absolute inset-0"}>
+    <div
+      data-video-format={format}
+      className={
+        isFullscreen
+          ? "group relative h-full w-full overflow-hidden bg-black"
+          : `group relative overflow-hidden rounded-2xl bg-black ring-1 ring-white/10 ${frameClass} ${format === "long" ? "[@media(orientation:landscape)]:mx-auto [@media(orientation:landscape)]:w-[min(100%,calc((100dvh-7rem)*16/9))]" : "[@media(orientation:landscape)]:max-h-[calc(100dvh-7rem)]"}`
+      }
+    >
+      <div className="absolute inset-0">
         {started && video.youtubeId ? (
           <iframe
             ref={iframeRef}
             src={`${youtubeEmbedUrl(video.youtubeId)}&autoplay=1&mute=1&origin=${encodeURIComponent(window.location.origin)}`}
             title={video.title}
-            className="absolute inset-0 h-full w-full"
+            className="absolute inset-0 h-full w-full scale-[1.03]"
             allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
             onLoad={() => { command("playVideo"); setTimeout(() => applyVolume(volume, muted), 800) }}
@@ -179,7 +188,7 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
           )}
         </button>
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/70 to-transparent px-4 py-3">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-12 items-center justify-between bg-black/95 px-3 sm:px-4">
           <span className="text-xs font-bold tracking-widest text-white">
             {"{ VIDEO // "}
             <span className="text-secondary">CLINVETIA</span>
@@ -192,12 +201,12 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
           )}
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/80 to-transparent px-4 py-3">
+        <div className={`absolute inset-x-0 bottom-0 z-10 flex h-14 items-center gap-1.5 bg-black/95 py-2 pl-2 sm:gap-3 sm:pl-4 ${isFullscreen ? "pr-3 sm:pr-4" : "pr-24 [@media(orientation:landscape)]:pr-4"}`}>
           <button
             type="button"
             onClick={toggle}
             aria-label={playing ? "Pausar" : "Reproducir"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
           >
             {playing ? (
               <Pause className="h-5 w-5 fill-current" aria-hidden />
@@ -205,17 +214,11 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
               <Play className="h-5 w-5 fill-current" aria-hidden />
             )}
           </button>
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={toggleMute} aria-label={muted || volume === 0 ? "Activar sonido" : "Silenciar"} className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white">
-              {muted || volume === 0 ? <VolumeX className="h-5 w-5" aria-hidden /> : <Volume2 className="h-5 w-5" aria-hidden />}
-            </button>
-            <input type="range" min={0} max={100} value={muted ? 0 : volume} onChange={(e) => changeVolume(Number(e.target.value))} aria-label="Volumen" className="w-20 accent-[var(--secondary)] sm:w-28" />
-          </div>
           <button
             type="button"
             onClick={() => void toggleFullscreen()}
             aria-label={expanded || nativeFs ? "Salir de pantalla completa" : "Pantalla completa"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
           >
             {expanded || nativeFs ? (
               <Minimize className="h-5 w-5" aria-hidden />
@@ -223,8 +226,15 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
               <Maximize className="h-5 w-5" aria-hidden />
             )}
           </button>
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
+            <button type="button" onClick={toggleMute} aria-label={muted || volume === 0 ? "Activar sonido" : "Silenciar"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/60 text-white">
+              {muted || volume === 0 ? <VolumeX className="h-5 w-5" aria-hidden /> : <Volume2 className="h-5 w-5" aria-hidden />}
+            </button>
+            <input type="range" min={0} max={100} value={muted ? 0 : volume} onChange={(e) => changeVolume(Number(e.target.value))} aria-label="Volumen" className="w-full min-w-0 max-w-24 flex-1 accent-[var(--secondary)] [@media(orientation:landscape)]:max-w-44 sm:max-w-44" />
+          </div>
         </div>
       </div>
+    </div>
     </div>
   )
 }
