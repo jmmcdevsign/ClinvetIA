@@ -9,14 +9,13 @@ import {
   Play,
 } from "lucide-react"
 
-import { Badge, badgeVariants } from "@/components/ui/badge"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { Icon } from "@/components/ui/icon"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { VideoEmbed } from "@/components/marketing/video-embed"
-import { BlogDate } from "@/components/marketing/blog-date"
-import { blogPostPath, sortedVideos, topicPath, videosByTopic } from "@/lib/videos"
+import { blogPostPath, sortedVideos } from "@/lib/videos"
 
 const FLOW_STEPS = [
   {
@@ -45,13 +44,17 @@ const FLOW_STEPS = [
   },
 ] as const
 
-export default async function BlogPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tema?: string }>
-}) {
-  const { tema } = await searchParams
-  const videos = tema ? videosByTopic(tema) : sortedVideos()
+function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Madrid",
+  }).format(new Date(`${isoDate}T12:00:00`))
+}
+
+export default function BlogPage() {
+  const videos = sortedVideos()
   const [featured, ...rest] = videos
 
   return (
@@ -81,28 +84,6 @@ export default async function BlogPage({
         </div>
       </section>
 
-      {tema && (
-        <section className="pb-8" aria-label="Artículos de la familia">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-3">
-              <Badge variant="secondary">Artículos de la familia</Badge>
-              <span className="font-semibold">{tema}</span>
-              <Link
-                href="/blog"
-                className="font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                Ver todos los artículos
-              </Link>
-              {videos.length === 0 && (
-                <p className="w-full text-muted-foreground">
-                  No hay artículos de esta familia todavía.
-                </p>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── VÍDEO DESTACADO / PRÓXIMO ─────────────────────────────────────── */}
       <section className="pb-16 md:pb-24" aria-label="Vídeo destacado">
         <div className="container mx-auto px-4">
@@ -112,7 +93,7 @@ export default async function BlogPage({
                 <VideoEmbed video={featured} />
                 <div className="px-2 pt-5">
                   <p className="mb-2 text-sm font-medium text-muted-foreground">
-                    <BlogDate isoDate={featured.publishedAt} />
+                    {formatDate(featured.publishedAt)}
                     {featured.duration ? ` · ${featured.duration}` : ""}
                   </p>
                   <h2 className="mb-2 text-2xl font-bold tracking-tight md:text-3xl">
@@ -131,13 +112,7 @@ export default async function BlogPage({
                     <ul className="mt-4 flex flex-wrap gap-2" aria-label="Temas del vídeo">
                       {featured.topics.map((topic) => (
                         <li key={topic}>
-                          <Link
-                            href={topicPath(topic)}
-                            aria-label={`Ver artículos de ${topic}`}
-                            className={badgeVariants({ variant: "outline" })}
-                          >
-                            {topic}
-                          </Link>
+                          <Badge variant="outline">{topic}</Badge>
                         </li>
                       ))}
                     </ul>
@@ -146,17 +121,14 @@ export default async function BlogPage({
               </GlassCard>
             ) : (
               <GlassCard variant="primary" className="p-4 md:p-6">
-                <div
-                  data-video-format="long"
-                  className="relative aspect-video w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary/25 via-background to-secondary/25"
-                >
+                <div className="relative w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary/25 via-background to-secondary/25">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/blog/poster-horizontal-clinvetia.svg"
+                    src="/blog/poster-estilo-videos-clinvetia.svg"
                     alt="Póster del primer vídeo largo de Clinvetia: clínica luminosa, WhatsApp, triaje, agenda y cita confirmada"
-                    width={1600}
-                    height={900}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    width={1408}
+                    height={1760}
+                    className="mx-auto h-auto max-h-[70vh] w-full object-contain"
                   />
                   <span className="absolute inset-x-0 bottom-4 mx-auto flex w-fit items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white">
                     <Play className="h-4 w-4 fill-current" aria-hidden />
@@ -173,7 +145,7 @@ export default async function BlogPage({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Ver los Shorts en Instagram
+                      Síguenos en Instagram
                     </a>
                   </Button>
                 </div>
@@ -232,7 +204,7 @@ export default async function BlogPage({
                     <VideoEmbed video={video} />
                     <div className="px-2 pt-4">
                       <p className="mb-1 text-sm font-medium text-muted-foreground">
-                        <BlogDate isoDate={video.publishedAt} />
+                        {formatDate(video.publishedAt)}
                         {video.duration ? ` · ${video.duration}` : ""}
                       </p>
                       <h3 className="mb-2 text-xl font-bold">

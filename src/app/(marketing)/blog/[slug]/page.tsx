@@ -2,21 +2,11 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
-import { Badge, badgeVariants } from "@/components/ui/badge"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { VideoEmbed } from "@/components/marketing/video-embed"
-import { BlogDate } from "@/components/marketing/blog-date"
-import {
-  blogPostPath,
-  clinvetiaVideos,
-  videoBySlug,
-  videoFormat,
-  videoFrameClass,
-  videoPoster,
-  relatedVideos,
-  topicPath,
-} from "@/lib/videos"
+import { blogPostPath, clinvetiaVideos, videoBySlug } from "@/lib/videos"
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://clinvetia.com"
 
@@ -56,6 +46,15 @@ export async function generateMetadata({
   }
 }
 
+function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/Madrid",
+  }).format(new Date(`${isoDate}T12:00:00`))
+}
+
 export default async function BlogPostPage({
   params,
 }: {
@@ -88,13 +87,9 @@ export default async function BlogPostPage({
       <section className="pt-16 pb-16 md:pt-24 md:pb-24">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-4xl">
-            <p className="sticky top-20 z-30 mb-6 w-fit">
-              <Link
-                href="/blog"
-                aria-label="Volver al blog"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 px-4 py-2 font-semibold text-primary shadow-sm backdrop-blur-md transition-colors hover:bg-background/90 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span aria-hidden>←</span> Volver al blog
+            <p className="mb-6">
+              <Link href="/blog" className="font-semibold text-primary hover:underline">
+                ← Blog
               </Link>
             </p>
             <Badge variant="default" className="mb-6">
@@ -104,26 +99,21 @@ export default async function BlogPostPage({
               {video.title}
             </h1>
             <p className="mb-8 text-sm font-medium text-muted-foreground">
-              <BlogDate isoDate={video.publishedAt} />
+              {formatDate(video.publishedAt)}
               {video.duration ? ` · ${video.duration}` : ""}
             </p>
             <GlassCard variant="primary" className="p-4 md:p-6">
               {video.youtubeId || video.videoUrl ? (
                 <VideoEmbed video={video} />
-              ) : videoPoster(video) ? (
-                <div
-                  data-video-format={videoFormat(video)}
-                  className={`relative overflow-hidden rounded-2xl ${videoFrameClass(video)}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={videoPoster(video)}
-                    alt={`Póster del vídeo: ${video.title}`}
-                    width={videoFormat(video) === "short" ? 900 : 1600}
-                    height={videoFormat(video) === "short" ? 1600 : 900}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                </div>
+              ) : video.poster ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={video.poster}
+                  alt={`Póster del vídeo: ${video.title}`}
+                  width={1408}
+                  height={1760}
+                  className="mx-auto h-auto max-h-[70vh] w-full rounded-2xl object-contain"
+                />
               ) : null}
               <div className="px-2 pt-6">
                 <p className="text-lg text-muted-foreground">{video.description}</p>
@@ -136,35 +126,10 @@ export default async function BlogPostPage({
                   <ul className="mt-6 flex flex-wrap gap-2" aria-label="Temas del artículo">
                     {video.topics.map((topic) => (
                       <li key={topic}>
-                        <Link
-                          href={topicPath(topic)}
-                          aria-label={`Ver artículos de ${topic}`}
-                          className={badgeVariants({ variant: "outline" })}
-                        >
-                          {topic}
-                        </Link>
+                        <Badge variant="outline">{topic}</Badge>
                       </li>
                     ))}
                   </ul>
-                )}
-                {relatedVideos(video).length > 0 && (
-                  <nav className="mt-8" aria-label="Artículos de la misma familia">
-                    <h2 className="mb-3 text-lg font-bold">
-                      Artículos de la misma familia
-                    </h2>
-                    <ul className="space-y-2">
-                      {relatedVideos(video).map((related) => (
-                        <li key={related.slug}>
-                          <Link
-                            href={blogPostPath(related)}
-                            className="font-semibold text-primary underline-offset-4 hover:underline"
-                          >
-                            {related.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
                 )}
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Button asChild className="w-full sm:w-auto">
@@ -176,7 +141,7 @@ export default async function BlogPostPage({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Ver los Shorts en Instagram
+                      Síguenos en Instagram
                     </a>
                   </Button>
                 </div>

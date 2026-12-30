@@ -38,11 +38,13 @@ export interface ClinvetiaVideo {
 
 export const clinvetiaVideos: readonly ClinvetiaVideo[] = [
   {
-    slug: "whatsapp-23h-urgencia-veterinaria-sin-esperar-a-abrir",
+    slug: "whatsapp-urgencias-veterinarias-fuera-de-horario",
     title: "El WhatsApp de las 23 h: la urgencia que no espera a que abras",
     description:
       "Cómo Clinvetia atiende por WhatsApp fuera de horario, clasifica la urgencia veterinaria y cierra la cita sin cargar a recepción.",
-    publishedAt: "2026-12-27",
+    publishedAt: "2026-12-30",
+    duration: "1:30",
+    youtubeId: "6APC1e76oEM",
     topics: ["WhatsApp", "Urgencias", "Triaje", "Agenda"],
     format: "long",
     poster: "/blog/poster-horizontal-clinvetia.svg",

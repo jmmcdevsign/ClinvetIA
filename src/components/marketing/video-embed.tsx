@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { Maximize, Minimize, Pause, Play } from "lucide-react"
+import { Maximize, Minimize, Pause, Play, Volume2, VolumeX } from "lucide-react"
 import {
   videoFormat,
   videoFrameClass,
@@ -22,6 +22,9 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
   const [started, setStarted] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [expanded, setExpanded] = useState(false)
+  const [nativeFs, setNativeFs] = useState(false)
+  const [volume, setVolume] = useState(80)
+  const [muted, setMuted] = useState(false)
   const frameRef = useRef<HTMLDivElement>(null)
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const nativeRef = useRef<HTMLVideoElement>(null)
@@ -29,14 +32,36 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
   const frameClass = videoFrameClass(video)
   const poster = videoPoster(video)
 
-  const command = useCallback((func: "playVideo" | "pauseVideo") => {
+  const command = useCallback((func: string, args: unknown[] = []) => {
     iframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({ event: "command", func, args: [] }),
+      JSON.stringify({ event: "command", func, args }),
       "https://www.youtube-nocookie.com",
     )
   }, [])
 
+  const applyVolume = useCallback((nextVolume: number, nextMuted: boolean) => {
+    if (video.youtubeId) {
+      command("setVolume", [nextVolume])
+      command(nextMuted || nextVolume === 0 ? "mute" : "unMute")
+    } else if (nativeRef.current) {
+      nativeRef.current.volume = nextVolume / 100
+      nativeRef.current.muted = nextMuted || nextVolume === 0
+    }
+  }, [command, video.youtubeId, video.videoUrl])
+
+  const changeVolume = (value: number) => {
+    setVolume(value)
+    setMuted(value === 0)
+    applyVolume(value, value === 0)
+  }
+  const toggleMute = () => {
+    const next = !muted
+    setMuted(next)
+    applyVolume(volume, next)
+  }
+
   const toggle = useCallback(() => {
+    if (!video.youtubeId && !video.videoUrl) return
     if (!started) {
       setStarted(true)
       setPlaying(true)
@@ -63,7 +88,10 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
       return
     }
     try {
-      await frame.requestFullscreen()
+      const el = frame as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> }
+      if (el.requestFullscreen) await el.requestFullscreen()
+      else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen()
+      else setExpanded(true)
     } catch {
       setExpanded(true)
     }
@@ -71,6 +99,7 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
 
   useEffect(() => {
     const onChange = () => {
+      setNativeFs(Boolean(document.fullscreenElement))
       if (!document.fullscreenElement) setExpanded(false)
     }
     document.addEventListener("fullscreenchange", onChange)
@@ -96,14 +125,16 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
           : `group relative overflow-hidden rounded-2xl bg-black ring-1 ring-primary/40 ${frameClass}`
       }
     >
-      <div className={expanded ? `relative ${frameClass}` : "absolute inset-0"}>
+      <div className={expanded ? "relative h-full w-full" : "absolute inset-0"}>
         {started && video.youtubeId ? (
           <iframe
             ref={iframeRef}
-            src={`${youtubeEmbedUrl(video.youtubeId)}&autoplay=1`}
+            src={`${youtubeEmbedUrl(video.youtubeId)}&autoplay=1&mute=1&origin=${encodeURIComponent(window.location.origin)}`}
             title={video.title}
             className="absolute inset-0 h-full w-full"
-            allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+            allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            onLoad={() => { command("playVideo"); setTimeout(() => applyVolume(volume, muted), 800) }}
             loading="lazy"
           />
         ) : started && video.videoUrl ? (
@@ -174,13 +205,19 @@ export function VideoEmbed({ video }: { video: ClinvetiaVideo }) {
               <Play className="h-5 w-5 fill-current" aria-hidden />
             )}
           </button>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={toggleMute} aria-label={muted || volume === 0 ? "Activar sonido" : "Silenciar"} className="flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white">
+              {muted || volume === 0 ? <VolumeX className="h-5 w-5" aria-hidden /> : <Volume2 className="h-5 w-5" aria-hidden />}
+            </button>
+            <input type="range" min={0} max={100} value={muted ? 0 : volume} onChange={(e) => changeVolume(Number(e.target.value))} aria-label="Volumen" className="w-20 accent-[var(--secondary)] sm:w-28" />
+          </div>
           <button
             type="button"
             onClick={() => void toggleFullscreen()}
-            aria-label={expanded ? "Salir de pantalla completa" : "Pantalla completa"}
+            aria-label={expanded || nativeFs ? "Salir de pantalla completa" : "Pantalla completa"}
             className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground"
           >
-            {expanded ? (
+            {expanded || nativeFs ? (
               <Minimize className="h-5 w-5" aria-hidden />
             ) : (
               <Maximize className="h-5 w-5" aria-hidden />
