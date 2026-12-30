@@ -30,7 +30,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
   const card = (
     <GlassCard
       variant={plan.featured ? "secondary" : "default"}
-      className={cn("flex h-full flex-col p-8", plan.featured && "rounded-[calc(1rem-2px)]")}
+      className={cn("flex h-full flex-col p-8", plan.featured && "pricing-featured-card rounded-[calc(1rem-2px)]")}
     >
       <div className="flex items-center justify-between gap-3">
         <Badge
@@ -81,7 +81,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         <Button
           variant={plan.featured ? "secondary" : "default"}
           size="lg"
-          className="w-full"
+          className={cn("w-full", plan.featured && "pricing-featured-cta")}
           asChild
         >
           <Link href="/demo" aria-label={`Reservar demo del plan ${plan.name}`}>
