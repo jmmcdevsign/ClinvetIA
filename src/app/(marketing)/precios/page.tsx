@@ -33,8 +33,11 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
       className={cn("flex h-full flex-col p-8", plan.featured && "rounded-[calc(1rem-2px)]")}
     >
       <div className="flex items-center justify-between gap-3">
-        <Badge variant={plan.featured ? "secondary" : "primary"} className="text-sm uppercase">
-          {plan.featured ? <Icon icon={Crown} size="sm" variant="secondary" aria-hidden /> : null}
+        <Badge
+          variant={plan.featured ? "featured" : "primary"}
+          className={cn("text-sm uppercase", plan.featured && "font-bold")}
+        >
+          {plan.featured ? <Icon icon={Crown} size="sm" aria-hidden /> : null}
           <TranslatableText text={plan.badge} />
         </Badge>
         {plan.featured ? <Icon icon={Heart} size="lg" variant="secondary" aria-hidden /> : null}

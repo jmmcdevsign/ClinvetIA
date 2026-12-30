@@ -21,6 +21,7 @@ const badgeVariants = cva(
         default: "badge-default",
         primary: "badge-default",
         secondary: "badge-secondary",
+        featured: "badge-featured",
         destructive: "badge-destructive",
         outline: [
           "bg-transparent",
