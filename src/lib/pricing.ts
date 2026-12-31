@@ -9,6 +9,7 @@ export interface PricingPlan {
   difference: string
   priceEurPerMonth: number
   features: readonly string[]
+  excluded: readonly string[]
   featured: boolean
 }
 
@@ -16,31 +17,41 @@ const CORE_FEATURES = [
   "Vetia, chat con IA en tu web",
   "Triaje de consultas sin diagnóstico",
   "Agenda con calendario propio",
-  "Confirmación y recordatorio por correo con .ics",
-  "Dashboard con roles para tu equipo",
 ] as const
 
 export const pricingPlans: readonly PricingPlan[] = [
   {
     id: "piloto",
     name: "Piloto",
-    badge: "Para empezar",
-    description: "Para las primeras clínicas que empiezan con Clinvetia: el producto completo, a precio de entrada.",
-    forWho: "Primeras clínicas que quieren validar Clinvetia en su operativa real",
-    difference: "Solo cambia el precio de entrada. No es una versión recortada: incluye lo mismo que Estándar.",
+    badge: "Limitado · para validar",
+    description: "Para validar Clinvetia en una sola clínica, con lo esencial para atender consultas y reservar citas.",
+    forWho: "Una clínica que empieza y quiere probar Vetia con un equipo pequeño",
+    difference: "Limitado a 1 sede, 1 agenda y hasta 3 usuarios. Sin recordatorio previo ni estadísticas.",
     priceEurPerMonth: 149,
-    features: CORE_FEATURES,
+    features: [
+      ...CORE_FEATURES,
+      "1 sede y 1 agenda",
+      "Hasta 3 usuarios en el dashboard",
+      "Confirmación por correo con .ics",
+    ],
+    excluded: ["Sin recordatorio previo por correo", "Sin estadísticas de la clínica"],
     featured: false,
   },
   {
     id: "estandar",
     name: "Estándar",
-    badge: "Más elegido",
-    description: "Para clínicas que usan Clinvetia como su plan habitual del día a día: el mismo producto completo.",
-    forWho: "Clínicas que ya tienen claro el encaje y quieren el plan habitual",
-    difference: "Es el precio habitual del mismo producto. No añade funciones sobre Piloto.",
+    badge: "Más elegido · completo",
+    description: "El plan completo para el día a día: todo lo de Piloto, sin límite de usuarios y con recordatorio y estadísticas.",
+    forWho: "Clínicas que quieren usar Clinvetia a diario con todo su equipo",
+    difference: "Completo: usuarios sin límite, recordatorio previo por correo y estadísticas incluidas.",
     priceEurPerMonth: 297,
-    features: CORE_FEATURES,
+    features: [
+      ...CORE_FEATURES,
+      "Dashboard con roles y usuarios sin límite",
+      "Confirmación y recordatorio por correo con .ics",
+      "Estadísticas de visitas, clics y destinos",
+    ],
+    excluded: [],
     featured: true,
   },
 ] as const
@@ -92,12 +103,17 @@ export const pricingFaqs: readonly { question: string; answer: string }[] = [
   {
     question: "¿Qué diferencia hay entre el plan Piloto y el Estándar?",
     answer:
-      "En funciones, en nada: ambos incluyen el mismo producto completo y Piloto no es una versión recortada. La diferencia es el momento y el precio: Piloto (149 €/mes) es el precio de entrada para las primeras clínicas que empiezan y quieren validar el encaje; Estándar (297 €/mes) es el precio habitual para el uso diario una vez claro ese encaje.",
+      "Piloto (149 €/mes) es limitado: 1 sede, 1 agenda, hasta 3 usuarios y confirmación por correo con .ics, sin recordatorio previo ni estadísticas. Estándar (297 €/mes) es completo: usuarios sin límite, confirmación y recordatorio por correo con .ics y estadísticas incluidas.",
   },
   {
-    question: "¿Qué incluye Clinvetia en ambos planes?",
+    question: "¿Puedo pasar de Piloto a Estándar?",
     answer:
-      "Vetia, el chat con IA en tu web; triaje de consultas sin diagnóstico; agenda con calendario propio; confirmación y recordatorio por correo con invitación .ics; y dashboard con roles para tu equipo.",
+      "Sí. Sin permanencia: cuando Piloto se te quede corto, pasas a Estándar y se activan los usuarios sin límite, el recordatorio previo y las estadísticas.",
+  },
+  {
+    question: "¿Qué incluye cada plan de Clinvetia?",
+    answer:
+      "Ambos incluyen Vetia, el chat con IA en tu web, triaje de consultas sin diagnóstico y agenda con calendario propio. Piloto añade confirmación por correo con .ics para hasta 3 usuarios en 1 sede. Estándar añade usuarios sin límite, recordatorio previo por correo y estadísticas.",
   },
   {
     question: "¿Clinvetia atiende por WhatsApp?",

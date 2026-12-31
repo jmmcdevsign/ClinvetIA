@@ -3,13 +3,13 @@ import { Suspense } from "react"
 
 export const metadata: Metadata = {
   title: "Precios software veterinario desde 149 €/mes",
-  description: "Precios de Clinvetia: Piloto 149 €/mes y Estándar 297 €/mes, mismo núcleo, sin permanencia e IVA no incluido. Compara planes y reserva tu demo.",
+  description: "Precios de Clinvetia: Piloto 149 €/mes y Estándar 297 €/mes, Piloto limitado y Estándar completo, sin permanencia e IVA no incluido. Compara planes y reserva tu demo.",
   alternates: {
     canonical: "/precios",
   },
   openGraph: {
     title: "Precios software veterinario desde 149 €/mes",
-    description: "Precios de Clinvetia: Piloto 149 €/mes y Estándar 297 €/mes, mismo núcleo, sin permanencia e IVA no incluido. Compara planes y reserva tu demo.",
+    description: "Precios de Clinvetia: Piloto 149 €/mes y Estándar 297 €/mes, Piloto limitado y Estándar completo, sin permanencia e IVA no incluido. Compara planes y reserva tu demo.",
     url: "/precios",
     siteName: "Clinvetia",
     locale: "es_ES",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Precios software veterinario desde 149 €/mes",
-    description: "Precios de Clinvetia: Piloto 149 €/mes y Estándar 297 €/mes, mismo núcleo, sin permanencia e IVA no incluido. Compara planes y reserva tu demo.",
+    description: "Precios de Clinvetia: Piloto 149 €/mes y Estándar 297 €/mes, Piloto limitado y Estándar completo, sin permanencia e IVA no incluido. Compara planes y reserva tu demo.",
     images: ["/twitter-image"],
   },
 }

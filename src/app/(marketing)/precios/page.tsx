@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, CheckCircle2, Crown, Heart, Languages, PawPrint, ShieldCheck } from "lucide-react"
+import { ArrowRight, CheckCircle2, Crown, Heart, Languages, PawPrint, ShieldCheck, XCircle } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { GlassCard } from "@/components/ui/GlassCard"
@@ -95,6 +95,16 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
           </li>
         ))}
       </ul>
+      {plan.excluded.length > 0 ? (
+        <ul className="mt-3.5 flex flex-col gap-3.5">
+          {plan.excluded.map((item) => (
+            <li key={item} className="flex items-start gap-2.5 text-base text-muted-foreground">
+              <Icon icon={XCircle} size="default" variant="muted" className="mt-0.5 shrink-0" aria-hidden />
+              <TranslatableText text={item} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <div className="mt-auto pt-9">
         <Button
@@ -147,7 +157,7 @@ export default function PreciosPage() {
             <TranslatableText text="Precios del software veterinario con IA" />
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            <TranslatableText text="Mismas funciones en los dos planes: Piloto no es una versión recortada. La diferencia es el momento y el precio de entrada. Sin permanencia." />
+            <TranslatableText text="Piloto es limitado, para validar. Estándar es completo, para el día a día. Sin permanencia." />
           </p>
           <div
             aria-hidden
@@ -166,7 +176,7 @@ export default function PreciosPage() {
             <TranslatableText text="¿En qué se diferencian Piloto y Estándar?" />
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
-            <TranslatableText text="En funciones, en nada. No pagas más por más funciones: pagas el precio de entrada al empezar o el precio habitual en el uso diario." />
+            <TranslatableText text="Ahora sí hay diferencia: Piloto limita sede, agenda y usuarios y no incluye recordatorio ni estadísticas. Estándar lo incluye todo." />
           </p>
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left text-base">
@@ -179,19 +189,29 @@ export default function PreciosPage() {
               </thead>
               <tbody className="text-muted-foreground">
                 <tr className="border-b border-border/60">
-                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Funciones" /></th>
-                  <td className="py-3 pr-4"><TranslatableText text="Producto completo" /></td>
-                  <td className="py-3"><TranslatableText text="El mismo producto completo" /></td>
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Usuarios del dashboard" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="Hasta 3 usuarios" /></td>
+                  <td className="py-3"><TranslatableText text="Sin límite de usuarios" /></td>
                 </tr>
                 <tr className="border-b border-border/60">
-                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Momento" /></th>
-                  <td className="py-3 pr-4"><TranslatableText text="Al empezar, para validar el encaje" /></td>
-                  <td className="py-3"><TranslatableText text="Uso habitual del día a día" /></td>
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Sede y agenda" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="1 sede y 1 agenda" /></td>
+                  <td className="py-3"><TranslatableText text="Agenda completa para tu clínica" /></td>
+                </tr>
+                <tr className="border-b border-border/60">
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Recordatorio previo" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="No incluido" /></td>
+                  <td className="py-3"><TranslatableText text="Incluido por correo" /></td>
+                </tr>
+                <tr className="border-b border-border/60">
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Estadísticas" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="No incluidas" /></td>
+                  <td className="py-3"><TranslatableText text="Incluidas" /></td>
                 </tr>
                 <tr>
-                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Precio" /></th>
-                  <td className="py-3 pr-4"><TranslatableText text="Precio de entrada" /></td>
-                  <td className="py-3"><TranslatableText text="Precio habitual" /></td>
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Para qué" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="Validar el encaje" /></td>
+                  <td className="py-3"><TranslatableText text="Uso completo del día a día" /></td>
                 </tr>
               </tbody>
             </table>

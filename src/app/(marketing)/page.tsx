@@ -77,7 +77,7 @@ const SEO_CLUSTER_ITEMS = [
   {
     href: "/precios",
     title: "Precios software veterinario con IA",
-    description: "Piloto 149 €/mes y Estándar 297 €/mes, mismo núcleo y sin permanencia. Compara planes.",
+    description: "Piloto limitado 149 €/mes y Estándar completo 297 €/mes, sin permanencia. Compara planes.",
     icon: Calculator,
   },
   {
