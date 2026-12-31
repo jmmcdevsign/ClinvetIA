@@ -50,6 +50,25 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         <TranslatableText text={plan.description} />
       </p>
 
+      <dl className="mt-5 flex flex-col gap-3 rounded-xl border border-border/60 p-4 text-sm leading-relaxed">
+        <div>
+          <dt className="font-semibold uppercase tracking-wide text-foreground">
+            <TranslatableText text="Para quién" />
+          </dt>
+          <dd className="mt-1 text-muted-foreground">
+            <TranslatableText text={plan.forWho} />
+          </dd>
+        </div>
+        <div>
+          <dt className="font-semibold uppercase tracking-wide text-foreground">
+            <TranslatableText text="La diferencia" />
+          </dt>
+          <dd className="mt-1 text-muted-foreground">
+            <TranslatableText text={plan.difference} />
+          </dd>
+        </div>
+      </dl>
+
       <p className="mt-6 flex items-baseline gap-1.5">
         <span className="text-5xl font-bold tracking-tight text-foreground">
           {plan.priceEurPerMonth}€
@@ -128,7 +147,7 @@ export default function PreciosPage() {
             <TranslatableText text="Precios del software veterinario con IA" />
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            <TranslatableText text="Ambos planes comparten el mismo núcleo. Piloto es el precio de entrada para las primeras clínicas; Estándar, el plan completo del día a día. Sin permanencia." />
+            <TranslatableText text="Mismas funciones en los dos planes: Piloto no es una versión recortada. La diferencia es el momento y el precio de entrada. Sin permanencia." />
           </p>
           <div
             aria-hidden
@@ -141,6 +160,43 @@ export default function PreciosPage() {
             <PlanCard key={plan.id} plan={plan} />
           ))}
         </div>
+
+        <section aria-labelledby="diferencia-planes" className="mt-12">
+          <h2 id="diferencia-planes" className="text-center text-3xl font-bold tracking-tight text-foreground">
+            <TranslatableText text="¿En qué se diferencian Piloto y Estándar?" />
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
+            <TranslatableText text="En funciones, en nada. No pagas más por más funciones: pagas el precio de entrada al empezar o el precio habitual en el uso diario." />
+          </p>
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[560px] border-collapse text-left text-base">
+              <thead>
+                <tr className="border-b border-border">
+                  <th scope="col" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Comparación" /></th>
+                  <th scope="col" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Piloto · 149 €/mes" /></th>
+                  <th scope="col" className="py-3 font-semibold text-foreground"><TranslatableText text="Estándar · 297 €/mes" /></th>
+                </tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                <tr className="border-b border-border/60">
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Funciones" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="Producto completo" /></td>
+                  <td className="py-3"><TranslatableText text="El mismo producto completo" /></td>
+                </tr>
+                <tr className="border-b border-border/60">
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Momento" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="Al empezar, para validar el encaje" /></td>
+                  <td className="py-3"><TranslatableText text="Uso habitual del día a día" /></td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Precio" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="Precio de entrada" /></td>
+                  <td className="py-3"><TranslatableText text="Precio habitual" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <p className="mt-8 text-center text-base text-muted-foreground">
           <TranslatableText text="Hoy la confirmación y el recordatorio salen por correo, con invitación .ics. WhatsApp Business está en activación y se anunciará cuando esté probado en un teléfono real." />

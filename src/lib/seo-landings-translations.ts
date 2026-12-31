@@ -259,7 +259,7 @@ export const seoLandingTranslationsEn = {
     title: "A chatbot for veterinary clinics that wants to convert more inquiries into appointments",
     metaTitle: "Chatbot for veterinary clinics on the web",
     metaDescription:
-      "See how Moka, Clinvetia's chat on your website, classifies enquiries without diagnosing and, after the ROI calculator, books a demo or appointment. WhatsApp Business is being activated.",
+      "See how Vetia, Clinvetia's chat on your website, classifies enquiries without diagnosing and, after the ROI calculator, books a demo or appointment. WhatsApp Business is being activated.",
     heroBadge: "Chatbot for veterinary clinics",
     heroTitle: "Chatbot for veterinary clinics with a focus on appointments and real operations",
     heroDescription:
@@ -283,7 +283,7 @@ export const seoLandingTranslationsEn = {
     useCasesTitle: "Typical uses",
     useCases: [
       { title: "Web inquiries", description: "Turns owners' questions into better worked opportunities." },
-      { title: "WhatsApp Business (being activated)", description: "Channel being activated; today Moka handles enquiries in the website chat." },
+      { title: "WhatsApp Business (being activated)", description: "Channel being activated; today Vetia handles enquiries in the website chat." },
       { title: "First filter", description: "Collects information before escalating to reception or the veterinarian." },
     ],
     benefitsTitle: "Benefits for the clinic",
@@ -301,7 +301,7 @@ export const seoLandingTranslationsEn = {
       },
       {
         question: "Can it work on WhatsApp too?",
-        answer: "Today Moka handles enquiries in the website chat. WhatsApp Business is being activated and will be announced once tested on a real phone.",
+        answer: "Today Vetia handles enquiries in the website chat. WhatsApp Business is being activated and will be announced once tested on a real phone.",
       },
       {
         question: "Does it replace reception?",
@@ -707,11 +707,11 @@ export const seoLandingTranslationsEn = {
     title: "WhatsApp for veterinary clinics that want faster replies and more appointments",
     metaTitle: "WhatsApp for veterinary clinics",
     metaDescription:
-      "WhatsApp Business for veterinary clinics is being activated in Clinvetia: today Moka handles enquiries in the website chat, classifies them and offers slots.",
+      "WhatsApp Business for veterinary clinics is being activated in Clinvetia: today Vetia handles enquiries in the website chat, classifies them and offers slots.",
     heroBadge: "WhatsApp for veterinary clinics",
     heroTitle: "WhatsApp for veterinary clinics with a real operational role",
     heroDescription:
-      "Current status: WhatsApp Business is being activated and has not been tested on a real phone yet. Today Moka handles enquiries in your website chat.",
+      "Current status: WhatsApp Business is being activated and has not been tested on a real phone yet. Today Vetia handles enquiries in your website chat.",
     intro:
       "WhatsApp for veterinary clinics works well because owners already use it naturally. The problem is that many clinics handle it as an informal inbox instead of an operational channel tied to care, follow-up, and scheduling.",
     problemTitle: "Where WhatsApp handling usually breaks",
@@ -963,11 +963,11 @@ export const seoLandingTranslationsEn = {
     title: "WhatsApp Business for veterinary clinics with better operational structure",
     metaTitle: "WhatsApp Business for veterinary clinics",
     metaDescription:
-      "WhatsApp Business for veterinary clinics is being activated in Clinvetia and has not been tested on a real phone yet; today Moka handles enquiries on the web.",
+      "WhatsApp Business for veterinary clinics is being activated in Clinvetia and has not been tested on a real phone yet; today Vetia handles enquiries on the web.",
     heroBadge: "WhatsApp Business for veterinary clinics",
     heroTitle: "WhatsApp Business for veterinary clinics with more order and more conversion",
     heroDescription:
-      "Current status: channel being activated. Today the verified service is Moka in your website chat, with email confirmation and .ics.",
+      "Current status: channel being activated. Today the verified service is Vetia in your website chat, with email confirmation and .ics.",
     intro:
       "WhatsApp Business for veterinary clinics matters because the channel is already where many owners prefer to write. The difference comes from moving beyond reactive messaging into a more structured operating flow.",
     problemTitle: "Where WhatsApp Business usage often falls short",

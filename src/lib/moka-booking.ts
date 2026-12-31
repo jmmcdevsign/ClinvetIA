@@ -196,7 +196,7 @@ export type MokaBookingResult =
     }
 
 /**
- * Crea la cita de demo desde Moka, de extremo a extremo:
+ * Crea la cita de demo desde Vetia, de extremo a extremo:
  * ROI obligatorio → hueco libre → reserva confirmada → evento de Google
  * Calendar (si hay credenciales) → contacto → correo de confirmación con
  * .ics a la persona usuaria y a soporte.

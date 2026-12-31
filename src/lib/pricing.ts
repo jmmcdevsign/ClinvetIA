@@ -5,13 +5,15 @@ export interface PricingPlan {
   name: string
   badge: string
   description: string
+  forWho: string
+  difference: string
   priceEurPerMonth: number
   features: readonly string[]
   featured: boolean
 }
 
 const CORE_FEATURES = [
-  "Moka, chat con IA en tu web",
+  "Vetia, chat con IA en tu web",
   "Triaje de consultas sin diagnóstico",
   "Agenda con calendario propio",
   "Confirmación y recordatorio por correo con .ics",
@@ -23,7 +25,9 @@ export const pricingPlans: readonly PricingPlan[] = [
     id: "piloto",
     name: "Piloto",
     badge: "Para empezar",
-    description: "Precio de entrada para las primeras clínicas, con el mismo núcleo completo de Clinvetia.",
+    description: "Para las primeras clínicas que empiezan con Clinvetia: el producto completo, a precio de entrada.",
+    forWho: "Primeras clínicas que quieren validar Clinvetia en su operativa real",
+    difference: "Solo cambia el precio de entrada. No es una versión recortada: incluye lo mismo que Estándar.",
     priceEurPerMonth: 149,
     features: CORE_FEATURES,
     featured: false,
@@ -32,7 +36,9 @@ export const pricingPlans: readonly PricingPlan[] = [
     id: "estandar",
     name: "Estándar",
     badge: "Más elegido",
-    description: "El plan completo para el día a día de tu clínica, con el mismo núcleo que Piloto.",
+    description: "Para clínicas que usan Clinvetia como su plan habitual del día a día: el mismo producto completo.",
+    forWho: "Clínicas que ya tienen claro el encaje y quieren el plan habitual",
+    difference: "Es el precio habitual del mismo producto. No añade funciones sobre Piloto.",
     priceEurPerMonth: 297,
     features: CORE_FEATURES,
     featured: true,
@@ -45,7 +51,7 @@ export function pricingSchema() {
     "@type": "Product",
     name: "Clinvetia",
     description:
-      "Software veterinario con IA: Moka atiende en la web, triaje sin diagnóstico, agenda propia y confirmación por correo con .ics para clínicas veterinarias.",
+      "Software veterinario con IA: Vetia atiende en la web, triaje sin diagnóstico, agenda propia y confirmación por correo con .ics para clínicas veterinarias.",
     brand: { "@type": "Brand", name: "Clinvetia" },
     url: `${SITE_URL}/precios`,
     offers: pricingPlans.map((plan) => ({
@@ -86,22 +92,22 @@ export const pricingFaqs: readonly { question: string; answer: string }[] = [
   {
     question: "¿Qué diferencia hay entre el plan Piloto y el Estándar?",
     answer:
-      "Ambos planes comparten el mismo núcleo completo de Clinvetia. Piloto es el precio de entrada para las primeras clínicas y Estándar es el plan completo para el día a día de la clínica.",
+      "En funciones, en nada: ambos incluyen el mismo producto completo y Piloto no es una versión recortada. La diferencia es el momento y el precio: Piloto (149 €/mes) es el precio de entrada para las primeras clínicas que empiezan y quieren validar el encaje; Estándar (297 €/mes) es el precio habitual para el uso diario una vez claro ese encaje.",
   },
   {
     question: "¿Qué incluye Clinvetia en ambos planes?",
     answer:
-      "Moka, el chat con IA en tu web; triaje de consultas sin diagnóstico; agenda con calendario propio; confirmación y recordatorio por correo con invitación .ics; y dashboard con roles para tu equipo.",
+      "Vetia, el chat con IA en tu web; triaje de consultas sin diagnóstico; agenda con calendario propio; confirmación y recordatorio por correo con invitación .ics; y dashboard con roles para tu equipo.",
   },
   {
     question: "¿Clinvetia atiende por WhatsApp?",
     answer:
-      "WhatsApp Business está en activación y aún no está probado en un teléfono real, así que no lo anunciamos como operativo. Hoy Moka atiende en el chat de la web y la confirmación y el recordatorio salen por correo con .ics.",
+      "WhatsApp Business está en activación y aún no está probado en un teléfono real, así que no lo anunciamos como operativo. Hoy Vetia atiende en el chat de la web y la confirmación y el recordatorio salen por correo con .ics.",
   },
   {
-    question: "¿Moka diagnostica o sustituye a mi equipo?",
+    question: "¿Vetia diagnostica o sustituye a mi equipo?",
     answer:
-      "No. Moka clasifica las consultas sin diagnosticar y propone huecos de agenda; las decisiones clínicas siguen siendo de tu equipo veterinario.",
+      "No. Vetia clasifica las consultas sin diagnosticar y propone huecos de agenda; las decisiones clínicas siguen siendo de tu equipo veterinario.",
   },
   {
     question: "¿Cómo empiezo: demo o calculadora ROI?",

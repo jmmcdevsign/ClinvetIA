@@ -88,11 +88,11 @@ const faqs = [
   },
   {
     q: "¿Qué pasa con urgencias reales?",
-    a: "Moka prioriza los síntomas que suenan graves, los deriva a tu equipo y propone el primer hueco prioritario. No atiende urgencias clínicas ni sustituye a un servicio de urgencias: ante una emergencia, el dueño debe acudir a la clínica o a urgencias veterinarias.",
+    a: "Vetia prioriza los síntomas que suenan graves, los deriva a tu equipo y propone el primer hueco prioritario. No atiende urgencias clínicas ni sustituye a un servicio de urgencias: ante una emergencia, el dueño debe acudir a la clínica o a urgencias veterinarias.",
   },
   {
     q: "¿Se adapta al protocolo de mi clínica?",
-    a: "Moka sigue la base del producto y los datos de tu clínica; en la demo revisamos qué preguntas y tono encajan con tu protocolo.",
+    a: "Vetia sigue la base del producto y los datos de tu clínica; en la demo revisamos qué preguntas y tono encajan con tu protocolo.",
   },
   {
     q: "¿Funciona para recordatorios de vacunas?",
@@ -153,7 +153,7 @@ export default function ComoFuncionaPage() {
               transition={{ delay: 0.3 }}
               className="mx-auto max-w-2xl text-lg text-muted-foreground"
             >
-              Un flujo claro: Moka atiende en tu web, clasifica sin diagnosticar, propone hueco tras el ROI y confirma por correo con .ics.
+              Un flujo claro: Vetia atiende en tu web, clasifica sin diagnosticar, propone hueco tras el ROI y confirma por correo con .ics.
             </motion.p>
           </div>
         </div>

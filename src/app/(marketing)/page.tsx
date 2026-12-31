@@ -41,22 +41,22 @@ const PROBLEMA_CARDS = [
 ] as const
 
 const SOLUCION_FEATURES = [
-  { title: "Moka atiende en tu web", description: "Recoge síntomas, edad, raza y contexto en el chat" },
+  { title: "Vetia atiende en tu web", description: "Recoge síntomas, edad, raza y contexto en el chat" },
   { title: "Propone huecos de tu agenda",       description: "Calendario propio con los huecos disponibles" },
   { title: "Reserva tras el ROI",               description: "Primero la calculadora ROI; después, demo o cita" },
   { title: "Confirmación por correo",           description: "Correo con invitación .ics y recordatorio" }
 ] as const
 
 const FLUJO_PASOS = [
-  { n: "01", title: "Dueño consulta", description: "Chat de Moka en la web" },
-  { n: "02", title: "Moka clasifica", description: "Triaje sin diagnóstico" },
+  { n: "01", title: "Dueño consulta", description: "Chat de Vetia en la web" },
+  { n: "02", title: "Vetia clasifica", description: "Triaje sin diagnóstico" },
   { n: "03", title: "Propone opciones", description: "Huecos disponibles" },
   { n: "04", title: "Confirma y recuerda", description: "Correo con .ics + recordatorio" }
 ] as const
 
 const BENEFICIOS = [
   { icon: Brain, title: "Triaje que orienta", description: "Clasifica y deriva a tu equipo, sin diagnosticar", color: "primary" },
-  { icon: Phone, title: "Menos llamadas repetitivas", description: "Moka recoge lo esencial antes de la cita", color: "secondary" },
+  { icon: Phone, title: "Menos llamadas repetitivas", description: "Vetia recoge lo esencial antes de la cita", color: "secondary" },
   { icon: Heart, title: "Dueños tranquilos", description: "Respuesta en el momento en la web", color: "primary" }
 ] as const
 
@@ -68,7 +68,7 @@ const ESCENARIOS = [
 ] as const
 
 const ROI_DATOS = [
-  { value: "Moka", label: "atiende y clasifica en tu web", color: "primary" as const },
+  { value: "Vetia", label: "atiende y clasifica en tu web", color: "primary" as const },
   { value: "ROI", label: "antes de reservar demo o cita", color: "secondary" as const },
   { value: ".ics", label: "confirmación y recordatorio por correo", color: "accent" as const }
 ] as const
@@ -131,7 +131,7 @@ const SEO_CLUSTER_ITEMS = [
   {
     href: "/whatsapp-para-clinicas-veterinarias",
     title: "WhatsApp para clínicas veterinarias",
-    description: "Canal en activación: cómo encajará WhatsApp Business con Moka.",
+    description: "Canal en activación: cómo encajará WhatsApp Business con Vetia.",
     icon: MessageCircleMore,
   },
   {
@@ -226,7 +226,7 @@ export default function MarketingPage() {
                     </span>
                   </motion.h1>
           <motion.p variants={fadeUp} className="mt-6 text-lg text-muted-foreground sm:text-xl">
-            <TranslatableText text="Moka atiende en el chat de tu web, clasifica consultas sin diagnosticar," />
+            <TranslatableText text="Vetia atiende en el chat de tu web, clasifica consultas sin diagnosticar," />
             <br className="hidden sm:block" />
             <TranslatableText text="propone huecos y reserva tras el ROI." />
           </motion.p>
@@ -287,7 +287,7 @@ export default function MarketingPage() {
               <TranslatableText text="Sistema de Atención Inteligente" />
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              <TranslatableText text="Moka atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica." lines={2} />
+              <TranslatableText text="Vetia atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica." lines={2} />
             </p>
             <ul className="mt-8 space-y-4">
               {SOLUCION_FEATURES.map((feat) => (
@@ -304,7 +304,7 @@ export default function MarketingPage() {
               <div className="flex items-center gap-3">
                 <Icon icon={AlertCircle} size="sm" variant="primary" />
                 <p className="text-sm">
-                  <TranslatableText text="Fuera de horario, Moka sigue atendiendo en tu web: clasifica la consulta y deja la cita propuesta para tu equipo. WhatsApp Business está en activación." />
+                  <TranslatableText text="Fuera de horario, Vetia sigue atendiendo en tu web: clasifica la consulta y deja la cita propuesta para tu equipo. WhatsApp Business está en activación." />
                 </p>
               </div>
             </div>
