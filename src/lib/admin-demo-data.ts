@@ -25,17 +25,17 @@ function createDemoConversationFixtures() {
   return {
     "DEMO-001": {
       conversationSummary:
-        "Moka detectó interés en agenda y recordatorios, cualificó el caso y abrió el siguiente paso con la calculadora ROI para orientar mejor la demo.",
+        "Vetia detectó interés en agenda y recordatorios, cualificó el caso y abrió el siguiente paso con la calculadora ROI para orientar mejor la demo.",
       conversationMessages: buildDemoConversation(-2, [
         { role: "user", content: "Hola, quiero ver cómo automatizáis recordatorios y reservas para una clínica veterinaria.", minuteOffset: 5 },
-        { role: "assistant", content: "Soy Moka. Si te parece, revisamos tu caso y te propongo una demo breve con ejemplos reales para tu agenda.", minuteOffset: 7 },
+        { role: "assistant", content: "Soy Vetia. Si te parece, revisamos tu caso y te propongo una demo breve con ejemplos reales para tu agenda.", minuteOffset: 7 },
         { role: "user", content: "Perfecto. Me interesa sobre todo reducir llamadas de confirmación y huecos perdidos.", minuteOffset: 11 },
         { role: "assistant", content: "Tiene sentido. Ya tengo contexto suficiente para proponerte una demo consultiva. Te abro la calculadora ROI para orientar el siguiente paso y que elijas hueco en el calendario.", minuteOffset: 17 },
       ]),
     },
     "DEMO-007": {
       conversationSummary:
-        "La clínica pidió ayuda con recordatorios de vacunas y revisiones. Moka confirmó el caso, validó el interés y abrió el paso del ROI para preparar la demo.",
+        "La clínica pidió ayuda con recordatorios de vacunas y revisiones. Vetia confirmó el caso, validó el interés y abrió el paso del ROI para preparar la demo.",
       conversationMessages: buildDemoConversation(-1, [
         { role: "user", content: "Tenemos mucho volumen de vacunas y se nos escapan revisiones. Quiero ver si esto nos encaja.", minuteOffset: 2 },
         { role: "assistant", content: "Sí, Clinvetia puede automatizar ese seguimiento y priorizar respuestas. Si quieres, vemos tu caso y te abro el flujo de ROI para preparar una demo.", minuteOffset: 4 },
@@ -45,7 +45,7 @@ function createDemoConversationFixtures() {
     },
     "DEMO-010": {
       conversationSummary:
-        "El lead quería validar un piloto comercial. Moka llevó la conversación desde la necesidad de activación hasta abrir el ROI y dejar preparado el camino hacia la demo con enfoque multi-canal.",
+        "El lead quería validar un piloto comercial. Vetia llevó la conversación desde la necesidad de activación hasta abrir el ROI y dejar preparado el camino hacia la demo con enfoque multi-canal.",
       conversationMessages: buildDemoConversation(0, [
         { role: "user", content: "Queremos captar más primeras consultas y no perder leads por WhatsApp fuera de horario.", minuteOffset: 10 },
         { role: "assistant", content: "Podemos ayudarte con captación, seguimiento y automatización comercial. Lo mejor es ver tu caso en una demo breve.", minuteOffset: 13 },

@@ -36,7 +36,7 @@ const casos = [
     icono: Moon,
     descripcion: "Un dueño preocupado escribe a las 2 AM porque su perro no para de vomitar.",
     mensaje: '"Mi perro lleva vomitando toda la noche, ¿qué hago?"',
-    sistema: "Moka clasifica la consulta como prioritaria, hace preguntas clave y propone el primer hueco; no diagnostica.",
+    sistema: "Vetia clasifica la consulta como prioritaria, hace preguntas clave y propone el primer hueco; no diagnostica.",
     resultado: "La clínica recibe el caso clasificado y decide la atención.",
     imagen: "/use-cases/urgencia-nocturna.jpeg",
   },
@@ -47,7 +47,7 @@ const casos = [
     icono: HeartPulse,
     descripcion: "Tras una cirugía, el dueño pregunta por la revisión y la medicación.",
     mensaje: '"¿Cuándo le toca el antiinflamatorio?"',
-    sistema: "Moka recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
+    sistema: "Vetia recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
     resultado: "El dueño sabe el siguiente paso y la revisión queda en agenda.",
     imagen: "/use-cases/post-operatorio.jpeg",
   },
@@ -69,7 +69,7 @@ const casos = [
     icono: Syringe,
     descripcion: "Un dueño pregunta cuándo toca la siguiente dosis de vacuna de su cachorro.",
     mensaje: '"¡No me acordaba! ¿Cuándo podemos ir?"',
-    sistema: "Moka recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
+    sistema: "Vetia recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
     resultado: "El cachorro completa su pauta de vacunación a tiempo.",
     imagen: "/use-cases/recordatorio-vac.jpeg",
   },
@@ -91,7 +91,7 @@ const casos = [
     icono: Scissors,
     descripcion: "Un cliente pide cita para peluquería y pregunta por una revisión.",
     mensaje: '"Quiero cita para peluquería."',
-    sistema: "Moka recoge ambas peticiones y propone huecos para la visita.",
+    sistema: "Vetia recoge ambas peticiones y propone huecos para la visita.",
     resultado: "Ahorro de tiempo para el cliente y servicio más completo.",
     imagen: "/use-cases/peluqueria-consulta.jpeg",
   },
@@ -102,7 +102,7 @@ const casos = [
     icono: ClipboardList,
     descripcion: "Un dueño pregunta por los resultados de un análisis.",
     mensaje: '"¿Están ya los resultados de las analíticas?"',
-    sistema: "Moka recoge la consulta y la deriva a tu equipo para que responda con criterio clínico.",
+    sistema: "Vetia recoge la consulta y la deriva a tu equipo para que responda con criterio clínico.",
     resultado: "El dueño recibe respuesta de la clínica sin saturar recepción.",
     imagen: "/use-cases/comun-proactiva.jpeg",
   },
@@ -211,7 +211,7 @@ export default function EscenariosPage() {
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
               Situaciones veterinarias <span className="text-gradient-primary">del día a día</span>
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">Escenarios ilustrativos de cómo Moka clasifica, propone hueco y deriva a tu equipo.</p>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">Escenarios ilustrativos de cómo Vetia clasifica, propone hueco y deriva a tu equipo.</p>
           </motion.div>
         </div>
       </section>

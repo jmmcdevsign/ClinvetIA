@@ -25,8 +25,8 @@ export function SeoLandingPage({ config }: { config: SeoLandingConfig }) {
     localizedConfig.slug === "whatsapp-business-para-veterinarias" ||
     localizedConfig.slug === "chatbot-para-clinicas-veterinarias"
       ? locale === "en"
-        ? "Current status: WhatsApp Business is being activated and has not been tested on a real phone yet. Today Moka handles enquiries in the website chat; this page describes how the channel will fit once it is live."
-        : "Estado actual: WhatsApp Business está en activación y aún no está probado en un teléfono real. Hoy Moka atiende en el chat de la web; esta página describe cómo encajará el canal cuando esté operativo."
+        ? "Current status: WhatsApp Business is being activated and has not been tested on a real phone yet. Today Vetia handles enquiries in the website chat; this page describes how the channel will fit once it is live."
+        : "Estado actual: WhatsApp Business está en activación y aún no está probado en un teléfono real. Hoy Vetia atiende en el chat de la web; esta página describe cómo encajará el canal cuando esté operativo."
       : localizedConfig.slug === "recordatorios-veterinarios-automaticos" ||
           localizedConfig.slug === "seguimiento-postoperatorio-veterinario"
         ? locale === "en"

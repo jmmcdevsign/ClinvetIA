@@ -117,8 +117,8 @@ function getInitialMessage(locale: "es" | "en"): ChatMessage {
     role: "assistant",
     content:
       locale === "en"
-        ? "Hi, I'm Moka. I'm here to help you."
-        : "Hola, soy Moka. Estoy aquí para ayudarte.",
+        ? "Hi, I'm Vetia. I'm here to help you."
+        : "Hola, soy Vetia. Estoy aquí para ayudarte.",
   }
 }
 
@@ -197,7 +197,7 @@ function RoiDialog({
           <X className="h-4 w-4" />
         </button>
         <DialogHeader className="pr-10">
-          <DialogTitle>Moka necesita tu ROI antes de reservar</DialogTitle>
+          <DialogTitle>Vetia necesita tu ROI antes de reservar</DialogTitle>
           <DialogDescription>
             Usaremos estos datos para personalizar el resumen que recibirás por correo.
           </DialogDescription>
@@ -247,7 +247,7 @@ function RoiDialog({
             disabled={isSubmitting}
             className="inline-flex h-12 w-full touch-manipulation items-center justify-center rounded-md border-2 border-primary/70 bg-primary/15 px-4 text-sm font-semibold text-primary shadow-[0_0_20px_rgba(var(--primary-rgb),0.50),0_0_60px_rgba(var(--primary-rgb),0.20),inset_0_1px_0_rgba(var(--white-rgb),0.20)] transition-opacity disabled:pointer-events-none disabled:opacity-40"
           >
-            {isSubmitting ? "Moka está guardando..." : "Continuar con Moka"}
+            {isSubmitting ? "Vetia está guardando..." : "Continuar con Vetia"}
           </button>
         </DialogFooter>
       </DialogContent>
@@ -334,7 +334,7 @@ function ChatPanel({
       <SheetHeader className="border-b border-[rgba(var(--white-rgb),0.10)] bg-background/60 px-6 pt-6 pb-4 text-left backdrop-blur-xl">
         <div className="flex items-start justify-between gap-4">
           <div className="text-left">
-            <SheetTitle className="text-lg sm:text-xl">Moka</SheetTitle>
+            <SheetTitle className="text-lg sm:text-xl">Vetia</SheetTitle>
             <SheetDescription className="text-xs sm:text-sm">
               {locale === "en" ? "Your Clinvetia assistant for appointments and questions." : "Tu asistente de Clinvetia."}
             </SheetDescription>
@@ -354,7 +354,7 @@ function ChatPanel({
               variant="ghost"
               size="icon"
               className="h-9 w-9"
-              aria-label="Cerrar Moka"
+              aria-label="Cerrar Vetia"
               onClick={onClose}
               disabled={!canClose}
             >
@@ -367,7 +367,7 @@ function ChatPanel({
                 variant="ghost"
                 size="icon"
                 className="h-9 w-9"
-                aria-label="Cerrar Moka"
+                aria-label="Cerrar Vetia"
                 disabled={!canClose}
               >
                 <Icon icon={X} size="sm" variant="muted" />
@@ -419,7 +419,7 @@ function ChatPanel({
             <div className="flex items-start gap-3">
               <AssistantAvatar />
               <div className="rounded-2xl border border-[rgba(var(--white-rgb),0.10)] bg-[rgba(var(--white-rgb),0.05)] px-4 py-3 text-sm text-muted-foreground">
-                {locale === "en" ? "Moka is typing..." : "Moka está escribiendo..."}
+                {locale === "en" ? "Vetia is typing..." : "Vetia está escribiendo..."}
               </div>
             </div>
           )}
@@ -435,7 +435,7 @@ function ChatPanel({
             onKeyDown={onInputKeyDown}
             rows={1}
             className="min-h-[44px] max-h-none flex-1 resize-none overflow-hidden rounded-xl border border-[rgba(var(--white-rgb),0.10)] bg-[rgba(var(--white-rgb),0.05)] px-4 py-[11px] text-sm leading-5 text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primary/40"
-            placeholder={locale === "en" ? "Write to Moka..." : "Escribe a Moka..."}
+            placeholder={locale === "en" ? "Write to Vetia..." : "Escribe a Vetia..."}
             disabled={isSending}
           />
           <Button size="icon" className="h-11 w-11 rounded-xl" type="submit" disabled={isSending || !input.trim()}>
@@ -747,7 +747,7 @@ export function ChatPortal() {
       })
       const data = (await res.json()) as ChatApiResponse & { error?: string }
       if (!res.ok) {
-        throw new Error(data.error || "Moka no pudo procesar tu mensaje")
+        throw new Error(data.error || "Vetia no pudo procesar tu mensaje")
       }
 
       if (data.state) {
@@ -835,8 +835,8 @@ export function ChatPortal() {
       const safeFallbackText = error instanceof Error
         ? error.message
         : locale === "en"
-          ? "Moka couldn't respond right now."
-          : "Moka no pudo responder en este momento."
+          ? "Vetia couldn't respond right now."
+          : "Vetia no pudo responder en este momento."
       const typingDurationMs = Math.min(9000, Math.max(1500, Math.floor(safeFallbackText.length * 24)))
       await new Promise((resolve) => setTimeout(resolve, typingDurationMs))
       setShowTyping(false)
@@ -933,7 +933,7 @@ export function ChatPortal() {
             <SheetTrigger asChild>
               <button
                 type="button"
-                aria-label="Abrir Moka"
+                aria-label="Abrir Vetia"
                 className={cn(
                   "group relative h-40 w-24 overflow-hidden rounded-[26px] border cursor-pointer",
                   "md:h-36 md:w-28 lg:h-48 lg:w-32 xl:h-52 xl:w-36",
@@ -964,7 +964,7 @@ export function ChatPortal() {
                   <Icon icon={Sparkles} size="xs" variant="primary" />
                 </div>
                 <div className="absolute inset-x-2 bottom-1 rounded-full border border-[rgba(var(--white-rgb),0.20)] bg-[rgba(var(--black-rgb),0.30)] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[rgba(var(--white-rgb),0.80)] backdrop-blur">
-                  Moka
+                  Vetia
                 </div>
               </button>
             </SheetTrigger>
@@ -996,7 +996,7 @@ export function ChatPortal() {
       <div className={cn("fixed bottom-4 right-4 z-[40] lg:hidden transition-opacity duration-200", open && "pointer-events-none opacity-0")}>
         <button
           type="button"
-          aria-label="Abrir Moka"
+          aria-label="Abrir Vetia"
           onClick={() => setOpen(true)}
           className="group relative h-32 w-[5.5rem] overflow-hidden rounded-[26px] border border-[rgba(var(--primary-rgb),0.55)] bg-[radial-gradient(circle_at_30%_20%,rgba(var(--primary-rgb),0.35),transparent_45%),radial-gradient(circle_at_70%_80%,rgba(var(--accent-rgb),0.25),transparent_55%)] shadow-[0_0_30px_rgba(var(--primary-rgb),0.45),0_0_70px_rgba(var(--accent-rgb),0.25)] backdrop-blur-xl cursor-pointer"
         >
@@ -1013,7 +1013,7 @@ export function ChatPortal() {
             <Icon icon={Sparkles} size="xs" variant="primary" />
           </div>
           <div className="absolute inset-x-2 bottom-1 rounded-full border border-[rgba(var(--white-rgb),0.20)] bg-[rgba(var(--black-rgb),0.30)] px-2 py-1 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-[rgba(var(--white-rgb),0.80)] backdrop-blur">
-            Moka
+            Vetia
           </div>
         </button>
       </div>
@@ -1080,7 +1080,7 @@ export function ChatPortal() {
           className="w-[98vw] sm:max-w-5xl max-h-[94vh] overflow-y-auto p-3 md:p-5 lg:left-[calc(50%-14rem)] lg:w-[calc(100vw-26rem)] xl:left-[calc(50%-16rem)]"
         >
           <DialogHeader>
-            <DialogTitle>{calendarMode === "reschedule" ? "Moka te ayuda a reagendar tu cita" : "Moka te ayuda a seleccionar tu cita"}</DialogTitle>
+            <DialogTitle>{calendarMode === "reschedule" ? "Vetia te ayuda a reagendar tu cita" : "Vetia te ayuda a seleccionar tu cita"}</DialogTitle>
             <DialogDescription>
               {calendarMode === "reschedule" ? "Elige una nueva fecha y hora para tu videollamada." : "Elige uno de los horarios disponibles y confirma tu cita."}
             </DialogDescription>

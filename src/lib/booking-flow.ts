@@ -22,8 +22,8 @@ export function bookingSubmitErrorMessage(
   const message = error instanceof Error ? error.message : ""
   if (data?.code === "roi_required" || message.includes("completa tu cálculo ROI")) {
     return locale === "en"
-      ? "Before booking, complete your ROI calculation with Moka or the calculator on this page, then confirm again."
-      : "Antes de reservar, completa tu cálculo ROI con Moka o con la calculadora de esta página y vuelve a confirmar."
+      ? "Before booking, complete your ROI calculation with Vetia or the calculator on this page, then confirm again."
+      : "Antes de reservar, completa tu cálculo ROI con Vetia o con la calculadora de esta página y vuelve a confirmar."
   }
   if (message === "Slot unavailable") {
     return locale === "en"

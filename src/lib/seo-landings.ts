@@ -33,7 +33,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "Software veterinario con IA para clínicas que quieren atender más y mejor",
     metaTitle: "Software veterinario con IA para clínicas",
     metaDescription:
-      "Software veterinario con IA: Moka atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes, sin permanencia. Reserva tu demo.",
+      "Software veterinario con IA: Vetia atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes, sin permanencia. Reserva tu demo.",
     heroBadge: "Software veterinario con IA",
     heroTitle: "Software veterinario con IA para atender, clasificar y agendar",
     heroDescription:
@@ -99,7 +99,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "Automatización para clínica veterinaria orientada a citas, seguimiento y recepción",
     metaTitle: "Automatización clínica veterinaria con IA",
     metaDescription:
-      "Automatización clínica veterinaria: recepción, triaje y agenda con Moka en tu web. Desde 149 €/mes, sin permanencia. Calcula tu ROI y reserva demo.",
+      "Automatización clínica veterinaria: recepción, triaje y agenda con Vetia en tu web. Desde 149 €/mes, sin permanencia. Calcula tu ROI y reserva demo.",
     heroBadge: "Automatización clínica veterinaria",
     heroTitle: "Automatización clínica veterinaria con impacto real en recepción y agenda",
     heroDescription:
@@ -165,7 +165,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "Gestión de citas veterinarias para reducir pérdidas y mejorar la conversión",
     metaTitle: "Gestión de citas veterinarias con IA",
     metaDescription:
-      "Gestión de citas veterinarias con IA: Moka propone huecos y confirma por correo con .ics. Desde 149 €/mes, sin permanencia. Reserva tu demo.",
+      "Gestión de citas veterinarias con IA: Vetia propone huecos y confirma por correo con .ics. Desde 149 €/mes, sin permanencia. Reserva tu demo.",
     heroBadge: "Gestión de citas veterinarias",
     heroTitle: "Gestión de citas veterinarias con menos fricción y más confirmaciones",
     heroDescription:
@@ -297,7 +297,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "Chatbot para clínicas veterinarias que quiere convertir más consultas en citas",
     metaTitle: "Chatbot para clínicas veterinarias en la web",
     metaDescription:
-      "Descubre cómo Moka, el chat de Clinvetia en tu web, clasifica consultas sin diagnosticar y, tras el ROI, reserva demo o cita. WhatsApp Business está en activación.",
+      "Descubre cómo Vetia, el chat de Clinvetia en tu web, clasifica consultas sin diagnosticar y, tras el ROI, reserva demo o cita. WhatsApp Business está en activación.",
     heroBadge: "Chatbot para clínicas veterinarias",
     heroTitle: "Chatbot para clínicas veterinarias con foco en citas y operativa real",
     heroDescription:
@@ -321,7 +321,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     useCasesTitle: "Usos habituales",
     useCases: [
       { title: "Consultas web", description: "Convierte preguntas de propietarios en oportunidades mejor trabajadas." },
-      { title: "WhatsApp Business (en activación)", description: "Canal en activación; hoy Moka atiende en el chat de la web." },
+      { title: "WhatsApp Business (en activación)", description: "Canal en activación; hoy Vetia atiende en el chat de la web." },
       { title: "Primer filtro", description: "Recoge información antes de escalar a recepción o al veterinario." },
     ],
     benefitsTitle: "Qué mejora con este enfoque",
@@ -339,7 +339,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
       },
       {
         question: "¿Sirve para WhatsApp y web?",
-        answer: "Hoy Moka atiende en el chat de la web. WhatsApp Business está en activación y se anunciará cuando esté probado en un teléfono real.",
+        answer: "Hoy Vetia atiende en el chat de la web. WhatsApp Business está en activación y se anunciará cuando esté probado en un teléfono real.",
       },
       {
         question: "¿Puede clasificar consultas?",
@@ -693,11 +693,11 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "WhatsApp para clínicas veterinarias orientado a captar, responder y cerrar citas",
     metaTitle: "WhatsApp para clínicas veterinarias",
     metaDescription:
-      "WhatsApp Business para clínicas veterinarias está en activación en Clinvetia: hoy Moka atiende en el chat de la web, clasifica y propone huecos.",
+      "WhatsApp Business para clínicas veterinarias está en activación en Clinvetia: hoy Vetia atiende en el chat de la web, clasifica y propone huecos.",
     heroBadge: "WhatsApp para clínicas veterinarias",
     heroTitle: "WhatsApp para clínicas veterinarias que convierte conversaciones en citas",
     heroDescription:
-      "Estado actual: WhatsApp Business está en activación y aún no está probado en un teléfono real. Hoy Moka atiende en el chat de tu web.",
+      "Estado actual: WhatsApp Business está en activación y aún no está probado en un teléfono real. Hoy Vetia atiende en el chat de tu web.",
     intro:
       "WhatsApp para clínicas veterinarias puede ser uno de los canales más rentables, pero también uno de los más desordenados. Si cada conversación depende del tiempo libre de recepción, el canal genera carga operativa y deja demasiadas oportunidades por el camino.",
     problemTitle: "Qué hace que WhatsApp rinda por debajo de su potencial",
@@ -957,11 +957,11 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "WhatsApp Business para veterinarias con foco en respuesta y citas",
     metaTitle: "WhatsApp Business para veterinarias",
     metaDescription:
-      "WhatsApp Business para veterinarias está en activación en Clinvetia y aún no está probado en un teléfono real; hoy Moka atiende en la web.",
+      "WhatsApp Business para veterinarias está en activación en Clinvetia y aún no está probado en un teléfono real; hoy Vetia atiende en la web.",
     heroBadge: "WhatsApp Business para veterinarias",
     heroTitle: "WhatsApp Business para veterinarias que organiza mejor las conversaciones y las citas",
     heroDescription:
-      "Estado actual: canal en activación. Hoy la atención verificada es Moka en el chat de tu web, con confirmación por correo con .ics.",
+      "Estado actual: canal en activación. Hoy la atención verificada es Vetia en el chat de tu web, con confirmación por correo con .ics.",
     intro:
       "WhatsApp Business para veterinarias puede ser mucho más que una bandeja de entrada. Cuando se usa bien, sirve para responder antes, ordenar conversaciones, sostener seguimientos y empujar cada oportunidad hacia una acción útil sin depender de improvisación continua.",
     problemTitle: "Qué limita el uso de WhatsApp Business en muchas clínicas",
@@ -1089,7 +1089,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "Recepción veterinaria con IA para reducir carga manual y responder mejor",
     metaTitle: "Recepción veterinaria con IA para tu clínica",
     metaDescription:
-      "Recepción veterinaria con IA: Moka responde en tu web, clasifica sin diagnosticar y descarga a tu equipo. Desde 149 €/mes. Reserva tu demo.",
+      "Recepción veterinaria con IA: Vetia responde en tu web, clasifica sin diagnosticar y descarga a tu equipo. Desde 149 €/mes. Reserva tu demo.",
     heroBadge: "Recepción veterinaria con IA",
     heroTitle: "Recepción veterinaria con IA para descargar trabajo y ordenar la atención",
     heroDescription:

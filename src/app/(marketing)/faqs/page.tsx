@@ -12,7 +12,7 @@ const FAQS = [
   {
     question: "Qué es Clinvetia?",
     answer:
-      "Clinvetia es un SaaS de atención inteligente para clínicas veterinarias: Moka atiende en el chat de tu web, clasifica consultas sin diagnosticar, propone huecos y, tras la calculadora ROI, reserva demo o cita con confirmación por correo con .ics.",
+      "Clinvetia es un SaaS de atención inteligente para clínicas veterinarias: Vetia atiende en el chat de tu web, clasifica consultas sin diagnosticar, propone huecos y, tras la calculadora ROI, reserva demo o cita con confirmación por correo con .ics.",
   },
   {
     question: "En cuánto tiempo se puede implementar?",
@@ -27,7 +27,7 @@ const FAQS = [
   {
     question: "Puede responder fuera de horario?",
     answer:
-      "Moka atiende en el chat de tu web también fuera de horario: clasifica la consulta y propone hueco. WhatsApp Business está en activación y aún no está probado en un teléfono real, así que hoy no lo anunciamos como canal operativo.",
+      "Vetia atiende en el chat de tu web también fuera de horario: clasifica la consulta y propone hueco. WhatsApp Business está en activación y aún no está probado en un teléfono real, así que hoy no lo anunciamos como canal operativo.",
   },
   {
     question: "Cómo se mide el retorno?",

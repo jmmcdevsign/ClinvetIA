@@ -12,7 +12,7 @@ describe("planes de precios", () => {
 
   it("ambos planes comparten el mismo núcleo real, sin WhatsApp ni SMS", () => {
     const allowed = [
-      "Moka, chat con IA en tu web",
+      "Vetia, chat con IA en tu web",
       "Triaje de consultas sin diagnóstico",
       "Agenda con calendario propio",
       "Confirmación y recordatorio por correo con .ics",
@@ -22,8 +22,14 @@ describe("planes de precios", () => {
       expect(plan.features).toEqual(allowed)
     }
     expect(JSON.stringify(pricingPlans)).not.toMatch(/whatsapp|sms/i)
-    expect(pricingPlans[0].description).toContain("Precio de entrada")
-    expect(pricingPlans[1].description).toContain("mismo núcleo que Piloto")
+    expect(pricingPlans[0].description).toContain("precio de entrada")
+    expect(pricingPlans[1].description).toContain("mismo producto completo")
+  })
+
+  it("la diferencia es momento y precio, no funciones", () => {
+    expect(pricingPlans[0].difference).toContain("No es una versión recortada")
+    expect(pricingPlans[1].difference).toContain("No añade funciones sobre Piloto")
+    expect(pricingPlans[0].forWho).not.toBe(pricingPlans[1].forWho)
   })
 
   it("el plan Estándar es el destacado e incluye todo lo del Piloto", () => {

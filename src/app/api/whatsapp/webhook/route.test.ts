@@ -99,10 +99,10 @@ describe("POST /api/whatsapp/webhook", () => {
         },
         message: {
           type: "text",
-          text: { body: "Hola Moka" },
+          text: { body: "Hola Vetia" },
           kapso: {
             direction: "inbound",
-            content: "Hola Moka",
+            content: "Hola Vetia",
           },
           timestamp: "2026-04-26T10:00:00.000Z",
         },

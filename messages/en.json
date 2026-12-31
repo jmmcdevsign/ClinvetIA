@@ -341,7 +341,7 @@
     "description": "ClinvetIA doesn't just respond. It understands the context, verifies your availability and closes the appointment without anyone intervening.",
     "features": {
       "understand": {
-        "title": "Moka handles enquiries on your website",
+        "title": "Vetia handles enquiries on your website",
         "description": "Gathers symptoms, age, breed and context in the chat"
       },
       "agenda": {
@@ -375,10 +375,10 @@
     "steps": {
       "step1": {
         "title": "Owner consults",
-        "description": "Moka chat on the website"
+        "description": "Vetia chat on the website"
       },
       "step2": {
-        "title": "Moka classifies",
+        "title": "Vetia classifies",
         "description": "Triage without diagnosing"
       },
       "step3": {
@@ -402,7 +402,7 @@
       },
       "calls": {
         "title": "Fewer repetitive calls",
-        "description": "Moka gathers the essentials before the appointment"
+        "description": "Vetia gathers the essentials before the appointment"
       },
       "owners": {
         "title": "Calm owners",
@@ -660,7 +660,7 @@
       "items": {
         "chat": {
           "title": "Intelligent Consultation",
-          "description": "Moka answers in your website chat about symptoms, vaccines and availability, in natural language."
+          "description": "Vetia answers in your website chat about symptoms, vaccines and availability, in natural language."
         },
         "triage": {
           "title": "Emergency Triage",
@@ -686,7 +686,7 @@
       "steps": {
         "step1": {
           "title": "Owner consultation",
-          "description": "The owner messages Moka in the clinic website chat."
+          "description": "The owner messages Vetia in the clinic website chat."
         },
         "step2": {
           "title": "AI Classification",
@@ -832,7 +832,7 @@
         "subtitle": "Surgery follow-up",
         "description": "After surgery, the owner asks about the check-up and medication.",
         "mensaje": "\"When is his anti-inflammatory due?\"",
-        "sistema": "Moka gathers the question, refers it to your team and offers a slot for the check-up.",
+        "sistema": "Vetia gathers the question, refers it to your team and offers a slot for the check-up.",
         "resultado": "Successful recovery and the owner feels accompanied."
       },
       "chronic_disease": {
@@ -848,7 +848,7 @@
         "subtitle": "Vaccine reminder",
         "description": "The system notifies that a puppy is due for its next vaccine dose.",
         "mensaje": "\"I didn't remember! When can we go?\"",
-        "sistema": "Moka gathers the details, refers the schedule to your team and offers slots for vaccination.",
+        "sistema": "Vetia gathers the details, refers the schedule to your team and offers slots for vaccination.",
         "resultado": "The puppy completes its vaccination schedule on time."
       },
       "early_detection": {
@@ -1035,7 +1035,7 @@
     "k0023": "Next-Generation Veterinary AI",
     "k0024": "System of ",
     "k0025": "Intelligent Care",
-    "k0026": "Moka handles enquiries in your website chat, classifies them without diagnosing,",
+    "k0026": "Vetia handles enquiries in your website chat, classifies them without diagnosing,",
     "k0027": "offers slots and books after the ROI.",
     "k0028": "The problem",
     "k0029": "Does this sound familiar?",
@@ -1050,8 +1050,8 @@
     "k0038": "Everything needs calls... it depends on memory.",
     "k0039": "The solution",
     "k0040": "Intelligent Care System",
-    "k0041": "Moka handles enquiries on your website, understands the context, classifies the case and offers a slot; your team keeps the clinical decision.",
-    "k0042": "Moka handles enquiries on your website",
+    "k0041": "Vetia handles enquiries on your website, understands the context, classifies the case and offers a slot; your team keeps the clinical decision.",
+    "k0042": "Vetia handles enquiries on your website",
     "k0043": "Gathers symptoms, age, breed and context in the chat",
     "k0044": "Offers slots from your schedule",
     "k0045": "Built-in calendar with the available slots",
@@ -1071,8 +1071,8 @@
     "k0059": "Frictionless flow",
     "k0060": "From first owner contact to confirmed appointment.",
     "k0061": "Owner inquiry",
-    "k0062": "Moka chat on the website",
-    "k0063": "Moka classifies",
+    "k0062": "Vetia chat on the website",
+    "k0063": "Vetia classifies",
     "k0064": "Triage without diagnosing",
     "k0065": "Proposes options",
     "k0066": "Available slots",
@@ -1084,7 +1084,7 @@
     "k0072": "Triage that guides",
     "k0073": "Classifies and refers to your team, without diagnosing",
     "k0074": "Fewer repetitive calls",
-    "k0075": "Moka gathers the essentials before the appointment",
+    "k0075": "Vetia gathers the essentials before the appointment",
     "k0076": "Calm pet owners",
     "k0077": "An answer right away on the website",
     "k0078": "Use cases",
@@ -1226,11 +1226,11 @@
     "k0214": "CTA with a single action button.",
     "k0215": "Complete version with section header, badge, and description — ready to integrate on any page.",
     "k0216": "ClinvetIA analyzes the message and classifies it as urgency, symptom-based, or general inquiry.",
-    "k0217": "The owner messages Moka in the clinic website chat.",
+    "k0217": "The owner messages Vetia in the clinic website chat.",
     "k0218": "After the ROI, the booking is registered and the email confirmation with .ics arrives.",
     "k0219": "The system proposes the most suitable appointment based on availability and care type.",
     "k0220": "The system detects urgency, asks key questions, and schedules a priority appointment.",
-    "k0221": "Moka answers in your website chat about symptoms, vaccines and availability, in natural language.",
+    "k0221": "Vetia answers in your website chat about symptoms, vaccines and availability, in natural language.",
     "k0222": "Differentiates symptoms, accidents, and emergencies from routine inquiries.",
     "k0223": "Collects key information: pet, symptoms, history, and availability.",
     "k0224": "Suggests the appointment type and the slot that fits; to book, first the ROI calculator.",
@@ -1276,8 +1276,8 @@
     "k0264": "Guidance on the first visit, vaccines, and appointment booking.",
     "k0265": "Schedules a consultation for evaluation and possible ultrasound.",
     "k0266": "Offers the follow-up appointment and sends confirmation and reminder by email with .ics.",
-    "k0267": "Moka gathers the question, refers it to your team and offers a slot for the check-up.",
-    "k0268": "Moka gathers the details, refers the schedule to your team and offers slots for vaccination.",
+    "k0267": "Vetia gathers the question, refers it to your team and offers a slot for the check-up.",
+    "k0268": "Vetia gathers the details, refers the schedule to your team and offers slots for vaccination.",
     "k0269": "Notifies the owner and schedules a call to explain results.",
     "k0270": "Offers to include vaccination in the same visit.",
     "k0271": "Ready to transform your clinic?",

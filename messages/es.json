@@ -338,10 +338,10 @@
   "solution": {
     "badge": "La solución",
     "title": "Sistema de Atención Inteligente",
-    "description": "Moka atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica.",
+    "description": "Vetia atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica.",
     "features": {
       "understand": {
-        "title": "Moka atiende en tu web",
+        "title": "Vetia atiende en tu web",
         "description": "Recoge síntomas, edad, raza y contexto en el chat"
       },
       "agenda": {
@@ -375,10 +375,10 @@
     "steps": {
       "step1": {
         "title": "Dueño consulta",
-        "description": "Chat de Moka en la web"
+        "description": "Chat de Vetia en la web"
       },
       "step2": {
-        "title": "Moka clasifica",
+        "title": "Vetia clasifica",
         "description": "Triaje sin diagnóstico"
       },
       "step3": {
@@ -402,7 +402,7 @@
       },
       "calls": {
         "title": "Menos llamadas repetitivas",
-        "description": "Moka recoge lo esencial antes de la cita"
+        "description": "Vetia recoge lo esencial antes de la cita"
       },
       "owners": {
         "title": "Dueños tranquilos",
@@ -660,7 +660,7 @@
       "items": {
         "chat": {
           "title": "Consulta Inteligente",
-          "description": "Moka responde en el chat de tu web sobre síntomas, vacunas y disponibilidad, en lenguaje natural."
+          "description": "Vetia responde en el chat de tu web sobre síntomas, vacunas y disponibilidad, en lenguaje natural."
         },
         "triage": {
           "title": "Clasificación de Urgencias",
@@ -686,7 +686,7 @@
       "steps": {
         "step1": {
           "title": "Consulta del dueño",
-          "description": "El dueño escribe a Moka en el chat de la web de la clínica."
+          "description": "El dueño escribe a Vetia en el chat de la web de la clínica."
         },
         "step2": {
           "title": "Clasificación IA",
@@ -832,7 +832,7 @@
         "subtitle": "Seguimiento de cirugía",
         "description": "Tras una cirugía, el dueño pregunta por la revisión y la medicación.",
         "mensaje": "\"¿Cuándo le toca el antiinflamatorio?\"",
-        "sistema": "Moka recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
+        "sistema": "Vetia recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
         "resultado": "Recuperación exitosa y el dueño se siente acompañado."
       },
       "chronic_disease": {
@@ -848,7 +848,7 @@
         "subtitle": "Recordatorio de vacunas",
         "description": "El sistema avisa de que a un cachorro le toca la siguiente dosis de la vacuna.",
         "mensaje": "\"¡No me acordaba! ¿Cuándo podemos ir?\"",
-        "sistema": "Moka recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
+        "sistema": "Vetia recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
         "resultado": "El cachorro completa su pauta de vacunación a tiempo."
       },
       "early_detection": {
@@ -1035,7 +1035,7 @@
     "k0023": "Nueva Generación de IA Veterinaria",
     "k0024": "Sistema de ",
     "k0025": "Atención Inteligente",
-    "k0026": "Moka atiende en el chat de tu web, clasifica consultas sin diagnosticar,",
+    "k0026": "Vetia atiende en el chat de tu web, clasifica consultas sin diagnosticar,",
     "k0027": "propone huecos y reserva tras el ROI.",
     "k0028": "El problema",
     "k0029": "¿Te resulta familiar?",
@@ -1050,8 +1050,8 @@
     "k0038": "Todo requiere llamadas... depende de la memoria.",
     "k0039": "La solución",
     "k0040": "Sistema de Atención Inteligente",
-    "k0041": "Moka atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica.",
-    "k0042": "Moka atiende en tu web",
+    "k0041": "Vetia atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica.",
+    "k0042": "Vetia atiende en tu web",
     "k0043": "Recoge síntomas, edad, raza y contexto en el chat",
     "k0044": "Propone huecos de tu agenda",
     "k0045": "Calendario propio con los huecos disponibles",
@@ -1071,8 +1071,8 @@
     "k0059": "Flujo sin fricciones",
     "k0060": "Desde que el dueño contacta hasta que la cita está confirmada.",
     "k0061": "Dueño consulta",
-    "k0062": "Chat de Moka en la web",
-    "k0063": "Moka clasifica",
+    "k0062": "Chat de Vetia en la web",
+    "k0063": "Vetia clasifica",
     "k0064": "Triaje sin diagnóstico",
     "k0065": "Propone opciones",
     "k0066": "Huecos disponibles",
@@ -1084,7 +1084,7 @@
     "k0072": "Triaje que orienta",
     "k0073": "Clasifica y deriva a tu equipo, sin diagnosticar",
     "k0074": "Menos llamadas repetitivas",
-    "k0075": "Moka recoge lo esencial antes de la cita",
+    "k0075": "Vetia recoge lo esencial antes de la cita",
     "k0076": "Dueños tranquilos",
     "k0077": "Respuesta en el momento en la web",
     "k0078": "Casos de uso",
@@ -1226,11 +1226,11 @@
     "k0214": "CTA con un único botón de acción.",
     "k0215": "Versión completa con encabezado de sección, badge y descripción — lista para integrar en cualquier página.",
     "k0216": "ClinvetIA analiza el mensaje y clasifica: urgencia, sintomatología o consulta general.",
-    "k0217": "El dueño escribe a Moka en el chat de la web de la clínica.",
+    "k0217": "El dueño escribe a Vetia en el chat de la web de la clínica.",
     "k0218": "Tras el ROI, la reserva queda registrada y llega la confirmación por correo con .ics.",
     "k0219": "El sistema propone la cita más adecuada según disponibilidad y tipo de atención.",
     "k0220": "El sistema detecta la urgencia, hace preguntas clave y agenda una cita prioritaria.",
-    "k0221": "Moka responde en el chat de tu web sobre síntomas, vacunas y disponibilidad, en lenguaje natural.",
+    "k0221": "Vetia responde en el chat de tu web sobre síntomas, vacunas y disponibilidad, en lenguaje natural.",
     "k0222": "Diferencia de síntomas, accidentes y emergencias de consultas rutinarias.",
     "k0223": "Recoge información clave: mascota, síntomas, historial y disponibilidad.",
     "k0224": "Sugiere el tipo de cita y el hueco que encaja; para reservar, primero la calculadora ROI.",
@@ -1276,8 +1276,8 @@
     "k0264": "Guía sobre la primera visita, vacunas y agenda la cita.",
     "k0265": "Agenda una consulta para evaluación y posible ecografía.",
     "k0266": "Propone la cita de control y envía confirmación y recordatorio por correo con .ics.",
-    "k0267": "Moka recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
-    "k0268": "Moka recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
+    "k0267": "Vetia recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
+    "k0268": "Vetia recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
     "k0269": "Notifica al dueño y agenda una llamada para explicar los resultados.",
     "k0270": "Ofrece añadir la vacunación en la misma visita.",
     "k0271": "¿Listo para transformar tu clínica?",

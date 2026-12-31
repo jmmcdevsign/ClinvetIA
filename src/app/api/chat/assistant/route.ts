@@ -494,7 +494,7 @@ export async function POST(req: Request) {
   try {
     if (chatRateLimited(req)) {
       return NextResponse.json(
-        { error: "Moka está recibiendo muchos mensajes. Espera un momento y vuelve a intentarlo." },
+        { error: "Vetia está recibiendo muchos mensajes. Espera un momento y vuelve a intentarlo." },
         { status: 429 },
       )
     }
@@ -587,8 +587,8 @@ export async function POST(req: Request) {
     if (current.step === "idle" && /\b(clinvetia|clinvetia\.com|que es clinvetia|quien sois|quienes sois|what is clinvetia|who are you)\b/i.test(lower)) {
       return respond({
         reply: t(
-          "Clinvetia desarrolla agentes para clínicas veterinarias que organizan citas y mejoran la atención al cliente. Soy Moka, y si quieres te propongo ahora mismo tres horarios para una demo.",
-          "Clinvetia builds agents for veterinary clinics that organize appointments and improve client support. I'm Moka, and if you want I can suggest three slots for a demo right now.",
+          "Clinvetia desarrolla agentes para clínicas veterinarias que organizan citas y mejoran la atención al cliente. Soy Vetia, y si quieres te propongo ahora mismo tres horarios para una demo.",
+          "Clinvetia builds agents for veterinary clinics that organize appointments and improve client support. I'm Vetia, and if you want I can suggest three slots for a demo right now.",
         ),
         state: { intent: "none", step: "idle", objectionAttempts: 0, qualificationStage: 1, leadContext: "__demo_offer__" },
       })
@@ -795,11 +795,11 @@ export async function POST(req: Request) {
       return respond({
         reply: t(
           isSimpleGreeting(message)
-            ? "Hola 😊 Soy Moka. Encantada. ¿Qué te gustaría ver o resolver hoy?"
-            : "Hola 😊 Soy Moka. Encantada. Cuéntame, ¿qué te gustaría ver o resolver en vuestra clínica?",
+            ? "Hola 😊 Soy Vetia. Encantada. ¿Qué te gustaría ver o resolver hoy?"
+            : "Hola 😊 Soy Vetia. Encantada. Cuéntame, ¿qué te gustaría ver o resolver en vuestra clínica?",
           isSimpleGreeting(message)
-            ? "Hi 😊 I'm Moka. Nice to meet you. What would you like to explore or solve today?"
-            : "Hi 😊 I'm Moka. Nice to meet you. Tell me, what would you like to explore or solve for your clinic?",
+            ? "Hi 😊 I'm Vetia. Nice to meet you. What would you like to explore or solve today?"
+            : "Hi 😊 I'm Vetia. Nice to meet you. Tell me, what would you like to explore or solve for your clinic?",
         ),
         state: { ...current, step: "idle", qualificationStage: 1, objectionAttempts: 0 },
       })
@@ -1981,8 +1981,8 @@ export async function POST(req: Request) {
     })
     return respond({
       reply: fallbackAiReply?.text || t(
-        "Soy Moka. Puedo explicarte cómo funciona Clinvetia o ayudarte con tu cita. ¿Qué prefieres?",
-        "I'm Moka. I can explain how Clinvetia works or help with your booking. Which do you prefer?",
+        "Soy Vetia. Puedo explicarte cómo funciona Clinvetia o ayudarte con tu cita. ¿Qué prefieres?",
+        "I'm Vetia. I can explain how Clinvetia works or help with your booking. Which do you prefer?",
       ),
       provider: fallbackAiReply?.provider || "fallback",
       state: { intent: "none", step: "idle", objectionAttempts: 0 },
@@ -1993,7 +1993,7 @@ export async function POST(req: Request) {
     }
     return NextResponse.json(
       {
-        error: "Moka no pudo responder en este momento. Inténtalo de nuevo en unos segundos.",
+        error: "Vetia no pudo responder en este momento. Inténtalo de nuevo en unos segundos.",
       },
       { status: 500 },
     )

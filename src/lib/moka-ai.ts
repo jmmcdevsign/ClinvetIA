@@ -1,7 +1,7 @@
 /**
- * Moka, asistente del chat web de Clinvetia.
+ * Vetia, asistente del chat web de Clinvetia.
  *
- * Antes el chat delegaba en un webhook de n8n; ya no se usa. Moka responde
+ * Antes el chat delegaba en un webhook de n8n; ya no se usa. Vetia responde
  * directamente desde la web: primero las reglas deterministas del endpoint
  * (reservas, precios, canales) y, para conversación abierta, este módulo
  * llama al proveedor de IA configurado (Gemini si hay GEMINI_API_KEY, si no
@@ -10,7 +10,7 @@
  */
 
 export const MOKA_SYSTEM_PROMPT = [
-  "Eres Moka, la asistente de Clinvetia para clínicas veterinarias.",
+  "Eres Vetia, la asistente de Clinvetia para clínicas veterinarias.",
   "Clinvetia es atención inteligente para clínicas veterinarias: atiende consultas por WhatsApp las 24 horas, entiende el caso, clasifica la urgencia (rutina o urgencia), recoge los datos esenciales de la mascota, comprueba la agenda real, propone hueco, cierra la cita y envía confirmación y recordatorios.",
   "Clinvetia no diagnostica ni sustituye al equipo veterinario: clasifica, agenda y deriva a una persona cuando el caso lo necesita. La decisión clínica siempre es del veterinario.",
   "Si alguien describe una urgencia real de una mascota, dile con calma que contacte ya con su clínica o un servicio de urgencias veterinarias; no des diagnóstico ni tratamiento.",
@@ -66,7 +66,7 @@ async function tryGemini(contextualInput: string): Promise<MokaReply | null> {
       },
     )
     if (!res.ok) {
-      console.error("Moka Gemini request failed", { status: res.status, model })
+      console.error("Vetia Gemini request failed", { status: res.status, model })
       return null
     }
     const data = (await res.json()) as {
@@ -81,7 +81,7 @@ async function tryGemini(contextualInput: string): Promise<MokaReply | null> {
     )
     return text ? { text, provider: "gemini" } : null
   } catch (error) {
-    console.error("Moka Gemini request error", {
+    console.error("Vetia Gemini request error", {
       name: error instanceof Error ? error.name : "unknown",
     })
     return null
@@ -111,7 +111,7 @@ async function tryOpenAi(contextualInput: string): Promise<MokaReply | null> {
       signal: AbortSignal.timeout(AI_TIMEOUT_MS),
     })
     if (!res.ok) {
-      console.error("Moka OpenAI request failed", { status: res.status, model })
+      console.error("Vetia OpenAI request failed", { status: res.status, model })
       return null
     }
     const data = (await res.json()) as {
@@ -129,7 +129,7 @@ async function tryOpenAi(contextualInput: string): Promise<MokaReply | null> {
       )
     return text ? { text, provider: "openai" } : null
   } catch (error) {
-    console.error("Moka OpenAI request error", {
+    console.error("Vetia OpenAI request error", {
       name: error instanceof Error ? error.name : "unknown",
     })
     return null

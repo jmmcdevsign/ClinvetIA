@@ -623,7 +623,7 @@ export default function AdminBookingsPage() {
       <Dialog open={Boolean(conversationBooking)} onOpenChange={(open) => !open && setConversationBooking(null)}>
         <DialogContent className="h-[85vh] max-h-[85vh] overflow-hidden sm:max-w-2xl [&>button]:z-30">
           <DialogHeader>
-            <DialogTitle>Conversación con Moka</DialogTitle>
+            <DialogTitle>Conversación con Vetia</DialogTitle>
             <DialogDescription>
               {conversationBooking
                 ? `${formatBookingDate(conversationBooking.date, "es-ES")} · ${conversationBooking.time} · ${conversationBooking.nombre || conversationBooking.email || conversationBooking.id}`
@@ -645,7 +645,7 @@ export default function AdminBookingsPage() {
                       className="rounded-xl border border-white/10 bg-background/45 px-3 py-3"
                     >
                       <div className="flex items-center justify-between gap-3 text-[11px] uppercase tracking-wider text-muted-foreground">
-                        <span>{message.role === "assistant" ? "Moka" : "Usuario"}</span>
+                        <span>{message.role === "assistant" ? "Vetia" : "Usuario"}</span>
                         <span>{new Date(message.timestamp).toLocaleString("es-ES")}</span>
                       </div>
                       <div className="mt-2 whitespace-pre-wrap text-sm text-foreground/85">{message.content}</div>
@@ -653,7 +653,7 @@ export default function AdminBookingsPage() {
                   ))
                 ) : (
                   <div className="rounded-xl border border-dashed border-white/10 bg-background/45 px-3 py-3 text-sm text-muted-foreground">
-                    No ha habido conversación con Moka en esta reserva.
+                    No ha habido conversación con Vetia en esta reserva.
                   </div>
                 )}
               </div>
@@ -1063,7 +1063,7 @@ export default function AdminBookingsPage() {
                         onClick={() => setConversationBooking(booking)}
                       >
                         <Icon icon={MessageCircle} size="xs" variant="primary" />
-                        {hasConversation ? "Chat con Moka" : "Sin chat con Moka"}
+                        {hasConversation ? "Chat con Vetia" : "Sin chat con Vetia"}
                       </Button>
                     </div>
                   </div>

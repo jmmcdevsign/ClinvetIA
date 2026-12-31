@@ -10,14 +10,14 @@ export const metadata: Metadata = {
     absolute: "Software veterinario con IA para clínicas · Clinvetia",
   },
   description:
-    "Clinvetia es el software veterinario con IA para tu clínica: Moka atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes. Reserva demo.",
+    "Clinvetia es el software veterinario con IA para tu clínica: Vetia atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes. Reserva demo.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Software veterinario con IA para clínicas · Clinvetia",
     description:
-      "Clinvetia es el software veterinario con IA para tu clínica: Moka atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes. Reserva demo.",
+      "Clinvetia es el software veterinario con IA para tu clínica: Vetia atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes. Reserva demo.",
     url: "/",
     siteName: "Clinvetia",
     locale: "es_ES",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Software veterinario con IA para clínicas · Clinvetia",
     description:
-      "Clinvetia es el software veterinario con IA para tu clínica: Moka atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes. Reserva demo.",
+      "Clinvetia es el software veterinario con IA para tu clínica: Vetia atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes. Reserva demo.",
     images: ["/twitter-image"],
   },
 }
