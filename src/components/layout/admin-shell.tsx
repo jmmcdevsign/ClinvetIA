@@ -305,7 +305,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
                     <ContentScroll className="h-[calc(100dvh-4rem)] px-5 py-5 sm:px-6 sm:py-6">
                       <div className="grid gap-6 pt-2 sm:grid-cols-[minmax(0,1fr)_280px] sm:items-start">
-                        <div className="space-y-5">
+                        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:col-start-2 sm:row-start-1">
+                          <div className="mb-2 flex items-center gap-2">
+                            <Icon icon={CalendarDays} size="sm" variant="primary" />
+                            <span className="text-sm font-medium">Gestión rápida</span>
+                          </div>
+                          <div className="grid gap-2">
+                            <Button variant="ghost" size="sm" className="justify-start border border-primary/20 hover:bg-primary/10" asChild>
+                              <Link href="/admin/bookings" onClick={() => setMobileMenuOpen(false)}>Gestionar citas</Link>
+                            </Button>
+                            <Button variant="ghost" size="sm" className="justify-start border border-warning/20 hover:bg-warning/10 hover:text-warning" asChild>
+                              <Link href="/admin/contacts" onClick={() => setMobileMenuOpen(false)}>Gestionar leads</Link>
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-5 sm:col-start-1 sm:row-span-2 sm:row-start-1">
                           {navItems.map((item) => {
                             const active = pathname === item.href
                             return (
@@ -327,22 +342,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                           })}
                         </div>
 
-                        <div className="space-y-4">
-                          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
-                            <div className="mb-2 flex items-center gap-2">
-                              <Icon icon={CalendarDays} size="sm" variant="primary" />
-                              <span className="text-sm font-medium">Gestión rápida</span>
-                            </div>
-                            <div className="grid gap-2">
-                              <Button variant="ghost" size="sm" className="justify-start border border-primary/20 hover:bg-primary/10" asChild>
-                                <Link href="/admin/bookings" onClick={() => setMobileMenuOpen(false)}>Gestionar citas</Link>
-                              </Button>
-                              <Button variant="ghost" size="sm" className="justify-start border border-warning/20 hover:bg-warning/10 hover:text-warning" asChild>
-                                <Link href="/admin/contacts" onClick={() => setMobileMenuOpen(false)}>Gestionar leads</Link>
-                              </Button>
-                            </div>
-                          </div>
-
+                        <div className="space-y-4 sm:col-start-2 sm:row-start-2">
                           <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                             <div className="mb-2 flex items-center gap-2">
                               <Icon icon={Settings} size="sm" variant="accent" />
@@ -436,6 +436,24 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
             </div>
 
+            <div className="mt-5 border-b border-white/10 pb-5">
+              <div className="rounded-xl border border-primary/20 bg-primary/5 p-3">
+                <div className="mb-2 flex items-center gap-2">
+                  <Icon icon={CalendarDays} size="sm" variant="primary" />
+                  <span className="text-sm font-medium">Gestión rápida</span>
+                </div>
+                <div className="grid gap-2">
+                  <Button variant="ghost" size="sm" className="justify-start border border-primary/20 hover:bg-primary/10" asChild>
+                    <Link href="/admin/bookings">Gestionar citas</Link>
+                  </Button>
+                  <Button variant="ghost" size="sm" className="justify-start border border-warning/20 hover:bg-warning/10 hover:text-warning" asChild>
+                    <Link href="/admin/contacts">Gestionar leads</Link>
+                  </Button>
+                </div>
+              </div>
+
+            </div>
+
             <nav className="mt-5 flex-1 space-y-2.5">
               {navItems.map((item) => {
                 const active = pathname === item.href
@@ -464,23 +482,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            <div className="mt-5 space-y-5 border-t border-white/10 pt-5">
-              <div className="rounded-xl border border-primary/20 bg-primary/5 p-3">
-                <div className="mb-2 flex items-center gap-2">
-                  <Icon icon={CalendarDays} size="sm" variant="primary" />
-                  <span className="text-sm font-medium">Gestión rápida</span>
-                </div>
-                <div className="grid gap-2">
-                  <Button variant="ghost" size="sm" className="justify-start border border-primary/20 hover:bg-primary/10" asChild>
-                    <Link href="/admin/bookings">Gestionar citas</Link>
-                  </Button>
-                  <Button variant="ghost" size="sm" className="justify-start border border-warning/20 hover:bg-warning/10 hover:text-warning" asChild>
-                    <Link href="/admin/contacts">Gestionar leads</Link>
-                  </Button>
-                </div>
-              </div>
-
-            </div>
               </GlassCard>
           </div>
         </aside>
