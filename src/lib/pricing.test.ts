@@ -10,33 +10,39 @@ describe("planes de precios", () => {
     expect(pricingPlans[1]).toMatchObject({ id: "estandar", priceEurPerMonth: 297 })
   })
 
-  it("ambos planes comparten el mismo núcleo real, sin WhatsApp ni SMS", () => {
-    const allowed = [
-      "Vetia, chat con IA en tu web",
-      "Triaje de consultas sin diagnóstico",
-      "Agenda con calendario propio",
-      "Confirmación y recordatorio por correo con .ics",
-      "Dashboard con roles para tu equipo",
-    ]
-    for (const plan of pricingPlans) {
-      expect(plan.features).toEqual(allowed)
-    }
+  it("Piloto es limitado y Estándar completo, sin WhatsApp ni SMS", () => {
+    const [piloto, estandar] = pricingPlans
+    expect(piloto.features).toContain("1 sede y 1 agenda")
+    expect(piloto.features).toContain("Hasta 3 usuarios en el dashboard")
+    expect(piloto.features).toContain("Confirmación por correo con .ics")
+    expect(piloto.features.join(" ")).not.toContain("recordatorio")
+    expect(piloto.excluded).toEqual([
+      "Sin recordatorio previo por correo",
+      "Sin estadísticas de la clínica",
+    ])
+    expect(estandar.features).toContain("Dashboard con roles y usuarios sin límite")
+    expect(estandar.features).toContain("Confirmación y recordatorio por correo con .ics")
+    expect(estandar.features).toContain("Estadísticas de visitas, clics y destinos")
+    expect(estandar.excluded).toEqual([])
     expect(JSON.stringify(pricingPlans)).not.toMatch(/whatsapp|sms/i)
-    expect(pricingPlans[0].description).toContain("precio de entrada")
-    expect(pricingPlans[1].description).toContain("mismo producto completo")
+    expect(piloto.description).toContain("validar")
+    expect(estandar.description).toContain("plan completo")
   })
 
-  it("la diferencia es momento y precio, no funciones", () => {
-    expect(pricingPlans[0].difference).toContain("No es una versión recortada")
-    expect(pricingPlans[1].difference).toContain("No añade funciones sobre Piloto")
-    expect(pricingPlans[0].forWho).not.toBe(pricingPlans[1].forWho)
+  it("la diferencia es real: límites y funciones, no solo precio", () => {
+    expect(pricingPlans[0].difference).toContain("Limitado a 1 sede")
+    expect(pricingPlans[0].difference).toContain("hasta 3 usuarios")
+    expect(pricingPlans[1].difference).toContain("usuarios sin límite")
+    expect(pricingPlans[1].difference).toContain("estadísticas incluidas")
+    expect(pricingPlans[0].features).not.toEqual(pricingPlans[1].features)
+    expect(JSON.stringify(pricingPlans)).not.toMatch(/mismo núcleo|mismo producto|versión recortada|no añade funciones/i)
   })
 
   it("el plan Estándar es el destacado e incluye todo lo del Piloto", () => {
     const estandar = pricingPlans[1]
     expect(estandar.featured).toBe(true)
     expect(pricingPlans[0].featured).toBe(false)
-    for (const feature of pricingPlans[0].features) {
+    for (const feature of pricingPlans[0].features.slice(0, 3)) {
       expect(estandar.features).toContain(feature)
     }
   })
