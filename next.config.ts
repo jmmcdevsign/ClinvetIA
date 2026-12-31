@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import { BLOG_VISIBLE } from "./src/lib/videos";
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   async redirects() {
@@ -12,7 +14,14 @@ const nextConfig: NextConfig = {
         destination: "https://www.clinvetia.com/:path*",
         permanent: true,
       },
-      { source: "/videos", destination: "/blog", permanent: true },
+      { source: "/videos", destination: BLOG_VISIBLE ? "/blog" : "/#video", permanent: true },
+      // Blog oculto hasta el primer post: el vídeo de producto vive en la home.
+      ...(BLOG_VISIBLE
+        ? []
+        : [
+            { source: "/blog", destination: "/#video", permanent: false },
+            { source: "/blog/:slug", destination: "/#video", permanent: false },
+          ]),
     ];
   },
 };

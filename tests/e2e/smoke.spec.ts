@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { BLOG_VISIBLE } from "../../src/lib/videos"
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem(
@@ -42,12 +44,26 @@ test("/contacto renders contact flow", async ({ page }) => {
 })
 
 test("/blog renders the blog section", async ({ page }) => {
+  test.skip(!BLOG_VISIBLE, "blog oculto hasta el primer post")
   await page.goto("/blog")
   await page.waitForLoadState("domcontentloaded")
 
   await expect(page).toHaveURL(/\/blog$/)
   await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible({ timeout: 15000 })
   await expect(page.locator('a[href="/blog"]').first()).toBeVisible({ timeout: 15000 })
+})
+
+test("blog hidden: /blog redirects to the product video on home, no blog links", async ({ page }) => {
+  test.skip(BLOG_VISIBLE, "blog visible")
+  await page.goto("/blog")
+  await expect(page).toHaveURL(/#video$/, { timeout: 15000 })
+  await expect(
+    page.getByRole("heading", { name: /urgencia fuera de horario/ }),
+  ).toBeVisible({ timeout: 15000 })
+  await expect(page.locator('a[href="/blog"]')).toHaveCount(0)
+
+  await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
+  await expect(page).toHaveURL(/#video$/, { timeout: 15000 })
 })
 
 test("/admin/estadisticas requires an admin session", async ({ page }) => {
@@ -71,8 +87,8 @@ test("/admin/login renders admin access", async ({ page }) => {
   await expect(page.getByLabel(/email/i).first()).toBeVisible({ timeout: 15000 })
 })
 
-test("blog article shows horizontal 16:9 poster and sticky back link", async ({ page }) => {
-  await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
+test("product video on home shows horizontal 16:9 poster", async ({ page }) => {
+  await page.goto("/#video")
   await page.waitForLoadState("domcontentloaded")
 
   const poster = page.locator('img[src="/blog/poster-horizontal-clinvetia.svg"]').first()
@@ -82,18 +98,10 @@ test("blog article shows horizontal 16:9 poster and sticky back link", async ({ 
   expect(box!.width / box!.height).toBeGreaterThan(1.7)
   expect(box!.width / box!.height).toBeLessThan(1.85)
 
-  const back = page.getByRole("link", { name: "Volver al blog" })
-  await expect(back).toBeVisible()
-  await page.mouse.move(640, 360)
-  await page.mouse.wheel(0, 900)
-  await expect(back).toBeInViewport({ timeout: 15000 })
-  const backdrop = await back.evaluate(
-    (el) => getComputedStyle(el).backdropFilter,
-  )
-  expect(backdrop).toContain("blur")
 })
 
 test("blog topic badge navigates to the same family filter", async ({ page }) => {
+  test.skip(!BLOG_VISIBLE, "blog oculto hasta el primer post")
   await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
   const badge = page.getByRole("link", { name: "Ver artículos de WhatsApp" })
   await expect(badge).toHaveAttribute("href", "/blog?tema=WhatsApp")
@@ -107,30 +115,23 @@ test("blog topic badge navigates to the same family filter", async ({ page }) =>
   ).toBeVisible({ timeout: 15000 })
 })
 
-test("blog and article render in English when EN is selected", async ({ page }) => {
+test("product video section renders in English when EN is selected", async ({ page }) => {
   await page.addInitScript(() => {
     window.localStorage.setItem("clinvetia:locale", "en")
   })
-  await page.goto("/blog")
+  await page.goto("/#video")
   await expect(
-    page.locator("text=Real clinic cases, step by step >> visible=true").first(),
-  ).toBeVisible({
-    timeout: 15000,
-  })
-  await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
-  await expect(page.getByRole("link", { name: "Back to blog" })).toBeVisible({
-    timeout: 15000,
-  })
-  await expect(
-    page.getByRole("heading", { name: /The 11 pm WhatsApp/ }),
-  ).toBeVisible()
+    page.getByRole("heading", {
+      name: /How Clinvetia handles an out-of-hours emergency/,
+    }),
+  ).toBeVisible({ timeout: 15000 })
 })
 
 for (const viewport of [
   { width: 390, height: 844 },
   { width: 844, height: 390 },
 ]) {
-  test(`blog player immersive fullscreen fills ${viewport.width}x${viewport.height} without native API (iPhone Safari)`, async ({
+  test(`product video player immersive fullscreen fills ${viewport.width}x${viewport.height} without native API (iPhone Safari)`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport)
@@ -141,7 +142,7 @@ for (const viewport of [
         value: () => Promise.reject(new Error("not supported")),
       })
     })
-    await page.goto("/blog/whatsapp-urgencias-veterinarias-fuera-de-horario")
+    await page.goto("/#video")
     const stage = page.locator("[data-video-stage]").first()
     await expect(stage).toBeVisible({ timeout: 15000 })
     const fullscreenButton = page.getByRole("button", {
@@ -169,9 +170,7 @@ for (const viewport of [
       page.getByRole("button", { name: "Salir de pantalla completa" }),
     ).toBeVisible()
     await expect(page.getByLabel("Volumen")).toBeVisible()
-    await expect(page).toHaveURL(
-      /\/blog\/whatsapp-urgencias-veterinarias-fuera-de-horario$/,
-    )
+    await expect(page).toHaveURL(/#video$/)
 
     await page.keyboard.press("Escape")
     await expect(stage).toHaveAttribute("data-video-immersive", "false")
@@ -185,6 +184,7 @@ for (const viewport of [
 test("blog carousel filters posts by tag chips and badges on mobile", async ({
   page,
 }) => {
+  test.skip(!BLOG_VISIBLE, "blog oculto hasta el primer post")
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/blog")
   const carousel = page.locator("[data-blog-carousel]")

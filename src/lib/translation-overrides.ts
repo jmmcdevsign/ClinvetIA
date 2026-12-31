@@ -176,6 +176,11 @@ export const translationOverridesEn: Record<string, string> = {
   "Última actualización:": "Last updated:",
   "24 de febrero de 2026": "February 24, 2026",
   // Blog Clinvetia (/blog y artículo): toggle ES/EN
+  "Clinvetia en vídeo": "Clinvetia on video",
+  "Así atiende Clinvetia una urgencia fuera de horario": "How Clinvetia handles an out-of-hours emergency",
+  "El caso de las 23 h, paso a paso: Vetia clasifica la urgencia, propone hueco y la cita queda confirmada por correo con .ics. WhatsApp Business está en activación.": "The 11 pm case, step by step: Vetia classifies the emergency, offers a slot and the appointment is confirmed by email with an .ics. WhatsApp Business is being activated.",
+  "Precios desde 149 €/mes": "Pricing from €149/month",
+  "Síguenos en Instagram": "Follow us on Instagram",
   "Blog · Casos reales de clínica, paso a paso": "Blog · Real clinic cases, step by step",
   "Blog · Caso real de clínica, paso a paso": "Blog · A real clinic case, step by step",
   "Clinvetia en vídeo:": "Clinvetia on video:",

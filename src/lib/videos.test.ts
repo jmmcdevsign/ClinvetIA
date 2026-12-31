@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest"
 import {
+  BLOG_VISIBLE,
   blogPostPath,
   iso8601Duration,
   clinvetiaVideos,
+  productVideo,
   sortedVideos,
   videoBySlug,
   videoFormat,
@@ -32,6 +34,12 @@ describe("videos", () => {
     expect(post.posterVertical).toBe("/blog/poster-estilo-videos-clinvetia.svg")
     expect(videoBySlug(post.slug)).toBe(post)
     expect(blogPostPath(post)).toBe(`/blog/${post.slug}`)
+  })
+
+  it("keeps the product video permanent and the blog hidden until the first post", () => {
+    expect(productVideo.youtubeId).toBe("6APC1e76oEM")
+    expect(productVideo).toBe(clinvetiaVideos[0])
+    expect(BLOG_VISIBLE).toBe(false)
   })
 
   it("sorts videos newest first without mutating the source", () => {

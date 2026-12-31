@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import robots from "@/app/robots"
 import sitemap from "@/app/sitemap"
 import { seoLandings } from "./seo-landings"
-import { blogPostPath, clinvetiaVideos, sortedVideos } from "./videos"
+import { BLOG_VISIBLE, blogPostPath, clinvetiaVideos, sortedVideos } from "./videos"
 
 describe("sitemap SEO", () => {
   const entries = sitemap()
@@ -16,14 +16,22 @@ describe("sitemap SEO", () => {
     }
   })
 
-  it("incluye todas las landings SEO y los posts del blog", () => {
+  it("incluye todas las landings SEO y, si el blog es visible, sus posts", () => {
     for (const slug of Object.keys(seoLandings)) {
       expect(urls).toContain(`https://www.clinvetia.com/${slug}`)
     }
-    for (const video of clinvetiaVideos) {
-      expect(urls).toContain(`https://www.clinvetia.com${blogPostPath(video)}`)
+    if (BLOG_VISIBLE) {
+      for (const video of clinvetiaVideos) {
+        expect(urls).toContain(`https://www.clinvetia.com${blogPostPath(video)}`)
+      }
+      expect(urls).toContain("https://www.clinvetia.com/blog")
+    } else {
+      // Blog oculto hasta el primer post: ni índice ni posts en el sitemap.
+      expect(urls).not.toContain("https://www.clinvetia.com/blog")
+      for (const video of clinvetiaVideos) {
+        expect(urls).not.toContain(`https://www.clinvetia.com${blogPostPath(video)}`)
+      }
     }
-    expect(urls).toContain("https://www.clinvetia.com/blog")
     expect(urls).toContain("https://www.clinvetia.com/agencia-marketing-veterinaria")
   })
 
@@ -37,7 +45,12 @@ describe("sitemap SEO", () => {
   it("solo declara lastmod con fecha real (blog), sin fechas fijas antiguas", () => {
     const latest = sortedVideos()[0]
     const blogIndex = entries.find((entry) => entry.url.endsWith("/blog"))
-    expect(blogIndex?.lastModified).toEqual(new Date(latest.publishedAt))
+    if (BLOG_VISIBLE) {
+      expect(blogIndex?.lastModified).toEqual(new Date(latest.publishedAt))
+    } else {
+      expect(blogIndex).toBeUndefined()
+      expect(latest).toBeDefined()
+    }
     for (const entry of entries) {
       if (entry.lastModified) {
         expect(new Date(entry.lastModified).getTime()).toBeGreaterThan(

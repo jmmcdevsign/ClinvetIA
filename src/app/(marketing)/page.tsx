@@ -21,6 +21,8 @@ import { CtaSection } from "@/components/marketing/cta-section"
 import { SeoLinkCluster } from "@/components/marketing/seo-link-cluster"
 import { MarketingCard } from "@/components/ui/marketing-card"
 import { TranslatableText } from "@/components/providers/translation-skeleton"
+import { VideoEmbed } from "@/components/marketing/video-embed"
+import { productVideo } from "@/lib/videos"
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -344,6 +346,38 @@ export default function MarketingPage() {
               </div>
             </div>
           </motion.div>
+        </div>
+      </Section>
+      <Separator />
+
+      {/* VÍDEO DE PRODUCTO (permanente, no es un post del blog) */}
+      <Section id="video" className="scroll-mt-24">
+        <div className="mx-auto max-w-4xl">
+          <SectionHeader
+            badge="Clinvetia en vídeo"
+            title="Así atiende Clinvetia una urgencia fuera de horario"
+            subtitle="El caso de las 23 h, paso a paso: Vetia clasifica la urgencia, propone hueco y la cita queda confirmada por correo con .ics. WhatsApp Business está en activación."
+          />
+          <motion.div {...fadeUp} className="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur-lg sm:p-6">
+            <VideoEmbed video={productVideo} />
+          </motion.div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+            <Button size="lg" asChild className="w-full sm:w-auto">
+              <Link href="/demo">
+                <TranslatableText text="Reservar demo" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="secondary" asChild className="w-full sm:w-auto">
+              <Link href="/precios">
+                <TranslatableText text="Precios desde 149 €/mes" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild className="w-full sm:w-auto">
+              <a href="https://instagram.com/clinvetia" target="_blank" rel="noopener noreferrer">
+                <TranslatableText text="Síguenos en Instagram" />
+              </a>
+            </Button>
+          </div>
         </div>
       </Section>
       <Separator />

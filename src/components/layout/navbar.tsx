@@ -12,6 +12,7 @@ import { MobileNav } from "@/components/layout/mobile-nav"
 import { Icon } from "@/components/ui/icon"
 import { cn } from "@/lib/utils"
 import { TranslatableText, useTranslationSkeleton } from "@/components/providers/translation-skeleton"
+import { BLOG_VISIBLE } from "@/lib/videos"
 
 // ── Datos ─────────────────────────────────────────────────────────────────────
 
@@ -19,7 +20,7 @@ const NAV_LINKS = [
   { href: "/solucion",       label: "Solución"        },
   { href: "/escenarios",     label: "Escenarios"      },
   { href: "/como-funciona",  label: "Cómo funciona"  },
-  { href: "/blog",           label: "Blog"           },
+  ...(BLOG_VISIBLE ? [{ href: "/blog", label: "Blog" }] : []),
   { href: "/precios",        label: "Precios"        },
   { href: "/contacto",      label: "Contacto"       },
 ] as const
