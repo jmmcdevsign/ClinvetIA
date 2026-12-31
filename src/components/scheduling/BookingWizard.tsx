@@ -53,6 +53,8 @@ export interface BookingWizardProps {
   confirmCtaLabel?: string
   confirmingLabel?: string
   confirmContent?: React.ReactNode
+  externalError?: string | null
+  locale?: "es" | "en"
   canSubmit?: boolean
   showDurationSelector?: boolean
   durationOptions?: { label: string; value: number; disabled?: boolean }[]
@@ -102,8 +104,8 @@ function isPastTimeSlot(date: Date, slot: string) {
   return slotTime <= now
 }
 
-function formatHumanDate(date: Date) {
-  return date.toLocaleDateString("es-ES", {
+function formatHumanDate(date: Date, locale: "es" | "en" = "es") {
+  return date.toLocaleDateString(locale === "en" ? "en-GB" : "es-ES", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -124,6 +126,8 @@ export function BookingWizard({
   confirmCtaLabel = "Confirmar",
   confirmingLabel = "Confirmando...",
   confirmContent,
+  externalError = null,
+  locale = "es",
   canSubmit = true,
   showDurationSelector = true,
   durationOptions = DEFAULT_DURATION_OPTIONS,
@@ -186,7 +190,7 @@ export function BookingWizard({
         if (!mounted) return
         setSlots([])
         setUnavailable(new Set())
-        setAvailabilityError(error instanceof Error ? error.message : "No se pudieron cargar los horarios")
+        setAvailabilityError(error instanceof Error ? error.message : locale === "en" ? "Could not load available times" : "No se pudieron cargar los horarios")
       } finally {
         if (mounted) setIsLoadingAvailability(false)
       }
@@ -196,7 +200,7 @@ export function BookingWizard({
     return () => {
       mounted = false
     }
-  }, [loadAvailability, selectedDate])
+  }, [loadAvailability, locale, selectedDate])
 
   const canConfirm = Boolean(selectedDate && selectedTime)
 
@@ -251,7 +255,7 @@ export function BookingWizard({
     try {
       await onSubmit({ date: selectedDate, time: selectedTime, duration })
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : "No se pudo completar la acción")
+      setSubmitError(error instanceof Error ? error.message : locale === "en" ? "Could not complete the booking" : "No se pudo completar la acción")
     } finally {
       setIsSubmitting(false)
     }
@@ -263,7 +267,7 @@ export function BookingWizard({
         <div className="space-y-2">
           <Badge variant="accent" className="w-fit">
             <Icon icon={CalendarDays} size="xs" />
-            Agenda
+            {locale === "en" ? "Schedule" : "Agenda"}
           </Badge>
           <div>
             <h3 className="text-lg font-semibold text-foreground">{title}</h3>
@@ -314,7 +318,7 @@ export function BookingWizard({
                       size="icon"
                       onClick={handlePrevMonth}
                       className="h-7 w-7"
-                      aria-label="Mes anterior"
+                      aria-label={locale === "en" ? "Previous month" : "Mes anterior"}
                     >
                       <Icon icon={ChevronLeft} size="sm" />
                     </Button>
@@ -327,7 +331,7 @@ export function BookingWizard({
                       size="icon"
                       onClick={handleNextMonth}
                       className="h-7 w-7"
-                      aria-label="Mes siguiente"
+                      aria-label={locale === "en" ? "Next month" : "Mes siguiente"}
                     >
                       <Icon icon={ChevronRight} size="sm" />
                     </Button>
@@ -372,9 +376,9 @@ export function BookingWizard({
                 <div className="space-y-4">
                   <div className="grid grid-cols-[1fr_auto] items-start gap-3">
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Horarios</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{locale === "en" ? "Available times" : "Horarios"}</p>
                       <p className="text-sm font-semibold capitalize text-foreground">
-                        {selectedDate ? formatHumanDate(selectedDate) : "Selecciona un día"}
+                        {selectedDate ? formatHumanDate(selectedDate, locale) : locale === "en" ? "Select a day" : "Selecciona un día"}
                       </p>
                     </div>
                     <Button
@@ -385,7 +389,7 @@ export function BookingWizard({
                       onClick={() => goStep("date", -1)}
                     >
                       <Icon icon={ArrowLeft} size="sm" className="mr-1" />
-                      Volver
+                      {locale === "en" ? "Back" : "Volver"}
                     </Button>
                   </div>
 
@@ -427,7 +431,7 @@ export function BookingWizard({
 
                   {availabilityError && <div className="text-xs text-destructive">{availabilityError}</div>}
                   {!isLoadingAvailability && !availabilityError && slots.length === 0 && (
-                    <div className="text-sm text-muted-foreground">No hay horarios disponibles para este día.</div>
+                    <div className="text-sm text-muted-foreground">{locale === "en" ? "No times available on this day." : "No hay horarios disponibles para este día."}</div>
                   )}
                 </div>
               )}
@@ -436,8 +440,8 @@ export function BookingWizard({
                 <div className="space-y-4">
                   <div className="grid grid-cols-[1fr_auto] items-start gap-3">
                     <div className="min-w-0 space-y-1">
-                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Confirmación</p>
-                      <p className="text-sm font-semibold capitalize text-foreground">{formatHumanDate(selectedDate)}</p>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{locale === "en" ? "Confirmation" : "Confirmación"}</p>
+                      <p className="text-sm font-semibold capitalize text-foreground">{formatHumanDate(selectedDate, locale)}</p>
                     </div>
                     <Button
                       type="button"
@@ -447,7 +451,7 @@ export function BookingWizard({
                       onClick={() => goStep("time", -1)}
                     >
                       <Icon icon={ArrowLeft} size="sm" className="mr-1" />
-                      Volver
+                      {locale === "en" ? "Back" : "Volver"}
                     </Button>
                   </div>
 
@@ -455,7 +459,7 @@ export function BookingWizard({
                     <div className="flex items-start gap-3">
                       <Icon icon={CalendarDays} size="default" variant="primary" className="mt-0.5" />
                       <div>
-                        <div className="text-sm font-semibold capitalize text-foreground">{formatHumanDate(selectedDate)}</div>
+                        <div className="text-sm font-semibold capitalize text-foreground">{formatHumanDate(selectedDate, locale)}</div>
                         <div className="text-sm text-muted-foreground">
                           {selectedTime} - {getEndTime(selectedDate, selectedTime, duration)}
                         </div>
@@ -463,15 +467,19 @@ export function BookingWizard({
                     </div>
                     <div className="flex items-center gap-3">
                       <Icon icon={Clock} size="default" variant="muted" />
-                      <div className="text-sm text-muted-foreground">{duration} minutos</div>
+                      <div className="text-sm text-muted-foreground">{duration} {locale === "en" ? "minutes" : "minutos"}</div>
                     </div>
                     <div className="flex items-center gap-3">
                       <Icon icon={Sparkles} size="default" variant="primary" className="text-primary" />
-                      <div className="text-sm text-foreground">Revisa los datos antes de confirmar</div>
+                      <div className="text-sm text-foreground">{locale === "en" ? "Check the details before confirming" : "Revisa los datos antes de confirmar"}</div>
                     </div>
                   </div>
 
-                  {submitError && <div className="text-xs text-destructive">{submitError}</div>}
+                  {(submitError || externalError) && (
+                    <div role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                      {submitError || externalError}
+                    </div>
+                  )}
 
                   <div className="space-y-4">
                     {confirmContent}
@@ -490,11 +498,11 @@ export function BookingWizard({
         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-primary/40 ring-1 ring-primary/60" />
-            Disponible
+            {locale === "en" ? "Available" : "Disponible"}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-accent/60 ring-1 ring-accent/70" />
-            Seleccionado
+            {locale === "en" ? "Selected" : "Seleccionado"}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-white/20" />
