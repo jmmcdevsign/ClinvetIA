@@ -75,6 +75,12 @@ const ROI_DATOS = [
 
 const SEO_CLUSTER_ITEMS = [
   {
+    href: "/precios",
+    title: "Precios software veterinario con IA",
+    description: "Piloto 149 €/mes y Estándar 297 €/mes, mismo núcleo y sin permanencia. Compara planes.",
+    icon: Calculator,
+  },
+  {
     href: "/recursos-ia-veterinaria",
     title: "Recursos de IA veterinaria",
     description: "Accede al hub completo con landings de operaciones, atención y marketing veterinario.",
@@ -238,6 +244,14 @@ export default function MarketingPage() {
               </Link>
             </Button>
           </motion.div>
+          <motion.p variants={fadeUp} className="mt-5 text-base text-muted-foreground">
+            <Link
+              href="/precios"
+              className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+            >
+              <TranslatableText text="Ver precios del software veterinario con IA: desde 149 €/mes, sin permanencia" /> →
+            </Link>
+          </motion.p>
         </motion.div>
       </Section>
       <Separator />

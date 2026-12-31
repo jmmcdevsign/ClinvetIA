@@ -31,9 +31,9 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "software-veterinario-con-ia",
     category: "operaciones",
     title: "Software veterinario con IA para clínicas que quieren atender más y mejor",
-    metaTitle: "Software veterinario con IA para atención y agenda",
+    metaTitle: "Software veterinario con IA para clínicas",
     metaDescription:
-      "Descubre cómo un software veterinario con IA mejora atención, clasificación y agenda en clínicas veterinarias con Clinvetia.",
+      "Software veterinario con IA: Moka atiende en tu web, clasifica sin diagnosticar y propone huecos. Desde 149 €/mes, sin permanencia. Reserva tu demo.",
     heroBadge: "Software veterinario con IA",
     heroTitle: "Software veterinario con IA para atender, clasificar y agendar",
     heroDescription:
@@ -97,9 +97,9 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "automatizacion-clinica-veterinaria",
     category: "operaciones",
     title: "Automatización para clínica veterinaria orientada a citas, seguimiento y recepción",
-    metaTitle: "Automatización clínica veterinaria para recepción y seguimiento",
+    metaTitle: "Automatización clínica veterinaria con IA",
     metaDescription:
-      "Clinvetia ayuda a automatizar recepción, seguimiento y tareas repetitivas en clínicas veterinarias con IA aplicada a procesos reales.",
+      "Automatización clínica veterinaria: recepción, triaje y agenda con Moka en tu web. Desde 149 €/mes, sin permanencia. Calcula tu ROI y reserva demo.",
     heroBadge: "Automatización clínica veterinaria",
     heroTitle: "Automatización clínica veterinaria con impacto real en recepción y agenda",
     heroDescription:
@@ -163,9 +163,9 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "gestion-de-citas-veterinarias",
     category: "operaciones",
     title: "Gestión de citas veterinarias para reducir pérdidas y mejorar la conversión",
-    metaTitle: "Gestión de citas veterinarias para confirmaciones y reprogramaciones",
+    metaTitle: "Gestión de citas veterinarias con IA",
     metaDescription:
-      "Mejora la gestión de citas veterinarias con Clinvetia: más confirmaciones, menos fricción y mejor manejo de cambios y seguimiento.",
+      "Gestión de citas veterinarias con IA: Moka propone huecos y confirma por correo con .ics. Desde 149 €/mes, sin permanencia. Reserva tu demo.",
     heroBadge: "Gestión de citas veterinarias",
     heroTitle: "Gestión de citas veterinarias con menos fricción y más confirmaciones",
     heroDescription:
@@ -229,7 +229,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "triaje-veterinario-con-ia",
     category: "operaciones",
     title: "Triaje veterinario con IA para priorizar mejor y atender antes",
-    metaTitle: "Triaje veterinario con IA para urgencias y clasificación",
+    metaTitle: "Triaje veterinario con IA sin diagnosticar",
     metaDescription:
       "Clinvetia aplica triaje veterinario con IA para detectar urgencias, clasificar consultas y orientar mejor la agenda clínica.",
     heroBadge: "Triaje veterinario con IA",
@@ -427,7 +427,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "captacion-de-leads-para-clinicas-veterinarias",
     category: "marketing",
     title: "Captación de leads para clínicas veterinarias con mejor respuesta y seguimiento",
-    metaTitle: "Captación de leads para clínicas veterinarias con respuesta automática",
+    metaTitle: "Captación de leads para clínicas veterinarias",
     metaDescription:
       "Mejora la captación de leads para clínicas veterinarias combinando marketing, respuesta automática y seguimiento con Clinvetia.",
     heroBadge: "Captación de leads para clínicas veterinarias",
@@ -493,7 +493,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "marketing-digital-para-veterinarios",
     category: "marketing",
     title: "Marketing digital para veterinarios con foco en citas, seguimiento y retorno",
-    metaTitle: "Marketing digital para veterinarios orientado a citas y retorno",
+    metaTitle: "Marketing digital para veterinarios",
     metaDescription:
       "Descubre cómo enfocar el marketing digital para veterinarios hacia citas, seguimiento y retorno real con Clinvetia, sin perder leads por falta de respuesta.",
     heroBadge: "Marketing digital para veterinarios",
@@ -559,7 +559,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "seguimiento-comercial-para-clinicas-veterinarias",
     category: "marketing",
     title: "Seguimiento comercial para clínicas veterinarias sin perder oportunidades por el camino",
-    metaTitle: "Seguimiento comercial para clínicas veterinarias que quieren convertir más",
+    metaTitle: "Seguimiento comercial para clínicas veterinarias",
     metaDescription:
       "Mejora el seguimiento comercial de tu clínica veterinaria con Clinvetia para convertir más leads en citas, revisiones y ventas recurrentes.",
     heroBadge: "Seguimiento comercial para clínicas veterinarias",
@@ -691,7 +691,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "whatsapp-para-clinicas-veterinarias",
     category: "marketing",
     title: "WhatsApp para clínicas veterinarias orientado a captar, responder y cerrar citas",
-    metaTitle: "WhatsApp para clínicas veterinarias orientado a citas",
+    metaTitle: "WhatsApp para clínicas veterinarias",
     metaDescription:
       "WhatsApp Business para clínicas veterinarias está en activación en Clinvetia: hoy Moka atiende en el chat de la web, clasifica y propone huecos.",
     heroBadge: "WhatsApp para clínicas veterinarias",
@@ -757,7 +757,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "automatizacion-de-leads-veterinarios",
     category: "marketing",
     title: "Automatización de leads veterinarios para responder antes y convertir más",
-    metaTitle: "Automatización de leads veterinarios para clínicas",
+    metaTitle: "Automatización de leads veterinarios",
     metaDescription:
       "Mejora la automatización de leads veterinarios con Clinvetia para responder antes, seguir mejor y convertir más consultas en citas.",
     heroBadge: "Automatización de leads veterinarios",
@@ -889,7 +889,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "crm-para-clinicas-veterinarias",
     category: "marketing",
     title: "CRM para clínicas veterinarias orientado a seguimiento y citas",
-    metaTitle: "CRM para clínicas veterinarias orientado a conversión",
+    metaTitle: "CRM para clínicas veterinarias",
     metaDescription:
       "Descubre cómo un CRM para clínicas veterinarias ayuda a ordenar leads, seguimiento y citas con Clinvetia.",
     heroBadge: "CRM para clínicas veterinarias",
@@ -955,7 +955,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "whatsapp-business-para-veterinarias",
     category: "marketing",
     title: "WhatsApp Business para veterinarias con foco en respuesta y citas",
-    metaTitle: "WhatsApp Business para veterinarias orientado a citas",
+    metaTitle: "WhatsApp Business para veterinarias",
     metaDescription:
       "WhatsApp Business para veterinarias está en activación en Clinvetia y aún no está probado en un teléfono real; hoy Moka atiende en la web.",
     heroBadge: "WhatsApp Business para veterinarias",
@@ -1021,7 +1021,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "seguimiento-postoperatorio-veterinario",
     category: "operaciones",
     title: "Seguimiento postoperatorio veterinario automatizado para reducir incidencias",
-    metaTitle: "Seguimiento postoperatorio veterinario automatizado",
+    metaTitle: "Seguimiento postoperatorio veterinario",
     metaDescription:
       "Descubre cómo automatizar el seguimiento postoperatorio veterinario con Clinvetia para mejorar revisiones, recordatorios y comunicación con propietarios.",
     heroBadge: "Seguimiento postoperatorio veterinario",
@@ -1087,9 +1087,9 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "recepcion-veterinaria-con-ia",
     category: "operaciones",
     title: "Recepción veterinaria con IA para reducir carga manual y responder mejor",
-    metaTitle: "Recepción veterinaria con IA para descargar trabajo operativo",
+    metaTitle: "Recepción veterinaria con IA para tu clínica",
     metaDescription:
-      "Descubre cómo una recepción veterinaria con IA ayuda a responder antes, clasificar consultas y descargar trabajo operativo repetitivo.",
+      "Recepción veterinaria con IA: Moka responde en tu web, clasifica sin diagnosticar y descarga a tu equipo. Desde 149 €/mes. Reserva tu demo.",
     heroBadge: "Recepción veterinaria con IA",
     heroTitle: "Recepción veterinaria con IA para descargar trabajo y ordenar la atención",
     heroDescription:

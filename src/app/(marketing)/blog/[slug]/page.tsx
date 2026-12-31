@@ -215,6 +215,12 @@ export default async function BlogPostPage({
                   <Button asChild className="w-full sm:w-auto">
                     <Link href="/demo">Reservar demo</Link>
                   </Button>
+                  <Button variant="outline" asChild className="w-full sm:w-auto">
+                    <Link href="/precios">Precios desde 149 €/mes</Link>
+                  </Button>
+                  <Button variant="secondary" asChild className="w-full sm:w-auto">
+                    <Link href="/calculadora">Calcular ROI de mi clínica</Link>
+                  </Button>
                   <Button variant="secondary" asChild className="w-full sm:w-auto">
                     <a
                       href="https://instagram.com/clinvetia"
