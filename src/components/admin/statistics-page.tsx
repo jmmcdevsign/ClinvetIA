@@ -93,26 +93,125 @@ function Ranking({ title, rows }: { title: string; rows: { name: string; total: 
   )
 }
 
+function formatDay(day: string): string {
+  return `${day.slice(8)}/${day.slice(5, 7)}`
+}
+
 function DailyBars({ traffic, clicks }: { traffic: TrafficSummary; clicks: ClickSummary }) {
-  const max = Math.max(1, ...traffic.series.map((point) => point.views))
+  const series = traffic.series
+  const max = Math.max(0, ...series.map((point) => point.views))
+  const total = series.reduce((sum, point) => sum + point.views, 0)
+  const average = series.length > 0 ? Math.round(total / series.length) : 0
+  const best = series.reduce<(typeof series)[number] | null>(
+    (current, point) => (current === null || point.views > current.views ? point : current),
+    null,
+  )
+  const ticks = max > 0 ? [max, Math.ceil(max / 2), 0] : [0]
+  const labelEvery = Math.max(1, Math.ceil(series.length / 8))
+  const showValues = series.length <= 14
+
   return (
     <GlassCard className="p-4">
       <h2 className="text-base font-semibold text-foreground">Páginas vistas por día</h2>
-      <div className="mt-4 flex h-36 items-end gap-1" role="img" aria-label="Gráfico de barras de páginas vistas por día">
-        {traffic.series.map((point, index) => (
-          <div key={point.day} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-1">
-            <span className="text-[10px] text-muted-foreground">{point.views > 0 ? point.views : ""}</span>
-            <div
-              className="w-full rounded-t bg-primary"
-              style={{ height: `${Math.max(2, Math.round((point.views / max) * 100))}%` }}
-              title={`${point.day}: ${point.views} páginas vistas, ${point.visits} visitas, ${clicks.series[index]?.clicks ?? 0} clics`}
-            />
-            <span className="w-full truncate text-center text-[10px] text-muted-foreground">
-              {point.day.slice(8)}/{point.day.slice(5, 7)}
+      <p className="mt-1 text-sm text-muted-foreground">
+        Cada barra es un día: cuanto más alta, más páginas se vieron ese día.
+      </p>
+
+      {max === 0 ? (
+        <p className="mt-4 text-sm text-muted-foreground">Sin páginas vistas en este periodo.</p>
+      ) : (
+        <>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            <span className="text-muted-foreground">
+              Total: <strong className="font-semibold text-foreground">{total}</strong>
             </span>
+            <span className="text-muted-foreground">
+              Media: <strong className="font-semibold text-foreground">{average} al día</strong>
+            </span>
+            {best ? (
+              <span className="text-muted-foreground">
+                Día con más:{" "}
+                <strong className="font-semibold text-foreground">
+                  {formatDay(best.day)} ({best.views})
+                </strong>
+              </span>
+            ) : null}
           </div>
-        ))}
-      </div>
+
+          <div
+            className="mt-4 flex gap-2"
+            role="img"
+            aria-label={`Gráfico de barras de páginas vistas por día. Total ${total}, media ${average} al día, máximo ${max}${best ? ` el ${formatDay(best.day)}` : ""}.`}
+          >
+            <div className="relative h-52 w-10 shrink-0" aria-hidden="true">
+              {ticks.map((tick) => (
+                <span
+                  key={tick}
+                  className="absolute right-0 -translate-y-1/2 text-[11px] tabular-nums text-muted-foreground"
+                  style={{ top: `${100 - (tick / max) * 100}%` }}
+                >
+                  {tick}
+                </span>
+              ))}
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <div className="relative h-52 border-b border-white/15">
+                {ticks.map((tick) => (
+                  <div
+                    key={tick}
+                    className="absolute inset-x-0 border-t border-dashed border-white/10"
+                    style={{ bottom: `${(tick / max) * 100}%` }}
+                    aria-hidden="true"
+                  />
+                ))}
+                <div className="absolute inset-0 flex items-end gap-[3px] px-1">
+                  {series.map((point, index) => (
+                    <div
+                      key={point.day}
+                      className="flex h-full min-w-0 flex-1 flex-col items-center justify-end"
+                      title={`${formatDay(point.day)}: ${point.views} páginas vistas, ${point.visits} visitas, ${clicks.series[index]?.clicks ?? 0} clics`}
+                    >
+                      {showValues ? (
+                        <span className="mb-1 text-[11px] font-medium tabular-nums text-foreground">
+                          {point.views}
+                        </span>
+                      ) : null}
+                      <div
+                        className={cn(
+                          "w-full max-w-10 rounded-t",
+                          point.views > 0 ? "bg-primary" : "bg-white/15",
+                        )}
+                        style={{
+                          height:
+                            point.views > 0
+                              ? `max(4px, ${(point.views / max) * 100}%)`
+                              : "3px",
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-2 flex gap-[3px] px-1" aria-hidden="true">
+                {series.map((point, index) => (
+                  <span
+                    key={point.day}
+                    className="min-w-0 flex-1 text-center text-[11px] tabular-nums text-muted-foreground"
+                  >
+                    {index % labelEvery === 0 || index === series.length - 1 ? formatDay(point.day) : ""}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs text-muted-foreground">
+            Pasa el ratón o toca una barra para ver las páginas, visitas y clics de ese día.
+          </p>
+        </>
+      )}
     </GlassCard>
   )
 }
