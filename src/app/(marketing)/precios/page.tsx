@@ -124,7 +124,7 @@ export default function PreciosPage() {
             <TranslatableText text="Precios" />
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            <TranslatableText text="Planes claros, sin permanencia. Elige cómo empezar y escala cuando tu clínica lo necesite." />
+            <TranslatableText text="Ambos planes comparten el mismo núcleo. Piloto es el precio de entrada para las primeras clínicas; Estándar, el plan completo del día a día. Sin permanencia." />
           </p>
           <div
             aria-hidden
@@ -137,6 +137,10 @@ export default function PreciosPage() {
             <PlanCard key={plan.id} plan={plan} />
           ))}
         </div>
+
+        <p className="mt-8 text-center text-base text-muted-foreground">
+          <TranslatableText text="Hoy la confirmación y el recordatorio salen por correo, con invitación .ics. WhatsApp Business está en activación y se anunciará cuando esté probado en un teléfono real." />
+        </p>
 
         <GlassCard className="mt-8 p-6">
           <ul className="grid gap-6 sm:grid-cols-3">

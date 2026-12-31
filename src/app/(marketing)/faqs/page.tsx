@@ -12,27 +12,27 @@ const FAQS = [
   {
     question: "Qué es Clinvetia?",
     answer:
-      "Clinvetia es un sistema de automatización con IA para clínicas veterinarias que capta leads, responde consultas y ayuda a cerrar más citas.",
+      "Clinvetia es un SaaS de atención inteligente para clínicas veterinarias: Moka atiende en el chat de tu web, clasifica consultas sin diagnosticar, propone huecos y, tras la calculadora ROI, reserva demo o cita con confirmación por correo con .ics.",
   },
   {
     question: "En cuánto tiempo se puede implementar?",
     answer:
-      "Normalmente el setup inicial puede estar listo en pocos días, según el volumen de canales, agenda y configuración comercial.",
+      "Depende de tu agenda y de los datos de tu clínica; en la demo revisamos contigo qué hace falta para empezar.",
   },
   {
     question: "Sirve para clínicas pequeñas?",
     answer:
-      "Sí. El sistema está pensado tanto para clínicas independientes como para grupos con varias sedes.",
+      "Sí. Está pensado para clínicas veterinarias que quieren ordenar la atención y la agenda sin cargar a recepción.",
   },
   {
     question: "Puede responder fuera de horario?",
     answer:
-      "Sí, opera 24/7 para no perder oportunidades cuando recepción no está disponible.",
+      "Moka atiende en el chat de tu web también fuera de horario: clasifica la consulta y propone hueco. WhatsApp Business está en activación y aún no está probado en un teléfono real, así que hoy no lo anunciamos como canal operativo.",
   },
   {
     question: "Cómo se mide el retorno?",
     answer:
-      "Con métricas de leads recuperados, citas agendadas, ventas adicionales y ROI en periodos de 3, 6 y 12 meses.",
+      "Con la calculadora ROI: introduces tus pacientes, ticket medio y pérdida de conversión, y ves el retorno estimado antes de reservar la demo. Es una estimación con tus datos, no una promesa de resultados.",
   },
 ] as const
 

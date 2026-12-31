@@ -163,7 +163,7 @@ export default async function BlogPage({
       <CtaSection
         badge="¿Lo vemos en tu clínica?"
         title="La misma atención que ves en los vídeos, en tu recepción"
-        description="Reserva una demo y comprueba cómo Clinvetia atiende por WhatsApp, clasifica urgencias y cierra citas con tu agenda."
+        description="Reserva una demo y comprueba cómo Moka atiende en la web, clasifica consultas y cierra citas con tu agenda."
         actions={[
           { label: "Reservar demo", href: "/demo", icon: "calendar" },
           { label: "Cómo funciona", href: "/como-funciona", variant: "secondary" },

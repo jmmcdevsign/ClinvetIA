@@ -4,14 +4,14 @@ import { Suspense } from "react"
 export const metadata: Metadata = {
   title: "Blog de IA veterinaria para clínicas",
   description:
-    "Blog de Clinvetia: vídeos largos sobre cómo la atención inteligente ayuda a tu clínica veterinaria a atender por WhatsApp, clasificar urgencias y cerrar citas.",
+    "Blog de Clinvetia: vídeos largos sobre cómo la atención inteligente ayuda a tu clínica veterinaria a atender en la web con Moka, clasificar consultas y cerrar citas.",
   alternates: {
     canonical: "/blog",
   },
   openGraph: {
     title: "Blog de IA veterinaria para clínicas · Clinvetia",
     description:
-      "Vídeos largos de Clinvetia sobre atención inteligente para clínicas veterinarias: WhatsApp, triaje y agenda automática.",
+      "Vídeos largos de Clinvetia sobre atención inteligente para clínicas veterinarias: Moka en la web, triaje y agenda.",
     url: "/blog",
     siteName: "Clinvetia",
     locale: "es_ES",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Blog de IA veterinaria para clínicas · Clinvetia",
     description:
-      "Vídeos largos de Clinvetia sobre atención inteligente para clínicas veterinarias: WhatsApp, triaje y agenda automática.",
+      "Vídeos largos de Clinvetia sobre atención inteligente para clínicas veterinarias: Moka en la web, triaje y agenda.",
     images: ["/twitter-image"],
   },
 }

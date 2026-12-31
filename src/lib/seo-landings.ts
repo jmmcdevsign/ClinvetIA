@@ -295,9 +295,9 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "chatbot-para-clinicas-veterinarias",
     category: "operaciones",
     title: "Chatbot para clínicas veterinarias que quiere convertir más consultas en citas",
-    metaTitle: "Chatbot para clínicas veterinarias en web y WhatsApp",
+    metaTitle: "Chatbot para clínicas veterinarias en la web",
     metaDescription:
-      "Descubre cómo un chatbot para clínicas veterinarias en web y WhatsApp puede pasar de responder preguntas a cerrar citas con Clinvetia.",
+      "Descubre cómo Moka, el chat de Clinvetia en tu web, clasifica consultas sin diagnosticar y, tras el ROI, reserva demo o cita. WhatsApp Business está en activación.",
     heroBadge: "Chatbot para clínicas veterinarias",
     heroTitle: "Chatbot para clínicas veterinarias con foco en citas y operativa real",
     heroDescription:
@@ -321,7 +321,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     useCasesTitle: "Usos habituales",
     useCases: [
       { title: "Consultas web", description: "Convierte preguntas de propietarios en oportunidades mejor trabajadas." },
-      { title: "WhatsApp y mensajería", description: "Responde fuera de horario y evita pérdida de consultas." },
+      { title: "WhatsApp Business (en activación)", description: "Canal en activación; hoy Moka atiende en el chat de la web." },
       { title: "Primer filtro", description: "Recoge información antes de escalar a recepción o al veterinario." },
     ],
     benefitsTitle: "Qué mejora con este enfoque",
@@ -339,7 +339,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
       },
       {
         question: "¿Sirve para WhatsApp y web?",
-        answer: "Sí. La idea es atender los canales donde los propietarios ya escriben y mantener coherencia en el proceso.",
+        answer: "Hoy Moka atiende en el chat de la web. WhatsApp Business está en activación y se anunciará cuando esté probado en un teléfono real.",
       },
       {
         question: "¿Puede clasificar consultas?",
@@ -361,13 +361,13 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     slug: "recordatorios-veterinarios-automaticos",
     category: "operaciones",
     title: "Recordatorios veterinarios automáticos para reducir ausencias y mejorar seguimiento",
-    metaTitle: "Recordatorios veterinarios automáticos para vacunas y revisiones",
+    metaTitle: "Recordatorios veterinarios por correo con .ics",
     metaDescription:
-      "Automatiza recordatorios veterinarios de vacunas, revisiones y seguimiento con Clinvetia para reducir olvidos y mejorar asistencia.",
+      "Confirmación y recordatorio de cita por correo con invitación .ics en Clinvetia: qué está operativo hoy y qué no se anuncia todavía.",
     heroBadge: "Recordatorios veterinarios automáticos",
-    heroTitle: "Recordatorios veterinarios automáticos con lógica de seguimiento real",
+    heroTitle: "Recordatorios de cita por correo, conectados a tu agenda",
     heroDescription:
-      "Reduce ausencias, mejora revisiones y acompaña al propietario con recordatorios mejor conectados a la operativa de la clínica.",
+      "Hoy Clinvetia confirma y recuerda la cita por correo con .ics. Los avisos de vacunas o seguimiento no están anunciados como función operativa.",
     intro:
       "Los recordatorios veterinarios automáticos aportan valor cuando no son un envío aislado. Funcionan mejor cuando están conectados con el tipo de paciente, la cita prevista y la lógica de seguimiento de la clínica.",
     problemTitle: "Qué pasa sin recordatorios bien montados",
@@ -379,7 +379,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     ],
     solutionTitle: "Cómo los trabaja Clinvetia",
     solutionPoints: [
-      "Automatiza recordatorios para vacunas, revisiones y seguimientos.",
+      "Confirma y recuerda la cita por correo con invitación .ics.",
       "Mantiene una comunicación más clara y oportuna con el propietario.",
       "Reduce trabajo manual en confirmaciones y reprogramaciones.",
       "Conecta mejor los recordatorios con la agenda y el contexto del paciente.",
@@ -401,7 +401,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     faqs: [
       {
         question: "¿Sirven solo para vacunas?",
-        answer: "No. También son útiles para revisiones, postoperatorios, seguimientos crónicos y cualquier cita recurrente.",
+        answer: "Hoy el recordatorio operativo es el de la cita, por correo. No anunciamos avisos de vacunas, postoperatorios o seguimientos como función disponible.",
       },
       {
         question: "¿Reducen ausencias?",
@@ -693,11 +693,11 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "WhatsApp para clínicas veterinarias orientado a captar, responder y cerrar citas",
     metaTitle: "WhatsApp para clínicas veterinarias orientado a citas",
     metaDescription:
-      "Descubre cómo usar WhatsApp para clínicas veterinarias para captar, responder y convertir más consultas en citas con Clinvetia.",
+      "WhatsApp Business para clínicas veterinarias está en activación en Clinvetia: hoy Moka atiende en el chat de la web, clasifica y propone huecos.",
     heroBadge: "WhatsApp para clínicas veterinarias",
     heroTitle: "WhatsApp para clínicas veterinarias que convierte conversaciones en citas",
     heroDescription:
-      "Clinvetia ayuda a responder antes, seguir mejor y cerrar más citas desde el canal donde muchos propietarios ya escriben.",
+      "Estado actual: WhatsApp Business está en activación y aún no está probado en un teléfono real. Hoy Moka atiende en el chat de tu web.",
     intro:
       "WhatsApp para clínicas veterinarias puede ser uno de los canales más rentables, pero también uno de los más desordenados. Si cada conversación depende del tiempo libre de recepción, el canal genera carga operativa y deja demasiadas oportunidades por el camino.",
     problemTitle: "Qué hace que WhatsApp rinda por debajo de su potencial",
@@ -707,7 +707,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
       "Recepción mezcla dudas simples, urgencias y oportunidades comerciales en el mismo flujo.",
       "No hay una forma consistente de llevar la conversación hacia una cita útil.",
     ],
-    solutionTitle: "Cómo lo plantea Clinvetia en WhatsApp",
+    solutionTitle: "Cómo encajará WhatsApp cuando esté activo",
     solutionPoints: [
       "Responde consultas frecuentes y primeras preguntas de forma inmediata.",
       "Clasifica cada conversación antes de proponer la siguiente acción.",
@@ -957,11 +957,11 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
     title: "WhatsApp Business para veterinarias con foco en respuesta y citas",
     metaTitle: "WhatsApp Business para veterinarias orientado a citas",
     metaDescription:
-      "Descubre cómo usar WhatsApp Business para veterinarias para responder mejor, organizar conversaciones y cerrar más citas con Clinvetia.",
+      "WhatsApp Business para veterinarias está en activación en Clinvetia y aún no está probado en un teléfono real; hoy Moka atiende en la web.",
     heroBadge: "WhatsApp Business para veterinarias",
     heroTitle: "WhatsApp Business para veterinarias que organiza mejor las conversaciones y las citas",
     heroDescription:
-      "Clinvetia ayuda a convertir WhatsApp en un canal más ordenado para captar, responder, seguir y cerrar citas sin saturar recepción.",
+      "Estado actual: canal en activación. Hoy la atención verificada es Moka en el chat de tu web, con confirmación por correo con .ics.",
     intro:
       "WhatsApp Business para veterinarias puede ser mucho más que una bandeja de entrada. Cuando se usa bien, sirve para responder antes, ordenar conversaciones, sostener seguimientos y empujar cada oportunidad hacia una acción útil sin depender de improvisación continua.",
     problemTitle: "Qué limita el uso de WhatsApp Business en muchas clínicas",
@@ -971,7 +971,7 @@ export const seoLandings: Record<string, SeoLandingConfig> = {
       "No hay una lógica consistente para pasar del mensaje a la cita.",
       "Las oportunidades se enfrían en chats abiertos sin próximo paso definido.",
     ],
-    solutionTitle: "Cómo ayuda Clinvetia a estructurar WhatsApp Business",
+    solutionTitle: "Cómo se estructurará WhatsApp Business al activarlo",
     solutionPoints: [
       "Ordena mejor la respuesta inicial según el tipo de consulta.",
       "Reduce la carga repetitiva en conversaciones frecuentes.",

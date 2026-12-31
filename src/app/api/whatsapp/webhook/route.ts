@@ -5,6 +5,7 @@ import { WhatsAppConversation } from "@/models/WhatsAppConversation"
 import { Session } from "@/models/Session"
 import { callN8nWhatsAppWebhook, isN8nWhatsAppConfigured } from "@/lib/n8n-integration"
 import { sendWhatsAppText } from "@/lib/kapso-whatsapp"
+import { lostRoiCalculator, lostRoiReference } from "@/lib/chat-intents"
 
 export const maxDuration = 60
 
@@ -187,9 +188,20 @@ async function handleRoiFlow(params: {
   const roiDraft = params.conversation.roiDraft || {}
   const value = parseNumberFromText(text)
   if (value === null) {
-    if (roiStep === "monthlyPatients") return { ok: true as const, reply: "Pásame un número de pacientes al mes, por ejemplo 220." }
-    if (roiStep === "averageTicket") return { ok: true as const, reply: "Pásame el ticket medio en €, por ejemplo 45." }
-    return { ok: true as const, reply: "Pásame el % de conversión perdido, por ejemplo 18." }
+    const lost = lostRoiCalculator(text) || lostRoiReference(text)
+    const prefix = lost ? "No pasa nada, seguimos donde estábamos con tu ROI. " : ""
+    const question =
+      roiStep === "monthlyPatients"
+        ? "¿Cuántos pacientes atendéis al mes? Por ejemplo, 220."
+        : roiStep === "averageTicket"
+          ? "¿Cuál es vuestro ticket medio en €? Por ejemplo, 45."
+          : "¿Qué % de citas crees que se os escapan? Por ejemplo, 18."
+    return {
+      ok: true as const,
+      nextRoiStep: roiStep,
+      nextRoiDraft: roiDraft,
+      reply: `${prefix}${question} Al terminar te propongo horarios para la demo.`,
+    }
   }
 
   if (roiStep === "monthlyPatients") {
@@ -357,7 +369,11 @@ export async function POST(req: Request) {
         if (result.data.openRoiCalculator) {
           pendingRoiStep = "monthlyPatients"
           pendingRoiDraft = {}
-          for (const chunk of splitForWhatsApp("Antes de agendar, te hago 3 preguntas rápidas para calcular tu ROI. Empezamos: cuántos pacientes atiendes al mes?")) {
+          const roiIntro =
+            lostRoiCalculator(text) || lostRoiReference(text)
+              ? "No pasa nada, retomamos tu ROI aquí mismo con 3 preguntas rápidas. Empezamos: ¿cuántos pacientes atendéis al mes? Al terminar te propongo horarios para la demo."
+              : "Antes de agendar, te hago 3 preguntas rápidas para calcular tu ROI. Empezamos: ¿cuántos pacientes atendéis al mes?"
+          for (const chunk of splitForWhatsApp(roiIntro)) {
             await sendWhatsAppText(phone, chunk)
           }
         } else {

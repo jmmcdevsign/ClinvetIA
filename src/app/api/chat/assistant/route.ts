@@ -9,7 +9,7 @@ import { Contact } from "@/models/Contact"
 import { rescheduleExistingBooking } from "@/lib/booking-reschedule"
 import { clearRoiForBookingContext } from "@/lib/roi-cleanup"
 import { DEMO_BOOKABLE_TIME_SLOTS } from "@/lib/demo-schedule"
-import { detectChatIntents, wantsRoiCalculator } from "@/lib/chat-intents"
+import { completedRoiCalculator, detectChatIntents, lostRoiCalculator, lostRoiReference, wantsRoiCalculator } from "@/lib/chat-intents"
 import {
   chatAssistantRequestSchema,
   type ChatHistoryMessage,
@@ -644,14 +644,71 @@ export async function POST(req: Request) {
       })
     }
 
-    if (wantsRoiCalculator(message)) {
+    const roiContextInHistory = historyForCurrentTurn
+      .slice(-4)
+      .some((entry) => entry.role === "assistant" && /\b(calculadora|calculator|roi)\b/i.test(entry.content))
+    const lostRoi =
+      lostRoiCalculator(message) ||
+      (!hasValidRoiSession && roiContextInHistory && lostRoiReference(message))
+    if (lostRoi || wantsRoiCalculator(message)) {
+      if (activeBooking) {
+        return respondWithActiveBooking()
+      }
+      return respond({
+        reply: lostRoi
+          ? t(
+              "No pasa nada, te la reabro ahora. Ajusta tus pacientes al mes, el ticket medio y el % de citas que se os escapan, y pulsa continuar. Al terminar te abro el calendario para que elijas día y hora de la demo.",
+              "No problem, I'll reopen it now. Set your patients per month, average ticket, and the % of appointments you miss, then tap continue. When you finish, I'll open the calendar so you can pick a day and time for the demo.",
+            )
+          : t(
+              "Claro, te abro de nuevo la calculadora ROI. Ajusta tus pacientes al mes, el ticket medio y el % de citas que se os escapan, y pulsa continuar. Al terminar te abro el calendario para que elijas día y hora de la demo.",
+              "Sure, I'll reopen the ROI calculator. Set your patients per month, average ticket, and the % of appointments you miss, then tap continue. When you finish, I'll open the calendar so you can pick a day and time for the demo.",
+            ),
+        openRoiCalculator: true,
+        state: { intent: "none", step: "idle", objectionAttempts: 0, qualificationStage: 0, leadContext: null },
+      })
+    }
+
+    if (completedRoiCalculator(message) && !wantsReschedule && !wantsCancel) {
+      if (activeBooking) {
+        return respondWithActiveBooking()
+      }
+      if (!hasValidRoiSession) {
+        return respond({
+          reply: t(
+            "Todavía no me llega tu ROI guardado, así que te reabro la calculadora para completarlo. Ajusta los tres valores y pulsa continuar; al terminar te abro el calendario para elegir día y hora.",
+            "I don't have your saved ROI yet, so I'll reopen the calculator to complete it. Set the three values and tap continue; when you finish, I'll open the calendar to pick a day and time.",
+          ),
+          openRoiCalculator: true,
+          state: { intent: "none", step: "idle", objectionAttempts: 0, qualificationStage: 0, leadContext: null },
+        })
+      }
+      const slots = await buildSlots(3, locale)
+      if (!slots.length) {
+        return respond({
+          reply: t(
+            "Perfecto, ya tengo tu ROI. Ahora mismo no tengo huecos disponibles; prueba en unos minutos y te propongo horarios.",
+            "Perfect, I have your ROI. I don't have available slots right now; try again in a few minutes and I'll suggest times.",
+          ),
+          state: { intent: "none", step: "idle", objectionAttempts: 0 },
+        })
+      }
       return respond({
         reply: t(
-          "Claro. Te abro de nuevo la calculadora ROI.",
-          "Sure. I'll reopen the ROI calculator for you.",
+          `Perfecto, ya tengo tu ROI. Te dejo tres huecos para la demo:\n1) ${slots[0].label}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\n¿Cuál te encaja mejor?`,
+          `Perfect, I have your ROI. Here are three demo slots:\n1) ${slots[0].label}\n2) ${slots[1]?.label || "-"}\n3) ${slots[2]?.label || "-"}\nWhich one works best for you?`,
         ),
-        openRoiCalculator: true,
-        state: { ...current, step: "idle" },
+        openCalendar: true,
+        state: {
+          intent: "book",
+          step: "await_slot",
+          proposedSlots: slots,
+          selectedSlot: null,
+          email: null,
+          phone: null,
+          objectionAttempts: 0,
+          leadContext: null,
+        },
       })
     }
 

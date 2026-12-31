@@ -21,18 +21,54 @@ function hasPositiveBookingIntent(normalized: string) {
   return false
 }
 
+const ROI_NOUN = "(?:calculadora(?:\\s+roi)?|calculator|roi)"
+const ROI_LOST_BEFORE =
+  "(?:(?:he|hemos|se me ha|se me|la he|lo he)\\s+(?:perdido|extraviado|cerrado)|perdi|perdimos|cerre|se me cerro|no\\s+(?:la\\s+|lo\\s+)?(?:encuentro|veo)|donde\\s+esta|no\\s+se\\s+donde\\s+esta|i\\s+(?:lost|closed)|i\\s+(?:can'?t|cannot)\\s+find|where\\s+is)"
+const ROI_LOST_AFTER =
+  "(?:(?:esta|se ha|se me ha)\\s+(?:perdid[ao]|extraviad[ao]|cerrad[ao])|desaparec\\w*|se\\s+(?:me\\s+)?(?:ha\\s+)?(?:cerrado|cerro)|no\\s+(?:aparece|se ve|esta|sale)|is\\s+(?:lost|gone|missing)|disappeared|closed)"
+
+export function lostRoiCalculator(text: string) {
+  const normalized = normalizeText(text)
+  if (/\b(cuanto|cuanta|how much)\b[^.!?]{0,40}\b(pierdo|perdemos|perdida|lost|lose|losing)\b/i.test(normalized)) {
+    return false
+  }
+  const lostBefore = new RegExp(`\\b${ROI_LOST_BEFORE}\\b[^.!?]{0,40}?\\b${ROI_NOUN}\\b`, "i")
+  const lostAfter = new RegExp(`\\b${ROI_NOUN}\\b[^.!?]{0,40}?\\b${ROI_LOST_AFTER}\\b`, "i")
+  return lostBefore.test(normalized) || lostAfter.test(normalized)
+}
+
+export function lostRoiReference(text: string) {
+  const normalized = normalizeText(text)
+  return /\b(la he perdido|lo he perdido|se me ha perdido|se me ha cerrado|la cerre|la he cerrado|no la encuentro|no la veo|donde esta|i lost it|i closed it|it disappeared|it closed|can't find it|cannot find it)\b/i.test(
+    normalized,
+  )
+}
+
+export function completedRoiCalculator(text: string) {
+  const normalized = normalizeText(text)
+  return (
+    new RegExp(
+      `\\b(?:ya\\s+)?(?:hice|he hecho|complete|he completado|termine|he terminado|rellene|he rellenado|i\\s+(?:did|completed|finished))\\b[^.!?]{0,30}?\\b${ROI_NOUN}\\b`,
+      "i",
+    ).test(normalized) ||
+    new RegExp(`\\b${ROI_NOUN}\\b[^.!?]{0,20}?\\b(?:hecho|listo|completado|terminado|done|completed|finished)\\b`, "i").test(normalized)
+  )
+}
+
 export function wantsRoiCalculator(text: string) {
   const normalized = normalizeText(text)
+  if (/\b(explica|explicame|como funciona|what is|how does)\b/i.test(normalized)) {
+    return false
+  }
+  if (lostRoiCalculator(text)) {
+    return true
+  }
   const asksToOpen =
-    /\b(abre|abrir|abrirme|abreme|ábreme|reabre|reabrir|vuelve a abrir|open|reopen|show)\b/i.test(normalized) ||
+    /\b(abre|abrir|abrirme|abreme|reabre|reabrir|vuelve a abrir|open|reopen|show)\b/i.test(normalized) ||
     /\b(de nuevo|otra vez|again|back)\b/i.test(normalized)
   const mentionsCalculator = /\b(calculadora|calculator|roi)\b/i.test(normalized)
 
-  if (!mentionsCalculator || !asksToOpen) {
-    return false
-  }
-
-  return !/\b(explica|explicame|explícame|como funciona|cómo funciona|what is|how does)\b/i.test(normalized)
+  return mentionsCalculator && asksToOpen
 }
 
 export function detectChatIntents(text: string) {
