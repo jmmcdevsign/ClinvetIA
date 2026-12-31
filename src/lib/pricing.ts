@@ -76,3 +76,51 @@ export function pricingBreadcrumbSchema() {
     ],
   }
 }
+
+export const pricingFaqs: readonly { question: string; answer: string }[] = [
+  {
+    question: "¿Cuánto cuesta el software veterinario con IA de Clinvetia?",
+    answer:
+      "El plan Piloto cuesta 149 €/mes y el plan Estándar 297 €/mes, IVA no incluido y sin permanencia: puedes cancelar cuando quieras.",
+  },
+  {
+    question: "¿Qué diferencia hay entre el plan Piloto y el Estándar?",
+    answer:
+      "Ambos planes comparten el mismo núcleo completo de Clinvetia. Piloto es el precio de entrada para las primeras clínicas y Estándar es el plan completo para el día a día de la clínica.",
+  },
+  {
+    question: "¿Qué incluye Clinvetia en ambos planes?",
+    answer:
+      "Moka, el chat con IA en tu web; triaje de consultas sin diagnóstico; agenda con calendario propio; confirmación y recordatorio por correo con invitación .ics; y dashboard con roles para tu equipo.",
+  },
+  {
+    question: "¿Clinvetia atiende por WhatsApp?",
+    answer:
+      "WhatsApp Business está en activación y aún no está probado en un teléfono real, así que no lo anunciamos como operativo. Hoy Moka atiende en el chat de la web y la confirmación y el recordatorio salen por correo con .ics.",
+  },
+  {
+    question: "¿Moka diagnostica o sustituye a mi equipo?",
+    answer:
+      "No. Moka clasifica las consultas sin diagnosticar y propone huecos de agenda; las decisiones clínicas siguen siendo de tu equipo veterinario.",
+  },
+  {
+    question: "¿Cómo empiezo: demo o calculadora ROI?",
+    answer:
+      "Primero calcula el ROI con los datos de tu clínica en la calculadora, sin cifras inventadas. Con ese resultado puedes reservar la demo y ver cómo encaja Clinvetia en tu operativa.",
+  },
+] as const
+
+export function pricingFaqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: pricingFaqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  }
+}

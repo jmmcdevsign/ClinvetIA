@@ -3,13 +3,13 @@ import { Suspense } from "react"
 
 export const metadata: Metadata = {
   title: "Calculadora ROI para clínicas veterinarias",
-  description: "Calcula en minutos el impacto económico de automatizar la atención y agenda de tu clínica veterinaria.",
+  description: "Calcula con tus datos cuánto pierde tu clínica por consultas sin responder y compáralo con Clinvetia desde 149 €/mes. Sin cifras inventadas.",
   alternates: {
     canonical: "/calculadora",
   },
   openGraph: {
     title: "Calculadora ROI para clínicas veterinarias",
-    description: "Calcula en minutos el impacto económico de automatizar la atención y agenda de tu clínica veterinaria.",
+    description: "Calcula con tus datos cuánto pierde tu clínica por consultas sin responder y compáralo con Clinvetia desde 149 €/mes. Sin cifras inventadas.",
     url: "/calculadora",
     siteName: "Clinvetia",
     locale: "es_ES",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Calculadora ROI para clínicas veterinarias",
-    description: "Calcula en minutos el impacto económico de automatizar la atención y agenda de tu clínica veterinaria.",
+    description: "Calcula con tus datos cuánto pierde tu clínica por consultas sin responder y compáralo con Clinvetia desde 149 €/mes. Sin cifras inventadas.",
     images: ["/twitter-image"],
   },
 }

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { GlassCard } from "@/components/ui/GlassCard"
 import { Icon } from "@/components/ui/icon"
 import { TranslatableText } from "@/components/providers/translation-skeleton"
-import { pricingBreadcrumbSchema, pricingPlans, pricingSchema, type PricingPlan } from "@/lib/pricing"
+import { pricingBreadcrumbSchema, pricingFaqSchema, pricingFaqs, pricingPlans, pricingSchema, type PricingPlan } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
 const TRUST_ITEMS = [
@@ -113,6 +113,10 @@ export default function PreciosPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingBreadcrumbSchema()) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqSchema()) }}
+      />
 
       <div className="mx-auto max-w-5xl">
         <div className="text-center">
@@ -121,7 +125,7 @@ export default function PreciosPage() {
             <TranslatableText text="Para clínicas que quieren crecer" />
           </Badge>
           <h1 className="mt-5 text-5xl font-bold tracking-tight text-foreground md:text-6xl">
-            <TranslatableText text="Precios" />
+            <TranslatableText text="Precios del software veterinario con IA" />
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
             <TranslatableText text="Ambos planes comparten el mismo núcleo. Piloto es el precio de entrada para las primeras clínicas; Estándar, el plan completo del día a día. Sin permanencia." />
@@ -159,6 +163,45 @@ export default function PreciosPage() {
             ))}
           </ul>
         </GlassCard>
+
+        <section aria-labelledby="precios-faq" className="mt-14 text-left">
+          <h2 id="precios-faq" className="text-center text-3xl font-bold tracking-tight text-foreground">
+            <TranslatableText text="Preguntas frecuentes sobre precios y planes" />
+          </h2>
+          <div className="mt-8 flex flex-col gap-3">
+            {pricingFaqs.map((item) => (
+              <GlassCard key={item.question} className="p-0">
+                <details className="group">
+                  <summary className="cursor-pointer list-none px-6 py-4 text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-2xl">
+                    <TranslatableText text={item.question} />
+                  </summary>
+                  <p className="px-6 pb-5 text-base leading-relaxed text-muted-foreground">
+                    <TranslatableText text={item.answer} />
+                  </p>
+                </details>
+              </GlassCard>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-base leading-relaxed text-muted-foreground">
+            <TranslatableText text="Antes de elegir plan, comprueba el retorno con tus datos en la" />{" "}
+            <Link href="/calculadora" className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+              <TranslatableText text="calculadora ROI para clínicas veterinarias" />
+            </Link>
+            <TranslatableText text=", o revisa cómo funciona el" />{" "}
+            <Link href="/software-veterinario-con-ia" className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+              <TranslatableText text="software veterinario con IA" />
+            </Link>
+            <TranslatableText text=", la" />{" "}
+            <Link href="/recepcion-veterinaria-con-ia" className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+              <TranslatableText text="recepción veterinaria con IA" />
+            </Link>
+            <TranslatableText text=" y la" />{" "}
+            <Link href="/gestion-de-citas-veterinarias" className="font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+              <TranslatableText text="gestión de citas veterinarias" />
+            </Link>
+            .
+          </p>
+        </section>
 
         <p className="mt-10 text-center text-base text-muted-foreground">
           <TranslatableText text="¿No sabes qué plan elegir?" />{" "}

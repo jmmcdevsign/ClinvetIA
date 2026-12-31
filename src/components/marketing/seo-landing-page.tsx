@@ -38,6 +38,7 @@ export function SeoLandingPage({ config }: { config: SeoLandingConfig }) {
       ? {
           bookDemo: "Book demo",
           calculateRoi: "Calculate ROI",
+          seePricing: "See pricing from €149/month",
           response: "Response",
           responseDesc: "Reduce the time between a new lead and the first useful reply.",
           followUp: "Follow-up",
@@ -62,6 +63,7 @@ export function SeoLandingPage({ config }: { config: SeoLandingConfig }) {
       : {
           bookDemo: "Reservar demo",
           calculateRoi: "Calcular ROI",
+          seePricing: "Ver precios desde 149 €/mes",
           response: "Respuesta",
           responseDesc: "Reduce el tiempo entre lead y primera respuesta útil.",
           followUp: "Seguimiento",
@@ -158,6 +160,9 @@ export function SeoLandingPage({ config }: { config: SeoLandingConfig }) {
               </Button>
               <Button variant="secondary" size="lg" asChild>
                 <Link href="/calculadora">{labels.calculateRoi}</Link>
+              </Button>
+              <Button variant="outline" size="lg" asChild>
+                <Link href="/precios">{labels.seePricing}</Link>
               </Button>
             </div>
             {isMarketingPage ? (
