@@ -9,6 +9,7 @@ import { BrandName } from "@/components/ui/brand-name"
 import { Icon } from "@/components/ui/icon"
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper"
 import { TranslatableText, useTranslationSkeleton } from "@/components/providers/translation-skeleton"
+import { BLOG_VISIBLE } from "@/lib/videos"
 
 // ── Datos ─────────────────────────────────────────────────────────────────────
 
@@ -21,7 +22,7 @@ const FOOTER_COLUMNS = [
       { href: "/como-funciona", label: "Cómo funciona"  },
       { href: "/precios",       label: "Precios desde 149 €/mes" },
       { href: "/demo",          label: "Reservar demo" },
-      { href: "/blog",          label: "Blog"          },
+      ...(BLOG_VISIBLE ? [{ href: "/blog", label: "Blog" }] : []),
       { href: "/agencia-marketing-veterinaria", label: "Agencia marketing veterinaria" },
       { href: "/calculadora",   label: "Calculadora ROI"},
       { href: "/faqs",          label: "FAQs"            },

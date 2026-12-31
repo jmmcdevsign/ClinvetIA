@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 import { SITE_URL } from "@/lib/site-url"
-import { blogPostPath, clinvetiaVideos, sortedVideos } from "@/lib/videos"
+import { BLOG_VISIBLE, blogPostPath, clinvetiaVideos, sortedVideos } from "@/lib/videos"
 
 const routes = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
@@ -41,14 +41,16 @@ const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = sortedVideos()[0]
-  const posts = clinvetiaVideos.map((video) => ({
+  // Blog oculto hasta el primer post: fuera del sitemap.
+  const visibleRoutes = routes.filter((route) => BLOG_VISIBLE || route.path !== "/blog")
+  const posts = (BLOG_VISIBLE ? clinvetiaVideos : []).map((video) => ({
     url: `${SITE_URL}${blogPostPath(video)}`,
     lastModified: new Date(video.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }))
   return [
-    ...routes.map((route) => ({
+    ...visibleRoutes.map((route) => ({
       url: `${SITE_URL}${route.path}`,
       // Sin fecha de modificación fiable por página no se declara lastmod:
       // Google lo ignora (o desconfía) si es fijo o no refleja cambios reales.

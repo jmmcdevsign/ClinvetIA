@@ -1,12 +1,17 @@
 /**
- * Vídeos largos de Clinvetia publicados en la web (/blog).
+ * Vídeos de Clinvetia.
  *
- * Flujo editorial acordado: cada jueves se publica un vídeo largo aquí y su
- * Short en Instagram y Facebook (jmmcdevsign sale los lunes). Para añadir un vídeo, agrega una entrada a
- * `clinvetiaVideos` con su `youtubeId` (o `videoUrl` si se aloja fuera de
- * YouTube) y aparecerá automáticamente en la página, del más reciente al
- * más antiguo. No inventes fechas ni duraciones: usa las reales del vídeo.
+ * El vídeo de producto («El WhatsApp de las 23 h») forma parte permanente de
+ * la información del producto en la home (sección /#video), no del blog.
+ * El blog es para noticias y novedades semanales de interés para las
+ * clínicas: queda oculto (`BLOG_VISIBLE = false`, sin enlaces en menú, pie
+ * ni sitemap y con /blog redirigiendo a /#video) hasta publicar el primer
+ * post; entonces se pone a `true` y se añade la entrada a `clinvetiaVideos`
+ * con su `youtubeId` (o `videoUrl`). No inventes fechas ni duraciones.
  */
+
+/** Blog visible en la web. Oculto hasta el primer post de noticias. */
+export const BLOG_VISIBLE = false
 /** Vídeo largo horizontal 16:9 o Short vertical 9:16. */
 export type VideoFormat = "long" | "short"
 
@@ -56,6 +61,9 @@ export const clinvetiaVideos: readonly ClinvetiaVideo[] = [
     ],
   },
 ]
+
+/** Vídeo permanente de producto, incrustado en la home (/#video). */
+export const productVideo: ClinvetiaVideo = clinvetiaVideos[0]
 
 export function sortedVideos(
   videos: readonly ClinvetiaVideo[] = clinvetiaVideos,
