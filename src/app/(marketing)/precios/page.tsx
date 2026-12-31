@@ -176,7 +176,7 @@ export default function PreciosPage() {
             <TranslatableText text="¿En qué se diferencian Piloto y Estándar?" />
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
-            <TranslatableText text="Ahora sí hay diferencia: Piloto limita sede, agenda y usuarios y no incluye recordatorio ni estadísticas. Estándar lo incluye todo." />
+            <TranslatableText text="Ambos planes incluyen estadísticas. Piloto las deja en lo esencial y limita sede, agenda y usuarios; Estándar suma estadísticas completas, recordatorio y gestión avanzada." />
           </p>
           <div className="mt-6 overflow-x-auto">
             <table className="w-full min-w-[560px] border-collapse text-left text-base">
@@ -205,8 +205,13 @@ export default function PreciosPage() {
                 </tr>
                 <tr className="border-b border-border/60">
                   <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Estadísticas" /></th>
-                  <td className="py-3 pr-4"><TranslatableText text="No incluidas" /></td>
-                  <td className="py-3"><TranslatableText text="Incluidas" /></td>
+                  <td className="py-3 pr-4"><TranslatableText text="Esenciales: visitas y clics" /></td>
+                  <td className="py-3"><TranslatableText text="Completas: 7, 30 y 90 días con comparación" /></td>
+                </tr>
+                <tr className="border-b border-border/60">
+                  <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Gestión avanzada" /></th>
+                  <td className="py-3 pr-4"><TranslatableText text="No incluida" /></td>
+                  <td className="py-3"><TranslatableText text="Citas, contactos, correos y auditoría" /></td>
                 </tr>
                 <tr>
                   <th scope="row" className="py-3 pr-4 font-semibold text-foreground"><TranslatableText text="Para qué" /></th>

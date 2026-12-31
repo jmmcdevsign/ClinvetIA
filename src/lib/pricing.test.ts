@@ -15,14 +15,18 @@ describe("planes de precios", () => {
     expect(piloto.features).toContain("1 sede y 1 agenda")
     expect(piloto.features).toContain("Hasta 3 usuarios en el dashboard")
     expect(piloto.features).toContain("Confirmación por correo con .ics")
+    expect(piloto.features).toContain("Estadísticas esenciales de visitas y clics")
     expect(piloto.features.join(" ")).not.toContain("recordatorio")
     expect(piloto.excluded).toEqual([
       "Sin recordatorio previo por correo",
-      "Sin estadísticas de la clínica",
+      "Sin gestión avanzada de contactos, correos y auditoría",
     ])
     expect(estandar.features).toContain("Dashboard con roles y usuarios sin límite")
     expect(estandar.features).toContain("Confirmación y recordatorio por correo con .ics")
-    expect(estandar.features).toContain("Estadísticas de visitas, clics y destinos")
+    expect(estandar.features).toContain("Estadísticas completas de 7, 30 y 90 días con comparación")
+    expect(estandar.features).toContain("Gestión de citas: aceptar, cancelar y reagendar")
+    expect(estandar.features).toContain("Contactos y seguimiento de leads")
+    expect(estandar.features).toContain("Correos y auditoría de acciones")
     expect(estandar.excluded).toEqual([])
     expect(JSON.stringify(pricingPlans)).not.toMatch(/whatsapp|sms/i)
     expect(piloto.description).toContain("validar")
@@ -33,7 +37,8 @@ describe("planes de precios", () => {
     expect(pricingPlans[0].difference).toContain("Limitado a 1 sede")
     expect(pricingPlans[0].difference).toContain("hasta 3 usuarios")
     expect(pricingPlans[1].difference).toContain("usuarios sin límite")
-    expect(pricingPlans[1].difference).toContain("estadísticas incluidas")
+    expect(pricingPlans[0].difference).toContain("estadísticas esenciales")
+    expect(pricingPlans[1].difference).toContain("estadísticas completas")
     expect(pricingPlans[0].features).not.toEqual(pricingPlans[1].features)
     expect(JSON.stringify(pricingPlans)).not.toMatch(/mismo núcleo|mismo producto|versión recortada|no añade funciones/i)
   })
