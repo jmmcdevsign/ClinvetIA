@@ -11,9 +11,11 @@ export interface PricingPlan {
 }
 
 const CORE_FEATURES = [
-  "Triaje de consultas con IA",
-  "Agenda y gestión de citas",
-  "Recordatorios automáticos",
+  "Moka, chat con IA en tu web",
+  "Triaje de consultas sin diagnóstico",
+  "Agenda con calendario propio",
+  "Confirmación y recordatorio por correo con .ics",
+  "Dashboard con roles para tu equipo",
 ] as const
 
 export const pricingPlans: readonly PricingPlan[] = [
@@ -21,7 +23,7 @@ export const pricingPlans: readonly PricingPlan[] = [
     id: "piloto",
     name: "Piloto",
     badge: "Para empezar",
-    description: "Para las primeras clínicas que quieren empezar con Clinvetia.",
+    description: "Precio de entrada para las primeras clínicas, con el mismo núcleo completo de Clinvetia.",
     priceEurPerMonth: 149,
     features: CORE_FEATURES,
     featured: false,
@@ -30,9 +32,9 @@ export const pricingPlans: readonly PricingPlan[] = [
     id: "estandar",
     name: "Estándar",
     badge: "Más elegido",
-    description: "El plan completo para el día a día de tu clínica.",
+    description: "El plan completo para el día a día de tu clínica, con el mismo núcleo que Piloto.",
     priceEurPerMonth: 297,
-    features: ["Todo lo del plan Piloto", ...CORE_FEATURES],
+    features: CORE_FEATURES,
     featured: true,
   },
 ] as const
@@ -43,7 +45,7 @@ export function pricingSchema() {
     "@type": "Product",
     name: "Clinvetia",
     description:
-      "Software veterinario con IA: triaje de consultas, agenda y gestión de citas y recordatorios automáticos para clínicas veterinarias.",
+      "Software veterinario con IA: Moka atiende en la web, triaje sin diagnóstico, agenda propia y confirmación por correo con .ics para clínicas veterinarias.",
     brand: { "@type": "Brand", name: "Clinvetia" },
     url: `${SITE_URL}/precios`,
     offers: pricingPlans.map((plan) => ({

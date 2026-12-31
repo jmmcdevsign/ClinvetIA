@@ -36,8 +36,8 @@ const casos = [
     icono: Moon,
     descripcion: "Un dueño preocupado escribe a las 2 AM porque su perro no para de vomitar.",
     mensaje: '"Mi perro lleva vomitando toda la noche, ¿qué hago?"',
-    sistema: "El sistema detecta la urgencia, hace preguntas clave y agenda una cita prioritaria.",
-    resultado: "El perro es atendido a primera hora, evitando complicaciones.",
+    sistema: "Moka clasifica la consulta como prioritaria, hace preguntas clave y propone el primer hueco; no diagnostica.",
+    resultado: "La clínica recibe el caso clasificado y decide la atención.",
     imagen: "/use-cases/urgencia-nocturna.jpeg",
   },
   {
@@ -45,10 +45,10 @@ const casos = [
     titulo: "Post-operatorio",
     subtitulo: "Seguimiento de cirugía",
     icono: HeartPulse,
-    descripcion: "Tras una cirugía, el sistema envía recordatorios para la medicación y seguimiento.",
+    descripcion: "Tras una cirugía, el dueño pregunta por la revisión y la medicación.",
     mensaje: '"¿Cuándo le toca el antiinflamatorio?"',
-    sistema: "Envía recordatorios de medicación y agenda la revisión post-operatoria.",
-    resultado: "Recuperación exitosa y el dueño se siente acompañado.",
+    sistema: "Moka recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
+    resultado: "El dueño sabe el siguiente paso y la revisión queda en agenda.",
     imagen: "/use-cases/post-operatorio.jpeg",
   },
   {
@@ -58,7 +58,7 @@ const casos = [
     icono: Stethoscope,
     descripcion: "Un gato diabético necesita controles periódicos de glucosa.",
     mensaje: '"Se me ha olvidado la cita de este mes para el control de Tico."',
-    sistema: "Agenda la cita de control y envía recordatorios automáticos.",
+    sistema: "Propone la cita de control y envía confirmación y recordatorio por correo con .ics.",
     resultado: "Control riguroso de la enfermedad y mejora de la calidad de vida.",
     imagen: "/use-cases/enfermedad-cronica.jpeg",
   },
@@ -67,9 +67,9 @@ const casos = [
     titulo: "Vacunación",
     subtitulo: "Recordatorio de vacunas",
     icono: Syringe,
-    descripcion: "El sistema avisa de que a un cachorro le toca la siguiente dosis de la vacuna.",
+    descripcion: "Un dueño pregunta cuándo toca la siguiente dosis de vacuna de su cachorro.",
     mensaje: '"¡No me acordaba! ¿Cuándo podemos ir?"',
-    sistema: "Envía un recordatorio y ofrece varias opciones de cita para la vacunación.",
+    sistema: "Moka recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
     resultado: "El cachorro completa su pauta de vacunación a tiempo.",
     imagen: "/use-cases/recordatorio-vac.jpeg",
   },
@@ -81,7 +81,7 @@ const casos = [
     descripcion: "En una revisión anual, se detecta un bulto y se recomienda ecografía.",
     mensaje: '"Le noté un bultito al perro, ¿debería preocuparme?"',
     sistema: "Agenda una consulta para evaluación y posible ecografía.",
-    resultado: "Diagnóstico temprano y tratamiento eficaz.",
+    resultado: "La clínica evalúa el caso en consulta y decide las pruebas.",
     imagen: "/use-cases/deteccion-temprana.jpeg",
   },
   {
@@ -89,9 +89,9 @@ const casos = [
     titulo: "Múltiples Servicios",
     subtitulo: "Peluquería y Consulta",
     icono: Scissors,
-    descripcion: "Un cliente agenda peluquería, y el sistema detecta que la vacuna está próxima.",
+    descripcion: "Un cliente pide cita para peluquería y pregunta por una revisión.",
     mensaje: '"Quiero cita para peluquería."',
-    sistema: "Ofrece añadir la vacunación en la misma visita.",
+    sistema: "Moka recoge ambas peticiones y propone huecos para la visita.",
     resultado: "Ahorro de tiempo para el cliente y servicio más completo.",
     imagen: "/use-cases/peluqueria-consulta.jpeg",
   },
@@ -100,10 +100,10 @@ const casos = [
     titulo: "Análisis de Resultados",
     subtitulo: "Comunicación Proactiva",
     icono: ClipboardList,
-    descripcion: "Los resultados de un análisis llegan, y el sistema avisa al dueño.",
+    descripcion: "Un dueño pregunta por los resultados de un análisis.",
     mensaje: '"¿Están ya los resultados de las analíticas?"',
-    sistema: "Notifica al dueño y agenda una llamada para explicar los resultados.",
-    resultado: "Dueño informado y tranquilo, sin necesidad de llamar a la clínica.",
+    sistema: "Moka recoge la consulta y la deriva a tu equipo para que responda con criterio clínico.",
+    resultado: "El dueño recibe respuesta de la clínica sin saturar recepción.",
     imagen: "/use-cases/comun-proactiva.jpeg",
   },
   {
@@ -207,11 +207,11 @@ export default function EscenariosPage() {
       <section className="pt-16 pb-8 md:py-32">
         <div className="container mx-auto px-4 text-center">
           <motion.div {...fadeUp}>
-            <Badge variant="secondary" className="mb-6">Casos de uso reales</Badge>
+            <Badge variant="secondary" className="mb-6">Casos de uso</Badge>
             <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-              Situaciones veterinarias <span className="text-gradient-primary">reales</span>
+              Situaciones veterinarias <span className="text-gradient-primary">del día a día</span>
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">El sistema se adapta al ritmo de tu clínica veterinaria.</p>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">Escenarios ilustrativos de cómo Moka clasifica, propone hueco y deriva a tu equipo.</p>
           </motion.div>
         </div>
       </section>
@@ -262,7 +262,7 @@ export default function EscenariosPage() {
 
       <SeoLinkCluster
         title="Relaciona estos casos con búsquedas concretas"
-        description="Estas páginas convierten escenarios reales en landings orientadas a intención de búsqueda."
+        description="Estas páginas conectan los escenarios de uso con landings orientadas a intención de búsqueda."
         items={SEO_CLUSTER_ITEMS}
       />
       <Separator />

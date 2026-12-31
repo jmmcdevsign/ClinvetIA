@@ -10,14 +10,14 @@ export const metadata: Metadata = {
     absolute: "Clinvetia — Software veterinario con IA",
   },
   description:
-    "Clinvetia automatiza la gestión de tu clínica veterinaria con agentes de inteligencia artificial. Comprende consultas, clasifica urgencias y agenda citas automáticamente.",
+    "Clinvetia es el SaaS de atención inteligente para clínicas veterinarias: Moka atiende en tu web, clasifica consultas sin diagnosticar, propone huecos y confirma por correo con .ics.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Clinvetia — Software veterinario con IA",
     description:
-      "Clinvetia automatiza la gestión de tu clínica veterinaria con agentes de inteligencia artificial. Comprende consultas, clasifica urgencias y agenda citas automáticamente.",
+      "Clinvetia es el SaaS de atención inteligente para clínicas veterinarias: Moka atiende en tu web, clasifica consultas sin diagnosticar, propone huecos y confirma por correo con .ics.",
     url: "/",
     siteName: "Clinvetia",
     locale: "es_ES",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Clinvetia — Software veterinario con IA",
     description:
-      "Clinvetia automatiza la gestión de tu clínica veterinaria con agentes de inteligencia artificial. Comprende consultas, clasifica urgencias y agenda citas automáticamente.",
+      "Clinvetia es el SaaS de atención inteligente para clínicas veterinarias: Moka atiende en tu web, clasifica consultas sin diagnosticar, propone huecos y confirma por correo con .ics.",
     images: ["/twitter-image"],
   },
 }

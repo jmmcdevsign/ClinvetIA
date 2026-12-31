@@ -33,7 +33,7 @@ const features = [
   {
     icon: MessageCircle,
     title: "Consulta Inteligente",
-    description: "Responde consultas sobre síntomas, vacunas y disponibilidad 24/7 en lenguaje natural.",
+    description: "Moka responde en el chat de tu web sobre síntomas, vacunas y disponibilidad, en lenguaje natural.",
   },
   {
     icon: AlertTriangle,
@@ -48,12 +48,12 @@ const features = [
   {
     icon: CalendarClock,
     title: "Propuesta de Cita",
-    description: "Sugiere el tipo de cita correcto: urgencia, vacunación, cirugía o revisión.",
+    description: "Sugiere el tipo de cita y el hueco que encaja; para reservar, primero la calculadora ROI.",
   },
   {
     icon: BellRing,
-    title: "Recordatorios Automáticos",
-    description: "Envía recordatorios por WhatsApp o email para reducir ausencias.",
+    title: "Confirmación y recordatorio",
+    description: "Confirmación por correo con invitación .ics y recordatorio antes de la cita.",
   },
 ]
 
@@ -61,12 +61,12 @@ const flujoPasos = [
   {
     numero: "01",
     titulo: "Consulta del dueño",
-    descripcion: "El dueño contacta por WhatsApp o web con su duda o necesidad.",
+    descripcion: "El dueño escribe a Moka en el chat de la web de la clínica.",
   },
   {
     numero: "02",
     titulo: "Clasificación IA",
-    descripcion: "Clinvetia analiza el mensaje y clasifica: urgencia, sintomatología o consulta general.",
+    descripcion: "Moka analiza el mensaje y clasifica la consulta sin diagnosticar: la decisión clínica es de tu equipo.",
   },
   {
     numero: "03",
@@ -76,12 +76,12 @@ const flujoPasos = [
   {
     numero: "04",
     titulo: "Confirmación",
-    descripcion: "El dueño confirma y la cita se registra automáticamente en el sistema.",
+    descripcion: "Tras el ROI, la reserva queda registrada y llega la confirmación por correo con .ics.",
   },
 ]
 
 const seguridadItems = [
-  { text: "Identifica síntomas graves y deriva urgencias", icon: AlertTriangle },
+  { text: "Prioriza lo urgente y lo deriva a tu equipo", icon: AlertTriangle },
   { text: "No diagnostica: guía y propone cita", icon: Stethoscope },
   { text: "Confirma datos antes de agendar", icon: CheckCircle2 },
   { text: "Mantiene tono profesional siempre", icon: ShieldCheck },
@@ -192,7 +192,7 @@ export default function SolucionPage() {
               transition={{ delay: 0.3 }}
               className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground md:text-xl"
             >
-              Atiende consultas sobre mascotas con criterio veterinario, clasifica urgencias y agenda citas sin fricción.
+              Moka atiende consultas en tu web, clasifica sin diagnosticar y propone huecos de tu agenda.
             </motion.p>
 
             <motion.div
@@ -233,7 +233,7 @@ export default function SolucionPage() {
             <motion.div {...fadeUp} transition={{ delay: 0.1 }}>
               <GlassCard className="p-8 md:p-10 text-center">
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Un sistema que <span className="text-foreground font-medium">atiende consultas de dueños sobre sus mascotas en lenguaje natural</span>, con tono profesional veterinario. Responde dudas sobre síntomas, vacunas, medicación y disponibilidad, mientras clasifica urgencias y gestiona la agenda.
+                  Moka es el chat con IA de Clinvetia en tu web: <span className="text-foreground font-medium">atiende consultas de dueños sobre sus mascotas en lenguaje natural</span>, clasifica sin diagnosticar, propone huecos de tu agenda y, tras la calculadora ROI, reserva demo o cita con confirmación por correo con .ics.
                 </p>
                 <div className="mt-6 pt-6 border-t border-white/10">
                   <p className="text-xl font-semibold text-destructive">
@@ -257,7 +257,7 @@ export default function SolucionPage() {
               ¿Qué hace <BrandName />?
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Automatiza la atención al cliente mientras mantienes el control y la calidad veterinaria.
+              Moka atiende y clasifica en tu web mientras tu equipo mantiene el control y la decisión clínica.
             </p>
           </motion.div>
 
@@ -286,7 +286,7 @@ export default function SolucionPage() {
               Flujo sin fricciones
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Desde la consulta del dueño hasta la cita confirmada, sin intervención manual.
+              Desde la consulta del dueño hasta la cita confirmada por correo. WhatsApp Business está en activación.
             </p>
           </motion.div>
 

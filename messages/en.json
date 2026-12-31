@@ -327,7 +327,7 @@
       },
       "missed_appointments": {
         "title": "Missed appointments",
-        "description": "You take 2 hours to respond... Customer lost."
+        "description": "If the reply takes too long, the enquiry goes cold and may go to another clinic."
       },
       "manual_reminders": {
         "title": "Manual reminders",
@@ -341,20 +341,20 @@
     "description": "ClinvetIA doesn't just respond. It understands the context, verifies your availability and closes the appointment without anyone intervening.",
     "features": {
       "understand": {
-        "title": "Understands veterinary consultations",
-        "description": "Interprets symptoms, age, breed and context"
+        "title": "Moka handles enquiries on your website",
+        "description": "Gathers symptoms, age, breed and context in the chat"
       },
       "agenda": {
-        "title": "Verifies agenda in real time",
-        "description": "Available slots, surgeries, blocks"
+        "title": "Offers slots from your schedule",
+        "description": "Built-in calendar with the available slots"
       },
       "booking": {
-        "title": "Schedules appointments automatically",
-        "description": "Without intervention from your team"
+        "title": "Booking after the ROI",
+        "description": "First the ROI calculator; then a demo or appointment"
       },
       "reminders": {
-        "title": "Proactive reminders",
-        "description": "Automated Wapp, email, SMS"
+        "title": "Email confirmation",
+        "description": "Email with .ics invitation and reminder"
       }
     },
     "stat": "of consultations arrive after hours. ClinvetIA attends to them",
@@ -362,10 +362,10 @@
     "mock": {
       "example": "“Hi, Toby hasn't wanted to eat since yesterday and I notice his belly is very swollen and hard to the touch. I'm worried.”",
       "triage": "AI Triage",
-      "triage_val": "Symptoms of abdominal pain and anorexia. Possible obstruction. Priority: High.",
+      "triage_val": "Abdominal pain and loss of appetite. High priority: refer to the clinic as soon as possible. No diagnosis.",
       "agenda": "Agenda",
-      "agenda_val": "Emergency slot with Dr. García at 4:30 PM. Does that work for you?",
-      "confirm": "✓ Appointment confirmed for 4:30 PM. Toby is already on the agenda!"
+      "agenda_val": "First priority slot at 4:30 pm. Does that work for you?",
+      "confirm": "✓ Appointment booked for 4:30 pm. Confirmation sent by email with .ics."
     }
   },
   "flow": {
@@ -375,11 +375,11 @@
     "steps": {
       "step1": {
         "title": "Owner consults",
-        "description": "WhatsApp 24/7"
+        "description": "Moka chat on the website"
       },
       "step2": {
-        "title": "System classifies",
-        "description": "Automatic triage"
+        "title": "Moka classifies",
+        "description": "Triage without diagnosing"
       },
       "step3": {
         "title": "Proposes options",
@@ -387,7 +387,7 @@
       },
       "step4": {
         "title": "Confirms and reminds",
-        "description": "Closed appointment + reminder"
+        "description": "Email with .ics + reminder"
       }
     }
   },
@@ -397,21 +397,21 @@
     "subtitle": "More time for what matters: your patients.",
     "items": {
       "emergencies": {
-        "title": "24/7 Emergencies",
-        "description": "Never again an emergency unattended"
+        "title": "Triage that guides",
+        "description": "Classifies and refers to your team, without diagnosing"
       },
       "calls": {
         "title": "Fewer repetitive calls",
-        "description": "The system does the heavy lifting"
+        "description": "Moka gathers the essentials before the appointment"
       },
       "owners": {
         "title": "Calm owners",
-        "description": "Immediate response, always"
+        "description": "An answer right away on the website"
       }
     }
   },
   "use_cases": {
-    "badge": "Real cases",
+    "badge": "Use cases",
     "title": "Use scenarios",
     "subtitle": "ClinvetIA adapts to all types of clinics and needs.",
     "items": {
@@ -422,12 +422,12 @@
     }
   },
   "roi": {
-    "badge": "The cost of not acting",
-    "title": "How many customers do you lose?",
+    "badge": "Before booking",
+    "title": "First the ROI, then the demo",
     "items": {
-      "immediate": "expect immediate response",
-      "lost": "leave after 24h",
-      "increase": "increase in consultations"
+      "immediate": "handles and classifies on your website",
+      "lost": "before booking a demo or appointment",
+      "increase": "confirmation and reminder by email"
     },
     "footer": "Your team focuses on pets, not the phone."
   },
@@ -660,7 +660,7 @@
       "items": {
         "chat": {
           "title": "Intelligent Consultation",
-          "description": "Responds to questions about symptoms, vaccines and 24/7 availability in natural language."
+          "description": "Moka answers in your website chat about symptoms, vaccines and availability, in natural language."
         },
         "triage": {
           "title": "Emergency Triage",
@@ -672,21 +672,21 @@
         },
         "booking": {
           "title": "Appointment Proposal",
-          "description": "Suggests the correct appointment type: emergency, vaccination, surgery or check-up."
+          "description": "Suggests the appointment type and the slot that fits; to book, first the ROI calculator."
         },
         "reminders": {
-          "title": "Automatic Reminders",
-          "description": "Sends reminders via WhatsApp or email to reduce no-shows."
+          "title": "Confirmation and reminder",
+          "description": "Email confirmation with an .ics invitation and a reminder before the appointment."
         }
       }
     },
     "flow_section": {
       "title": "Frictionless flow",
-      "description": "From owner inquiry to confirmed appointment, without manual intervention.",
+      "description": "From the owner's enquiry to the appointment confirmed by email. WhatsApp Business is being activated.",
       "steps": {
         "step1": {
           "title": "Owner consultation",
-          "description": "The owner contacts via WhatsApp or web with their doubt or need."
+          "description": "The owner messages Moka in the clinic website chat."
         },
         "step2": {
           "title": "AI Classification",
@@ -698,7 +698,7 @@
         },
         "step4": {
           "title": "Confirmation",
-          "description": "The owner confirms and the appointment is automatically registered in the system."
+          "description": "After the ROI, the booking is registered and the email confirmation with .ics arrives."
         }
       }
     },
@@ -735,7 +735,7 @@
         },
         "step4": {
           "title": "Confirm and remind",
-          "text": "Sends confirmation with details (fasting if applicable, what to bring) and schedules a reminder 24h before."
+          "text": "Sends the email confirmation with an .ics invitation and a reminder before the appointment."
         }
       }
     },
@@ -789,7 +789,7 @@
         },
         "3": {
           "q": "Does it work for vaccine reminders?",
-          "a": "Yes. It sends automatic reminders based on each pet's vaccination and deworming schedule."
+          "a": "The verified reminder today is the appointment one, by email with .ics. Vaccine and deworming notices are not announced as a live feature."
         },
         "4": {
           "q": "Can I review the conversations?",
@@ -830,9 +830,9 @@
       "post_op": {
         "title": "Post-operative",
         "subtitle": "Surgery follow-up",
-        "description": "After surgery, the system sends reminders for medication and follow-up.",
+        "description": "After surgery, the owner asks about the check-up and medication.",
         "mensaje": "\"When is his anti-inflammatory due?\"",
-        "sistema": "Sends medication reminders and schedules the post-operative review.",
+        "sistema": "Moka gathers the question, refers it to your team and offers a slot for the check-up.",
         "resultado": "Successful recovery and the owner feels accompanied."
       },
       "chronic_disease": {
@@ -840,7 +840,7 @@
         "subtitle": "Diabetes control",
         "description": "A diabetic cat needs periodic glucose checks.",
         "mensaje": "\"I forgot this month's appointment for Tico's control.\"",
-        "sistema": "Schedules the control appointment and sends automatic reminders.",
+        "sistema": "Offers the follow-up appointment and sends confirmation and reminder by email with .ics.",
         "resultado": "Rigorous control of the disease and improved quality of life."
       },
       "vaccination": {
@@ -848,7 +848,7 @@
         "subtitle": "Vaccine reminder",
         "description": "The system notifies that a puppy is due for its next vaccine dose.",
         "mensaje": "\"I didn't remember! When can we go?\"",
-        "sistema": "Sends a reminder and offers several appointment options for vaccination.",
+        "sistema": "Moka gathers the details, refers the schedule to your team and offers slots for vaccination.",
         "resultado": "The puppy completes its vaccination schedule on time."
       },
       "early_detection": {
@@ -1035,8 +1035,8 @@
     "k0023": "Next-Generation Veterinary AI",
     "k0024": "System of ",
     "k0025": "Intelligent Care",
-    "k0026": "This is not a chatbot. It is a system that understands inquiries, triages urgency,",
-    "k0027": "checks availability, and books appointments.",
+    "k0026": "Moka handles enquiries in your website chat, classifies them without diagnosing,",
+    "k0027": "offers slots and books after the ROI.",
     "k0028": "The problem",
     "k0029": "Does this sound familiar?",
     "k0030": "These situations happen every day in veterinary clinics.",
@@ -1045,60 +1045,60 @@
     "k0033": "Overloaded front desk",
     "k0034": "Your team handles inquiries... Every interruption adds minutes.",
     "k0035": "Appointments slipping away",
-    "k0036": "You take 2 hours to reply... Customer lost.",
+    "k0036": "If the reply takes too long, the enquiry goes cold and may go to another clinic.",
     "k0037": "Manual reminders",
     "k0038": "Everything needs calls... it depends on memory.",
     "k0039": "The solution",
     "k0040": "Intelligent Care System",
-    "k0041": "ClinvetIA does not just reply. It understands context, checks your availability, and closes appointments without manual intervention.",
-    "k0042": "Understands veterinary inquiries",
-    "k0043": "Interprets symptoms, age, breed, and context",
-    "k0044": "Checks schedule in real time",
-    "k0045": "Available slots, surgeries, blocked times",
-    "k0046": "Books appointments automatically",
-    "k0047": "Without your team's intervention",
-    "k0048": "Proactive reminders",
-    "k0049": "Automated WhatsApp, email, SMS",
+    "k0041": "Moka handles enquiries on your website, understands the context, classifies the case and offers a slot; your team keeps the clinical decision.",
+    "k0042": "Moka handles enquiries on your website",
+    "k0043": "Gathers symptoms, age, breed and context in the chat",
+    "k0044": "Offers slots from your schedule",
+    "k0045": "Built-in calendar with the available slots",
+    "k0046": "Booking after the ROI",
+    "k0047": "First the ROI calculator; then a demo or appointment",
+    "k0048": "Email confirmation",
+    "k0049": "Email with .ics invitation and reminder",
     "k0050": "of inquiries arrive outside business hours. ClinvetIA handles them",
     "k0051": "immediately",
     "k0052": "\"Hi, Toby hasn't wanted to eat since yesterday and his belly feels very swollen and hard. I'm worried.\"",
     "k0053": "AI triage",
-    "k0054": "Symptoms of abdominal pain and anorexia. Possible obstruction. Priority: High.",
+    "k0054": "Abdominal pain and loss of appetite. High priority: refer to the clinic as soon as possible. No diagnosis.",
     "k0055": "Schedule",
-    "k0056": "Emergency slot with Dr. Garcia at 4:30 PM. Does that work for you?",
-    "k0057": "✓ Appointment confirmed for 4:30 PM. Toby is already on the schedule!",
+    "k0056": "First priority slot at 4:30 pm. Does that work for you?",
+    "k0057": "✓ Appointment booked for 4:30 pm. Confirmation sent by email with .ics.",
     "k0058": "The flow",
     "k0059": "Frictionless flow",
     "k0060": "From first owner contact to confirmed appointment.",
     "k0061": "Owner inquiry",
-    "k0062": "WhatsApp 24/7",
-    "k0063": "System triages",
-    "k0064": "Automatic triage",
+    "k0062": "Moka chat on the website",
+    "k0063": "Moka classifies",
+    "k0064": "Triage without diagnosing",
     "k0065": "Proposes options",
     "k0066": "Available slots",
     "k0067": "Confirms and reminds",
-    "k0068": "Appointment closed + reminder",
+    "k0068": "Email with .ics + reminder",
     "k0069": "Benefits",
     "k0070": "Operational benefits",
     "k0071": "More time for what matters: your patients.",
-    "k0072": "24/7 emergencies",
-    "k0073": "Never miss an emergency again",
+    "k0072": "Triage that guides",
+    "k0073": "Classifies and refers to your team, without diagnosing",
     "k0074": "Fewer repetitive calls",
-    "k0075": "The system does the heavy lifting",
+    "k0075": "Moka gathers the essentials before the appointment",
     "k0076": "Calm pet owners",
-    "k0077": "Immediate response, always",
-    "k0078": "Real cases",
+    "k0077": "An answer right away on the website",
+    "k0078": "Use cases",
     "k0079": "Use cases",
     "k0080": "ClinvetIA adapts to every clinic type and need.",
     "k0081": "Night Emergencies",
     "k0082": "Preventive Medicine",
     "k0083": "Chronic Treatments",
     "k0084": "Multiple Services",
-    "k0085": "The cost of inaction",
-    "k0086": "How many clients are you losing?",
-    "k0087": "expect an immediate response",
-    "k0088": "leave after 24h",
-    "k0089": "increase in inquiries",
+    "k0085": "Before booking",
+    "k0086": "First the ROI, then the demo",
+    "k0087": "handles and classifies on your website",
+    "k0088": "before booking a demo or appointment",
+    "k0089": "confirmation and reminder by email",
     "k0090": "Your team focuses on pets, not on the phone.",
     "k0091": "Ready to transform your clinic's care?",
     "k0092": "Book a personalized demo and discover how ClinvetIA can increase your care capacity.",
@@ -1198,7 +1198,7 @@
     "k0186": "Appointment proposal",
     "k0187": "Propose a veterinary appointment",
     "k0188": "Collect key information",
-    "k0189": "Automatic reminders",
+    "k0189": "Confirmation and reminder",
     "k0190": "Results Analysis",
     "k0191": "Proactive Communication",
     "k0192": "Midnight emergency",
@@ -1226,15 +1226,15 @@
     "k0214": "CTA with a single action button.",
     "k0215": "Complete version with section header, badge, and description — ready to integrate on any page.",
     "k0216": "ClinvetIA analyzes the message and classifies it as urgency, symptom-based, or general inquiry.",
-    "k0217": "The owner reaches out via WhatsApp or web with their question or need.",
-    "k0218": "The owner confirms, and the appointment is automatically recorded in the system.",
+    "k0217": "The owner messages Moka in the clinic website chat.",
+    "k0218": "After the ROI, the booking is registered and the email confirmation with .ics arrives.",
     "k0219": "The system proposes the most suitable appointment based on availability and care type.",
     "k0220": "The system detects urgency, asks key questions, and schedules a priority appointment.",
-    "k0221": "Responds to symptom, vaccine, and availability questions 24/7 in natural language.",
+    "k0221": "Moka answers in your website chat about symptoms, vaccines and availability, in natural language.",
     "k0222": "Differentiates symptoms, accidents, and emergencies from routine inquiries.",
     "k0223": "Collects key information: pet, symptoms, history, and availability.",
-    "k0224": "Suggests the right appointment type: emergency, vaccination, surgery, or check-up.",
-    "k0225": "Sends WhatsApp or email reminders to reduce no-shows.",
+    "k0224": "Suggests the appointment type and the slot that fits; to book, first the ROI calculator.",
+    "k0225": "Email confirmation with an .ics invitation and a reminder before the appointment.",
     "k0226": "Asks the essentials: symptoms, pet (species, age), vaccine history, and owner availability.",
     "k0227": "Fasting, current medication, and pet behavior before scheduling surgery.",
     "k0228": "Severe symptoms or complex cases are escalated immediately.",
@@ -1244,7 +1244,7 @@
     "k0232": "Severe emergencies are prioritized and escalated immediately. The system identifies critical symptoms and proposes urgent care or 24h referral.",
     "k0233": "No. The system collects symptoms, triages urgency, and books appointments with the veterinarian. It does not replace professional diagnosis.",
     "k0234": "Yes. You define your triage protocol, key questions by consultation type (emergency, vaccine, surgery), and communication tone.",
-    "k0235": "Yes. It sends automatic reminders based on each pet's vaccination and deworming schedule.",
+    "k0235": "The verified reminder today is the appointment one, by email with .ics. Vaccine and deworming notices are not announced as a live feature.",
     "k0236": "Yes. You have full visibility and can intervene at any time, especially in sensitive cases.",
     "k0237": "Yes. It is designed for independent veterinary clinics where every inquiry matters and teams are overloaded.",
     "k0238": "Does the system diagnose pets?",
@@ -1262,7 +1262,7 @@
     "k0250": "We adopted a puppy, when should we come in?",
     "k0251": "I forgot this month's appointment for Tico's check-up.",
     "k0252": "A worried owner writes at 2 AM because their dog won't stop vomiting.",
-    "k0253": "After surgery, the system sends medication and follow-up reminders.",
+    "k0253": "After surgery, the owner asks about the check-up and medication.",
     "k0254": "A diabetic cat needs periodic glucose checks.",
     "k0255": "During an annual check-up, a lump is detected and an ultrasound is recommended.",
     "k0256": "A client books grooming, and the system detects that vaccination is due soon.",
@@ -1275,9 +1275,9 @@
     "k0263": "The puppy completes its vaccination schedule on time.",
     "k0264": "Guidance on the first visit, vaccines, and appointment booking.",
     "k0265": "Schedules a consultation for evaluation and possible ultrasound.",
-    "k0266": "Schedules the follow-up appointment and sends automatic reminders.",
-    "k0267": "Sends medication reminders and schedules post-op review.",
-    "k0268": "Sends a reminder and offers several appointment options for vaccination.",
+    "k0266": "Offers the follow-up appointment and sends confirmation and reminder by email with .ics.",
+    "k0267": "Moka gathers the question, refers it to your team and offers a slot for the check-up.",
+    "k0268": "Moka gathers the details, refers the schedule to your team and offers slots for vaccination.",
     "k0269": "Notifies the owner and schedules a call to explain results.",
     "k0270": "Offers to include vaccination in the same visit.",
     "k0271": "Ready to transform your clinic?",

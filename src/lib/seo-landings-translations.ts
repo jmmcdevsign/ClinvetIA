@@ -257,9 +257,9 @@ export const seoLandingTranslationsEn = {
   },
   "chatbot-para-clinicas-veterinarias": {
     title: "A chatbot for veterinary clinics that wants to convert more inquiries into appointments",
-    metaTitle: "Chatbot for veterinary clinics on web and WhatsApp",
+    metaTitle: "Chatbot for veterinary clinics on the web",
     metaDescription:
-      "See how a chatbot for veterinary clinics on web and WhatsApp can go from answering questions to booking appointments with Clinvetia.",
+      "See how Moka, Clinvetia's chat on your website, classifies enquiries without diagnosing and, after the ROI calculator, books a demo or appointment. WhatsApp Business is being activated.",
     heroBadge: "Chatbot for veterinary clinics",
     heroTitle: "Chatbot for veterinary clinics with a focus on appointments and real operations",
     heroDescription:
@@ -283,7 +283,7 @@ export const seoLandingTranslationsEn = {
     useCasesTitle: "Typical uses",
     useCases: [
       { title: "Web inquiries", description: "Turns owners' questions into better worked opportunities." },
-      { title: "WhatsApp and messaging", description: "Replies after hours and prevents inquiry loss." },
+      { title: "WhatsApp Business (being activated)", description: "Channel being activated; today Moka handles enquiries in the website chat." },
       { title: "First filter", description: "Collects information before escalating to reception or the veterinarian." },
     ],
     benefitsTitle: "Benefits for the clinic",
@@ -301,7 +301,7 @@ export const seoLandingTranslationsEn = {
       },
       {
         question: "Can it work on WhatsApp too?",
-        answer: "Yes. One of the strongest use cases is serving owners on messaging channels where response speed matters the most.",
+        answer: "Today Moka handles enquiries in the website chat. WhatsApp Business is being activated and will be announced once tested on a real phone.",
       },
       {
         question: "Does it replace reception?",
@@ -321,13 +321,13 @@ export const seoLandingTranslationsEn = {
   },
   "recordatorios-veterinarios-automaticos": {
     title: "Automatic veterinary reminders to reduce no-shows and strengthen follow-up",
-    metaTitle: "Automatic veterinary reminders for checkups and vaccines",
+    metaTitle: "Veterinary appointment reminders by email with .ics",
     metaDescription:
-      "Clinvetia helps veterinary clinics automate reminders for checkups, vaccines, and follow-up to improve attendance and retention.",
+      "Appointment confirmation and reminder by email with an .ics invitation in Clinvetia: what is live today and what is not announced yet.",
     heroBadge: "Automatic veterinary reminders",
-    heroTitle: "Automatic veterinary reminders with operational and commercial impact",
+    heroTitle: "Appointment reminders by email, connected to your schedule",
     heroDescription:
-      "Reduce no-shows, reinforce preventive care, and free reception from repetitive tasks with smarter reminder flows.",
+      "Today Clinvetia confirms and reminds appointments by email with .ics. Vaccine or follow-up notices are not announced as a live feature.",
     intro:
       "Automatic veterinary reminders are not just about convenience. They directly affect attendance, revenue, and continuity of care. The difference is not sending more messages, but sending the right reminder at the right time and linked to a real workflow.",
     problemTitle: "What happens without a solid reminder system",
@@ -707,11 +707,11 @@ export const seoLandingTranslationsEn = {
     title: "WhatsApp for veterinary clinics that want faster replies and more appointments",
     metaTitle: "WhatsApp for veterinary clinics",
     metaDescription:
-      "Clinvetia helps veterinary clinics use WhatsApp to reply faster, follow up better, and turn more conversations into appointments.",
+      "WhatsApp Business for veterinary clinics is being activated in Clinvetia: today Moka handles enquiries in the website chat, classifies them and offers slots.",
     heroBadge: "WhatsApp for veterinary clinics",
     heroTitle: "WhatsApp for veterinary clinics with a real operational role",
     heroDescription:
-      "Move beyond ad hoc messaging and use WhatsApp as a structured channel for inquiries, follow-up, and appointment closure.",
+      "Current status: WhatsApp Business is being activated and has not been tested on a real phone yet. Today Moka handles enquiries in your website chat.",
     intro:
       "WhatsApp for veterinary clinics works well because owners already use it naturally. The problem is that many clinics handle it as an informal inbox instead of an operational channel tied to care, follow-up, and scheduling.",
     problemTitle: "Where WhatsApp handling usually breaks",
@@ -963,11 +963,11 @@ export const seoLandingTranslationsEn = {
     title: "WhatsApp Business for veterinary clinics with better operational structure",
     metaTitle: "WhatsApp Business for veterinary clinics",
     metaDescription:
-      "Clinvetia helps veterinary clinics use WhatsApp Business with better structure for replies, follow-up, and appointment handling.",
+      "WhatsApp Business for veterinary clinics is being activated in Clinvetia and has not been tested on a real phone yet; today Moka handles enquiries on the web.",
     heroBadge: "WhatsApp Business for veterinary clinics",
     heroTitle: "WhatsApp Business for veterinary clinics with more order and more conversion",
     heroDescription:
-      "Use WhatsApp Business as a real operating channel, not just a messaging inbox, to improve reply speed and appointment closure.",
+      "Current status: channel being activated. Today the verified service is Moka in your website chat, with email confirmation and .ics.",
     intro:
       "WhatsApp Business for veterinary clinics matters because the channel is already where many owners prefer to write. The difference comes from moving beyond reactive messaging into a more structured operating flow.",
     problemTitle: "Where WhatsApp Business usage often falls short",

@@ -327,7 +327,7 @@
       },
       "missed_appointments": {
         "title": "Citas que se escapan",
-        "description": "Tardas 2 horas en responder... Cliente perdido."
+        "description": "Si la respuesta tarda, la consulta se enfría y puede irse a otra clínica."
       },
       "manual_reminders": {
         "title": "Recordatorios manuales",
@@ -338,23 +338,23 @@
   "solution": {
     "badge": "La solución",
     "title": "Sistema de Atención Inteligente",
-    "description": "ClinvetIA no solo responde. Entiende el contexto, verifica tu disponibilidad y cierra la cita sin que nadie intervenga.",
+    "description": "Moka atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica.",
     "features": {
       "understand": {
-        "title": "Comprende consultas veterinarias",
-        "description": "Interpreta síntomas, edad, raza y contexto"
+        "title": "Moka atiende en tu web",
+        "description": "Recoge síntomas, edad, raza y contexto en el chat"
       },
       "agenda": {
-        "title": "Verifica agenda en tiempo real",
-        "description": "Huecos disponibles, cirugías, bloques"
+        "title": "Propone huecos de tu agenda",
+        "description": "Calendario propio con los huecos disponibles"
       },
       "booking": {
-        "title": "Agenda citas automáticamente",
-        "description": "Sin intervención de tu equipo"
+        "title": "Reserva tras el ROI",
+        "description": "Primero la calculadora ROI; después, demo o cita"
       },
       "reminders": {
-        "title": "Recordatorios proactivos",
-        "description": "Wapp, email, SMS automatizados"
+        "title": "Confirmación por correo",
+        "description": "Correo con invitación .ics y recordatorio"
       }
     },
     "stat": "de las consultas llegan fuera de horario. ClinvetIA las atiende",
@@ -362,10 +362,10 @@
     "mock": {
       "example": "“Hola, Toby no quiere comer desde ayer y noto que tiene la tripa muy hinchada y dura al tacto. Me preocupa.”",
       "triage": "Triaje IA",
-      "triage_val": "Síntomas de dolor abdominal y anorexia. Posible obstrucción. Prioridad: Alta.",
+      "triage_val": "Dolor abdominal y falta de apetito. Prioridad alta: derivar a la clínica cuanto antes. Sin diagnóstico.",
       "agenda": "Agenda",
-      "agenda_val": "Hueco de urgencia con el Dr. García a las 16:30. ¿Te va bien?",
-      "confirm": "✓ Cita confirmada para las 16:30. ¡Toby ya está en agenda!"
+      "agenda_val": "Primer hueco prioritario a las 16:30. ¿Te va bien?",
+      "confirm": "✓ Cita reservada para las 16:30. Confirmación enviada por correo con .ics."
     }
   },
   "flow": {
@@ -375,11 +375,11 @@
     "steps": {
       "step1": {
         "title": "Dueño consulta",
-        "description": "WhatsApp 24/7"
+        "description": "Chat de Moka en la web"
       },
       "step2": {
-        "title": "Sistema clasifica",
-        "description": "Triaje automático"
+        "title": "Moka clasifica",
+        "description": "Triaje sin diagnóstico"
       },
       "step3": {
         "title": "Propone opciones",
@@ -387,7 +387,7 @@
       },
       "step4": {
         "title": "Confirma y recuerda",
-        "description": "Cita cerrada + recordatorio"
+        "description": "Correo con .ics + recordatorio"
       }
     }
   },
@@ -397,21 +397,21 @@
     "subtitle": "Más tiempo para lo que importa: tus pacientes.",
     "items": {
       "emergencies": {
-        "title": "Urgencias 24/7",
-        "description": "Nunca más una urgencia sin atender"
+        "title": "Triaje que orienta",
+        "description": "Clasifica y deriva a tu equipo, sin diagnosticar"
       },
       "calls": {
         "title": "Menos llamadas repetitivas",
-        "description": "El sistema hace el trabajo pesado"
+        "description": "Moka recoge lo esencial antes de la cita"
       },
       "owners": {
         "title": "Dueños tranquilos",
-        "description": "Respuesta inmediata, siempre"
+        "description": "Respuesta en el momento en la web"
       }
     }
   },
   "use_cases": {
-    "badge": "Casos reales",
+    "badge": "Casos de uso",
     "title": "Escenarios de uso",
     "subtitle": "ClinvetIA se adapta a todo tipo de clínicas y necesidades.",
     "items": {
@@ -422,12 +422,12 @@
     }
   },
   "roi": {
-    "badge": "El coste de no actuar",
-    "title": "¿Cuántos clientes pierdes?",
+    "badge": "Antes de reservar",
+    "title": "Primero el ROI, después la demo",
     "items": {
-      "immediate": "esperan respuesta inmediata",
-      "lost": "se van tras 24h",
-      "increase": "aumento en consultas"
+      "immediate": "atiende y clasifica en tu web",
+      "lost": "antes de reservar demo o cita",
+      "increase": "confirmación y recordatorio por correo"
     },
     "footer": "Tu equipo se enfoca en las mascotas, no en el teléfono."
   },
@@ -660,7 +660,7 @@
       "items": {
         "chat": {
           "title": "Consulta Inteligente",
-          "description": "Responde consultas sobre síntomas, vacunas y disponibilidad 24/7 en lenguaje natural."
+          "description": "Moka responde en el chat de tu web sobre síntomas, vacunas y disponibilidad, en lenguaje natural."
         },
         "triage": {
           "title": "Clasificación de Urgencias",
@@ -672,21 +672,21 @@
         },
         "booking": {
           "title": "Propuesta de Cita",
-          "description": "Sugiere el tipo de cita correcto: urgencia, vacunación, cirugía o revisión."
+          "description": "Sugiere el tipo de cita y el hueco que encaja; para reservar, primero la calculadora ROI."
         },
         "reminders": {
-          "title": "Recordatorios Automáticos",
-          "description": "Envía recordatorios por WhatsApp o email para reducir ausencias."
+          "title": "Confirmación y recordatorio",
+          "description": "Confirmación por correo con invitación .ics y recordatorio antes de la cita."
         }
       }
     },
     "flow_section": {
       "title": "Flujo sin fricciones",
-      "description": "Desde la consulta del dueño hasta la cita confirmada, sin intervención manual.",
+      "description": "Desde la consulta del dueño hasta la cita confirmada por correo. WhatsApp Business está en activación.",
       "steps": {
         "step1": {
           "title": "Consulta del dueño",
-          "description": "El dueño contacta por WhatsApp o web con su duda o necesidad."
+          "description": "El dueño escribe a Moka en el chat de la web de la clínica."
         },
         "step2": {
           "title": "Clasificación IA",
@@ -698,7 +698,7 @@
         },
         "step4": {
           "title": "Confirmación",
-          "description": "El dueño confirma y la cita se registra automáticamente en el sistema."
+          "description": "Tras el ROI, la reserva queda registrada y llega la confirmación por correo con .ics."
         }
       }
     },
@@ -735,7 +735,7 @@
         },
         "step4": {
           "title": "Confirmar y recordar",
-          "text": "Envía confirmación con detalles (ayuno si aplica, qué traer) y programa recordatorio 24h antes."
+          "text": "Envía la confirmación por correo con invitación .ics y un recordatorio antes de la cita."
         }
       }
     },
@@ -789,7 +789,7 @@
         },
         "3": {
           "q": "¿Funciona para recordatorios de vacunas?",
-          "a": "Sí. Envía recordatorios automáticos basados en el calendario de vacunación y desparasitación de cada mascota."
+          "a": "El recordatorio verificado hoy es el de la cita, por correo con .ics. Los avisos de vacunas y desparasitación no están anunciados como función operativa."
         },
         "4": {
           "q": "¿Puedo revisar las conversaciones?",
@@ -830,9 +830,9 @@
       "post_op": {
         "title": "Post-operatorio",
         "subtitle": "Seguimiento de cirugía",
-        "description": "Tras una cirugía, el sistema envía recordatorios para la medicación y seguimiento.",
+        "description": "Tras una cirugía, el dueño pregunta por la revisión y la medicación.",
         "mensaje": "\"¿Cuándo le toca el antiinflamatorio?\"",
-        "sistema": "Envía recordatorios de medicación y agenda la revisión post-operatoria.",
+        "sistema": "Moka recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
         "resultado": "Recuperación exitosa y el dueño se siente acompañado."
       },
       "chronic_disease": {
@@ -840,7 +840,7 @@
         "subtitle": "Control de diabetes",
         "description": "Un gato diabético necesita controles periódicos de glucosa.",
         "mensaje": "\"Se me ha olvidado la cita de este mes para el control de Tico.\"",
-        "sistema": "Agenda la cita de control y envía recordatorios automáticos.",
+        "sistema": "Propone la cita de control y envía confirmación y recordatorio por correo con .ics.",
         "resultado": "Control riguroso de la enfermedad y mejora de la calidad de vida."
       },
       "vaccination": {
@@ -848,7 +848,7 @@
         "subtitle": "Recordatorio de vacunas",
         "description": "El sistema avisa de que a un cachorro le toca la siguiente dosis de la vacuna.",
         "mensaje": "\"¡No me acordaba! ¿Cuándo podemos ir?\"",
-        "sistema": "Envía un recordatorio y ofrece varias opciones de cita para la vacunación.",
+        "sistema": "Moka recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
         "resultado": "El cachorro completa su pauta de vacunación a tiempo."
       },
       "early_detection": {
@@ -1035,8 +1035,8 @@
     "k0023": "Nueva Generación de IA Veterinaria",
     "k0024": "Sistema de ",
     "k0025": "Atención Inteligente",
-    "k0026": "No es un chatbot. Es un sistema que entiende consultas, clasifica urgencias,",
-    "k0027": "verifica disponibilidad y agenda citas.",
+    "k0026": "Moka atiende en el chat de tu web, clasifica consultas sin diagnosticar,",
+    "k0027": "propone huecos y reserva tras el ROI.",
     "k0028": "El problema",
     "k0029": "¿Te resulta familiar?",
     "k0030": "Estas situaciones ocurren cada día en clínicas veterinarias.",
@@ -1045,60 +1045,60 @@
     "k0033": "Recepción desbordada",
     "k0034": "Tu equipo atiende consultas... Cada interrupción suma minutos.",
     "k0035": "Citas que se escapan",
-    "k0036": "Tardas 2 horas en responder... Cliente perdido.",
+    "k0036": "Si la respuesta tarda, la consulta se enfría y puede irse a otra clínica.",
     "k0037": "Recordatorios manuales",
     "k0038": "Todo requiere llamadas... depende de la memoria.",
     "k0039": "La solución",
     "k0040": "Sistema de Atención Inteligente",
-    "k0041": "ClinvetIA no solo responde. Entiende el contexto, verifica tu disponibilidad y cierra la cita sin que nadie intervenga.",
-    "k0042": "Comprende consultas veterinarias",
-    "k0043": "Interpreta síntomas, edad, raza y contexto",
-    "k0044": "Verifica agenda en tiempo real",
-    "k0045": "Huecos disponibles, cirugías, bloques",
-    "k0046": "Agenda citas automáticamente",
-    "k0047": "Sin intervención de tu equipo",
-    "k0048": "Recordatorios proactivos",
-    "k0049": "Wapp, email, SMS automatizados",
+    "k0041": "Moka atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica.",
+    "k0042": "Moka atiende en tu web",
+    "k0043": "Recoge síntomas, edad, raza y contexto en el chat",
+    "k0044": "Propone huecos de tu agenda",
+    "k0045": "Calendario propio con los huecos disponibles",
+    "k0046": "Reserva tras el ROI",
+    "k0047": "Primero la calculadora ROI; después, demo o cita",
+    "k0048": "Confirmación por correo",
+    "k0049": "Correo con invitación .ics y recordatorio",
     "k0050": "de las consultas llegan fuera de horario. ClinvetIA las atiende",
     "k0051": "inmediatamente",
     "k0052": "“Hola, Toby no quiere comer desde ayer y noto que tiene la tripa muy hinchada y dura al tacto. Me preocupa.”",
     "k0053": "Triaje IA",
-    "k0054": "Síntomas de dolor abdominal y anorexia. Posible obstrucción. Prioridad: Alta.",
+    "k0054": "Dolor abdominal y falta de apetito. Prioridad alta: derivar a la clínica cuanto antes. Sin diagnóstico.",
     "k0055": "Agenda",
-    "k0056": "Hueco de urgencia con el Dr. García a las 16:30. ¿Te va bien?",
-    "k0057": "✓ Cita confirmada para las 16:30. ¡Toby ya está en agenda!",
+    "k0056": "Primer hueco prioritario a las 16:30. ¿Te va bien?",
+    "k0057": "✓ Cita reservada para las 16:30. Confirmación enviada por correo con .ics.",
     "k0058": "El flujo",
     "k0059": "Flujo sin fricciones",
     "k0060": "Desde que el dueño contacta hasta que la cita está confirmada.",
     "k0061": "Dueño consulta",
-    "k0062": "WhatsApp 24/7",
-    "k0063": "Sistema clasifica",
-    "k0064": "Triaje automático",
+    "k0062": "Chat de Moka en la web",
+    "k0063": "Moka clasifica",
+    "k0064": "Triaje sin diagnóstico",
     "k0065": "Propone opciones",
     "k0066": "Huecos disponibles",
     "k0067": "Confirma y recuerda",
-    "k0068": "Cita cerrada + recordatorio",
+    "k0068": "Correo con .ics + recordatorio",
     "k0069": "Beneficios",
     "k0070": "Beneficios operativos",
     "k0071": "Más tiempo para lo que importa: tus pacientes.",
-    "k0072": "Urgencias 24/7",
-    "k0073": "Nunca más una urgencia sin atender",
+    "k0072": "Triaje que orienta",
+    "k0073": "Clasifica y deriva a tu equipo, sin diagnosticar",
     "k0074": "Menos llamadas repetitivas",
-    "k0075": "El sistema hace el trabajo pesado",
+    "k0075": "Moka recoge lo esencial antes de la cita",
     "k0076": "Dueños tranquilos",
-    "k0077": "Respuesta inmediata, siempre",
-    "k0078": "Casos reales",
+    "k0077": "Respuesta en el momento en la web",
+    "k0078": "Casos de uso",
     "k0079": "Escenarios de uso",
     "k0080": "ClinvetIA se adapta a todo tipo de clínicas y necesidades.",
     "k0081": "Urgencias Nocturnas",
     "k0082": "Medicina Preventiva",
     "k0083": "Tratamientos Crónicos",
     "k0084": "Múltiples Servicios",
-    "k0085": "El coste de no actuar",
-    "k0086": "¿Cuántos clientes pierdes?",
-    "k0087": "esperan respuesta inmediata",
-    "k0088": "se van tras 24h",
-    "k0089": "aumento en consultas",
+    "k0085": "Antes de reservar",
+    "k0086": "Primero el ROI, después la demo",
+    "k0087": "atiende y clasifica en tu web",
+    "k0088": "antes de reservar demo o cita",
+    "k0089": "confirmación y recordatorio por correo",
     "k0090": "Tu equipo se enfoca en las mascotas, no en el teléfono.",
     "k0091": "¿Listo para transformar la atención de tu clínica?",
     "k0092": "Reserva una demo personalizada y descubre cómo ClinvetIA puede aumentar tu capacidad de atención.",
@@ -1198,7 +1198,7 @@
     "k0186": "Propuesta de cita",
     "k0187": "Proponer cita veterinaria",
     "k0188": "Recoger información clave",
-    "k0189": "Recordatorios Automáticos",
+    "k0189": "Confirmación y recordatorio",
     "k0190": "Análisis de Resultados",
     "k0191": "Comunicación Proactiva",
     "k0192": "Urgencia de medianoche",
@@ -1226,15 +1226,15 @@
     "k0214": "CTA con un único botón de acción.",
     "k0215": "Versión completa con encabezado de sección, badge y descripción — lista para integrar en cualquier página.",
     "k0216": "ClinvetIA analiza el mensaje y clasifica: urgencia, sintomatología o consulta general.",
-    "k0217": "El dueño contacta por WhatsApp o web con su duda o necesidad.",
-    "k0218": "El dueño confirma y la cita se registra automáticamente en el sistema.",
+    "k0217": "El dueño escribe a Moka en el chat de la web de la clínica.",
+    "k0218": "Tras el ROI, la reserva queda registrada y llega la confirmación por correo con .ics.",
     "k0219": "El sistema propone la cita más adecuada según disponibilidad y tipo de atención.",
     "k0220": "El sistema detecta la urgencia, hace preguntas clave y agenda una cita prioritaria.",
-    "k0221": "Responde consultas sobre síntomas, vacunas y disponibilidad 24/7 en lenguaje natural.",
+    "k0221": "Moka responde en el chat de tu web sobre síntomas, vacunas y disponibilidad, en lenguaje natural.",
     "k0222": "Diferencia de síntomas, accidentes y emergencias de consultas rutinarias.",
     "k0223": "Recoge información clave: mascota, síntomas, historial y disponibilidad.",
-    "k0224": "Sugiere el tipo de cita correcto: urgencia, vacunación, cirugía o revisión.",
-    "k0225": "Envía recordatorios por WhatsApp o email para reducir ausencias.",
+    "k0224": "Sugiere el tipo de cita y el hueco que encaja; para reservar, primero la calculadora ROI.",
+    "k0225": "Confirmación por correo con invitación .ics y recordatorio antes de la cita.",
     "k0226": "Pregunta lo esencial: síntomas, mascota (especie, edad), historial de vacunas, y disponibilidad del dueño.",
     "k0227": "Ayuno, medicación actual, comportamiento de la mascota antes de agendar cirugía.",
     "k0228": "Síntomas graves o casos complejos se derivan inmediatamente.",
@@ -1244,7 +1244,7 @@
     "k0232": "Las urgencias graves se priorizan y derivan inmediatamente. El sistema identifica síntomas críticos y propone cita urgente o deriva a atención 24h.",
     "k0233": "No. El sistema recoge síntomas, clasifica urgencias y agenda cita con el veterinario. No sustituye el diagnóstico profesional.",
     "k0234": "Sí. Defines tu protocolo de triaje, preguntas clave por tipo de consulta (urgencia, vacuna, cirugía) y tono de comunicación.",
-    "k0235": "Sí. Envía recordatorios automáticos basados en el calendario de vacunación y desparasitación de cada mascota.",
+    "k0235": "El recordatorio verificado hoy es el de la cita, por correo con .ics. Los avisos de vacunas y desparasitación no están anunciados como función operativa.",
     "k0236": "Sí. Tienes visibilidad completa y puedes intervenir en cualquier momento, especialmente en casos sensibles.",
     "k0237": "Sí. Está diseñado para veterinarias independientes donde cada consulta cuenta y el equipo está saturado.",
     "k0238": "¿El sistema diagnostica a las mascotas?",
@@ -1262,7 +1262,7 @@
     "k0250": "Hemos adoptado un cachorro, ¿cuándo tenemos que ir?",
     "k0251": "Se me ha olvidado la cita de este mes para el control de Tico.",
     "k0252": "Un dueño preocupado escribe a las 2 AM porque su perro no para de vomitar.",
-    "k0253": "Tras una cirugía, el sistema envía recordatorios para la medicación y seguimiento.",
+    "k0253": "Tras una cirugía, el dueño pregunta por la revisión y la medicación.",
     "k0254": "Un gato diabético necesita controles periódicos de glucosa.",
     "k0255": "En una revisión anual, se detecta un bulto y se recomienda ecografía.",
     "k0256": "Un cliente agenda peluquería, y el sistema detecta que la vacuna está próxima.",
@@ -1275,9 +1275,9 @@
     "k0263": "El cachorro completa su pauta de vacunación a tiempo.",
     "k0264": "Guía sobre la primera visita, vacunas y agenda la cita.",
     "k0265": "Agenda una consulta para evaluación y posible ecografía.",
-    "k0266": "Agenda la cita de control y envía recordatorios automáticos.",
-    "k0267": "Envía recordatorios de medicación y agenda la revisión post-operatoria.",
-    "k0268": "Envía un recordatorio y ofrece varias opciones de cita para la vacunación.",
+    "k0266": "Propone la cita de control y envía confirmación y recordatorio por correo con .ics.",
+    "k0267": "Moka recoge la duda, la deriva a tu equipo y propone hueco para la revisión.",
+    "k0268": "Moka recoge los datos, deriva la pauta a tu equipo y propone huecos para la vacunación.",
     "k0269": "Notifica al dueño y agenda una llamada para explicar los resultados.",
     "k0270": "Ofrece añadir la vacunación en la misma visita.",
     "k0271": "¿Listo para transformar tu clínica?",

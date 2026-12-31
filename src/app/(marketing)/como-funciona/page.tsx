@@ -46,13 +46,13 @@ const steps = [
   },
   {
     title: "Proponer cita veterinaria",
-    text: "Sugiere cita urgente, vacunación, revisión o cirugía según el caso, siempre con confirmación.",
+    text: "Tras la calculadora ROI, sugiere el tipo de cita y el hueco según el caso, siempre con confirmación del dueño.",
     icon: Calendar,
     color: "accent",
   },
   {
     title: "Confirmar y recordar",
-    text: "Envía confirmación con detalles (ayuno si aplica, qué traer) y programa recordatorio 24h antes.",
+    text: "Envía la confirmación por correo con invitación .ics y un recordatorio antes de la cita.",
     icon: CheckCircle2,
     color: "primary",
   },
@@ -88,19 +88,19 @@ const faqs = [
   },
   {
     q: "¿Qué pasa con urgencias reales?",
-    a: "Las urgencias graves se priorizan y derivan inmediatamente. El sistema identifica síntomas críticos y propone cita urgente o deriva a atención 24h.",
+    a: "Moka prioriza los síntomas que suenan graves, los deriva a tu equipo y propone el primer hueco prioritario. No atiende urgencias clínicas ni sustituye a un servicio de urgencias: ante una emergencia, el dueño debe acudir a la clínica o a urgencias veterinarias.",
   },
   {
     q: "¿Se adapta al protocolo de mi clínica?",
-    a: "Sí. Defines tu protocolo de triaje, preguntas clave por tipo de consulta (urgencia, vacuna, cirugía) y tono de comunicación.",
+    a: "Moka sigue la base del producto y los datos de tu clínica; en la demo revisamos qué preguntas y tono encajan con tu protocolo.",
   },
   {
     q: "¿Funciona para recordatorios de vacunas?",
-    a: "Sí. Envía recordatorios automáticos basados en el calendario de vacunación y desparasitación de cada mascota.",
+    a: "El recordatorio verificado hoy es el de la cita, por correo con .ics. Los avisos de vacunas y desparasitación no están anunciados como función operativa.",
   },
   {
     q: "¿Puedo revisar las conversaciones?",
-    a: "Sí. Tienes visibilidad completa y puedes intervenir en cualquier momento, especialmente en casos sensibles.",
+    a: "Sí, desde el dashboard con roles tu equipo puede revisar la actividad y retomar los casos sensibles.",
   },
   {
     q: "¿Sirve para clínicas pequeñas?",
@@ -153,7 +153,7 @@ export default function ComoFuncionaPage() {
               transition={{ delay: 0.3 }}
               className="mx-auto max-w-2xl text-lg text-muted-foreground"
             >
-              Un flujo claro para atender consultas sobre mascotas, clasificar urgencias y agendar citas sin sobrecargar al equipo.
+              Un flujo claro: Moka atiende en tu web, clasifica sin diagnosticar, propone hueco tras el ROI y confirma por correo con .ics.
             </motion.p>
           </div>
         </div>
@@ -215,7 +215,7 @@ export default function ComoFuncionaPage() {
                 <ul className="space-y-4">
                   {[
                     "El veterinario decide qué casos revisar y cuándo intervenir directamente.",
-                    "Síntomas graves o casos complejos se derivan inmediatamente.",
+                    "Los síntomas que suenan graves se priorizan y se derivan a tu equipo.",
                     "El sistema no diagnostica: guía al dueño y agenda con el profesional.",
                     "El tono se adapta a dueños preocupados, con empatía y profesionalidad.",
                   ].map((item, idx) => (

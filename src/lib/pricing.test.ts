@@ -10,19 +10,20 @@ describe("planes de precios", () => {
     expect(pricingPlans[1]).toMatchObject({ id: "estandar", priceEurPerMonth: 297 })
   })
 
-  it("solo promete triaje, agenda y recordatorios, sin WhatsApp operativo", () => {
+  it("ambos planes comparten el mismo núcleo real, sin WhatsApp ni SMS", () => {
     const allowed = [
-      "Triaje de consultas con IA",
-      "Agenda y gestión de citas",
-      "Recordatorios automáticos",
-      "Todo lo del plan Piloto",
+      "Moka, chat con IA en tu web",
+      "Triaje de consultas sin diagnóstico",
+      "Agenda con calendario propio",
+      "Confirmación y recordatorio por correo con .ics",
+      "Dashboard con roles para tu equipo",
     ]
     for (const plan of pricingPlans) {
-      for (const feature of plan.features) {
-        expect(allowed).toContain(feature)
-      }
+      expect(plan.features).toEqual(allowed)
     }
-    expect(JSON.stringify(pricingPlans)).not.toMatch(/whatsapp/i)
+    expect(JSON.stringify(pricingPlans)).not.toMatch(/whatsapp|sms/i)
+    expect(pricingPlans[0].description).toContain("Precio de entrada")
+    expect(pricingPlans[1].description).toContain("mismo núcleo que Piloto")
   })
 
   it("el plan Estándar es el destacado e incluye todo lo del Piloto", () => {

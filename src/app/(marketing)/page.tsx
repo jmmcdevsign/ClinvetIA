@@ -1,8 +1,7 @@
 "use client"
 
-import { useRef, useEffect, useState } from "react"
 import Link from "next/link"
-import { motion, useInView } from "framer-motion"
+import { motion } from "framer-motion"
 import Image from "next/image"
 import {
   CalendarDays, Sparkles, Moon, Phone, Clock,
@@ -37,28 +36,28 @@ const staggerContainer = {
 const PROBLEMA_CARDS = [
   { icon: Moon,  title: "Urgencias nocturnas perdidas", description: "Un dueño escribe a las 23h. Si tú no estás, alguien más la atiende." },
   { icon: Phone, title: "Recepción desbordada",         description: "Tu equipo atiende consultas... Cada interrupción suma minutos." },
-  { icon: Clock, title: "Citas que se escapan",         description: "Tardas 2 horas en responder... Cliente perdido." },
+  { icon: Clock, title: "Citas que se escapan",         description: "Si la respuesta tarda, la consulta se enfría y puede irse a otra clínica." },
   { icon: Bell,  title: "Recordatorios manuales",       description: "Todo requiere llamadas... depende de la memoria." }
 ] as const
 
 const SOLUCION_FEATURES = [
-  { title: "Comprende consultas veterinarias", description: "Interpreta síntomas, edad, raza y contexto" },
-  { title: "Verifica agenda en tiempo real",    description: "Huecos disponibles, cirugías, bloques" },
-  { title: "Agenda citas automáticamente",      description: "Sin intervención de tu equipo" },
-  { title: "Recordatorios proactivos",          description: "Wapp, email, SMS automatizados" }
+  { title: "Moka atiende en tu web", description: "Recoge síntomas, edad, raza y contexto en el chat" },
+  { title: "Propone huecos de tu agenda",       description: "Calendario propio con los huecos disponibles" },
+  { title: "Reserva tras el ROI",               description: "Primero la calculadora ROI; después, demo o cita" },
+  { title: "Confirmación por correo",           description: "Correo con invitación .ics y recordatorio" }
 ] as const
 
 const FLUJO_PASOS = [
-  { n: "01", title: "Dueño consulta", description: "WhatsApp 24/7" },
-  { n: "02", title: "Sistema clasifica", description: "Triaje automático" },
+  { n: "01", title: "Dueño consulta", description: "Chat de Moka en la web" },
+  { n: "02", title: "Moka clasifica", description: "Triaje sin diagnóstico" },
   { n: "03", title: "Propone opciones", description: "Huecos disponibles" },
-  { n: "04", title: "Confirma y recuerda", description: "Cita cerrada + recordatorio" }
+  { n: "04", title: "Confirma y recuerda", description: "Correo con .ics + recordatorio" }
 ] as const
 
 const BENEFICIOS = [
-  { icon: Brain, title: "Urgencias 24/7", description: "Nunca más una urgencia sin atender", color: "primary" },
-  { icon: Phone, title: "Menos llamadas repetitivas", description: "El sistema hace el trabajo pesado", color: "secondary" },
-  { icon: Heart, title: "Dueños tranquilos", description: "Respuesta inmediata, siempre", color: "primary" }
+  { icon: Brain, title: "Triaje que orienta", description: "Clasifica y deriva a tu equipo, sin diagnosticar", color: "primary" },
+  { icon: Phone, title: "Menos llamadas repetitivas", description: "Moka recoge lo esencial antes de la cita", color: "secondary" },
+  { icon: Heart, title: "Dueños tranquilos", description: "Respuesta en el momento en la web", color: "primary" }
 ] as const
 
 const ESCENARIOS = [
@@ -69,9 +68,9 @@ const ESCENARIOS = [
 ] as const
 
 const ROI_DATOS = [
-  { value: "80%", label: "esperan respuesta inmediata", color: "primary" as const },
-  { value: "67%", label: "se van tras 24h", color: "secondary" as const },
-  { value: "+35%", label: "aumento en consultas", color: "accent" as const }
+  { value: "Moka", label: "atiende y clasifica en tu web", color: "primary" as const },
+  { value: "ROI", label: "antes de reservar demo o cita", color: "secondary" as const },
+  { value: ".ics", label: "confirmación y recordatorio por correo", color: "accent" as const }
 ] as const
 
 const SEO_CLUSTER_ITEMS = [
@@ -126,7 +125,7 @@ const SEO_CLUSTER_ITEMS = [
   {
     href: "/whatsapp-para-clinicas-veterinarias",
     title: "WhatsApp para clínicas veterinarias",
-    description: "Empuja uno de los canales con más intención hacia seguimiento y cierre de citas.",
+    description: "Canal en activación: cómo encajará WhatsApp Business con Moka.",
     icon: MessageCircleMore,
   },
   {
@@ -149,46 +148,10 @@ const SEO_CLUSTER_ITEMS = [
   },
 ] as const
 
-function AnimatedNumber({ value, className }: { value: string; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const [displayValue, setDisplayValue] = useState(value)
-
-  useEffect(() => {
-    if (!isInView) return
-
-    const isNegative = value.startsWith("+")
-    const numStr = value.replace(/[+%]/g, "")
-    const target = parseFloat(numStr)
-    const hasDecimal = numStr.includes(".")
-
-    let start: number | null = null
-    const duration = 1500
-
-    function animate(timestamp: number) {
-      if (!start) start = timestamp
-      const progress = Math.min((timestamp - start) / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      const current = target * eased
-      const formatted = hasDecimal ? current.toFixed(1) : Math.round(current).toString()
-      const prefix = isNegative ? "+" : ""
-      setDisplayValue(`${prefix}${formatted}%`)
-
-      if (progress < 1) {
-        requestAnimationFrame(animate)
-      }
-    }
-
-    requestAnimationFrame(animate)
-  }, [isInView, value])
-
-  return <span ref={ref} className={className}>{displayValue}</span>
-}
-
 const SOLUCION_MOCK_STEPS = [
-  { label: "Triaje IA", value: "Síntomas de dolor abdominal y anorexia. Posible obstrucción. Prioridad: Alta.", color: "text-secondary" },
-  { label: "Agenda", value: "Hueco de urgencia con el Dr. García a las 16:30. ¿Te va bien?", color: "text-success" },
-  { label: "", value: "✓ Cita confirmada para las 16:30. ¡Toby ya está en agenda!", color: "text-primary font-bold" }
+  { label: "Triaje IA", value: "Dolor abdominal y falta de apetito. Prioridad alta: derivar a la clínica cuanto antes. Sin diagnóstico.", color: "text-secondary" },
+  { label: "Agenda", value: "Primer hueco prioritario a las 16:30. ¿Te va bien?", color: "text-success" },
+  { label: "", value: "✓ Cita reservada para las 16:30. Confirmación enviada por correo con .ics.", color: "text-primary font-bold" }
 ] as const
 
 function Section({ id, children, className }: { id: string; children: React.ReactNode; className?: string }) {
@@ -257,9 +220,9 @@ export default function MarketingPage() {
                     </span>
                   </motion.h1>
           <motion.p variants={fadeUp} className="mt-6 text-lg text-muted-foreground sm:text-xl">
-            <TranslatableText text="No es un chatbot. Es un sistema que entiende consultas, clasifica urgencias," />
+            <TranslatableText text="Moka atiende en el chat de tu web, clasifica consultas sin diagnosticar," />
             <br className="hidden sm:block" />
-            <TranslatableText text="verifica disponibilidad y agenda citas." />
+            <TranslatableText text="propone huecos y reserva tras el ROI." />
           </motion.p>
           <motion.div variants={fadeUp} className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto">
             <Button size="lg" asChild>
@@ -310,7 +273,7 @@ export default function MarketingPage() {
               <TranslatableText text="Sistema de Atención Inteligente" />
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              <TranslatableText text="Clinvetia no solo responde. Entiende el contexto, verifica tu disponibilidad y cierra la cita sin que nadie intervenga." lines={2} />
+              <TranslatableText text="Moka atiende en tu web, entiende el contexto, clasifica la consulta y propone hueco; tu equipo mantiene la decisión clínica." lines={2} />
             </p>
             <ul className="mt-8 space-y-4">
               {SOLUCION_FEATURES.map((feat) => (
@@ -327,9 +290,7 @@ export default function MarketingPage() {
               <div className="flex items-center gap-3">
                 <Icon icon={AlertCircle} size="sm" variant="primary" />
                 <p className="text-sm">
-                  <span className="font-bold text-primary">40%</span>{" "}
-                  <TranslatableText text="de las consultas llegan fuera de horario. Clinvetia las atiende" />{" "}
-                  <span className="font-bold text-foreground"><TranslatableText text="inmediatamente" /></span>.
+                  <TranslatableText text="Fuera de horario, Moka sigue atendiendo en tu web: clasifica la consulta y deja la cita propuesta para tu equipo. WhatsApp Business está en activación." />
                 </p>
               </div>
             </div>
@@ -418,7 +379,7 @@ export default function MarketingPage() {
       {/* ESCENARIOS */}
       <Section id="escenarios">
         <div className="mx-auto max-w-4xl text-center">
-          <SectionHeader badge="Casos reales" title="Escenarios de uso" subtitle="Clinvetia se adapta a todo tipo de clínicas y necesidades." />
+          <SectionHeader badge="Casos de uso" title="Escenarios de uso" subtitle="Clinvetia se adapta a todo tipo de clínicas y necesidades." />
           <div className="flex w-full flex-col gap-3 md:grid md:grid-cols-2 md:mx-auto md:max-w-2xl">
             {ESCENARIOS.map((esc, idx) => (
               <motion.div key={esc.label} {...fadeUp} transition={{ delay: idx * 0.05 }}>
@@ -435,11 +396,11 @@ export default function MarketingPage() {
       {/* ROI */}
       <Section id="roi">
         <div className="mx-auto max-w-4xl text-center">
-          <SectionHeader badge="El coste de no actuar" title="¿Cuántos clientes pierdes?" />
+          <SectionHeader badge="Antes de reservar" title="Primero el ROI, después la demo" subtitle="Sin cifras inventadas: calcula el retorno con los datos de tu clínica." />
           <div className="mb-10 grid gap-6 sm:grid-cols-3">
             {ROI_DATOS.map((roi, idx) => (
               <motion.div key={roi.label} {...fadeUp} transition={{ delay: idx * 0.1 }} className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-lg p-8">
-                <div className={cn("mb-2 text-5xl font-bold", roi.color === "primary" && "text-primary", roi.color === "secondary" && "text-secondary", roi.color === "accent" && "text-success")}><AnimatedNumber value={roi.value} /></div>
+                <div className={cn("mb-2 text-5xl font-bold", roi.color === "primary" && "text-primary", roi.color === "secondary" && "text-secondary", roi.color === "accent" && "text-success")}><TranslatableText text={roi.value} /></div>
                 <div className="text-sm text-muted-foreground"><TranslatableText text={roi.label} /></div>
               </motion.div>
             ))}
