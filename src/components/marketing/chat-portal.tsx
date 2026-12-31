@@ -1086,6 +1086,7 @@ export function ChatPortal() {
             </DialogDescription>
           </DialogHeader>
           <BookingCalendar
+            locale={locale}
             embedded
             mode={calendarMode}
             rescheduleTarget={rescheduleTarget}

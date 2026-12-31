@@ -36,6 +36,7 @@ import { storage } from "@/lib/storage"
 import { ApiError, createBooking, getActiveBookingBySession, getAvailability, getBooking, rescheduleBooking } from "@/lib/api"
 import { BookingWizard, type BookingWizardSubmitPayload } from "@/components/scheduling/BookingWizard"
 import { getRecaptchaToken } from "@/lib/recaptcha-client"
+import { bookingSubmitErrorMessage, resolveBookingSessionToken, type BookingLocale } from "@/lib/booking-flow"
 
 // ── Datos ──────────────────────────────────────────────────────────────────────
 
@@ -376,6 +377,7 @@ export interface BookingCalendarProps {
     duration?: number
   } | null
   onRescheduled?: (date: Date, time: string, duration: number) => void
+  locale?: BookingLocale
 }
 
 export function BookingCalendar({
@@ -385,6 +387,7 @@ export function BookingCalendar({
   mode = "create",
   rescheduleTarget = null,
   onRescheduled,
+  locale = "es",
 }: BookingCalendarProps) {
   const router = useRouter()
   const today = new Date()
@@ -689,12 +692,16 @@ export function BookingCalendar({
       }
 
       const store = useROIStore.getState()
+      const sessionToken = resolveBookingSessionToken(
+        store.accessToken,
+        storage.get<string | null>("local", "roi_access_token", null),
+      )
       const recaptchaToken = await getRecaptchaToken("booking_create")
       const response = await createBooking({
         date: formatLocalDateKey(payload.date),
         time: payload.time,
         duration: finalDuration,
-        sessionToken: store.accessToken ?? null,
+        sessionToken,
         recaptchaToken,
       })
 
@@ -718,7 +725,7 @@ export function BookingCalendar({
       setDesktopStep("success")
 
       setTimeout(() => {
-        const sessionToken = store.accessToken ?? store.token ?? ""
+        const sessionToken = resolveBookingSessionToken(store.accessToken, storage.get<string | null>("local", "roi_access_token", null)) ?? ""
         const params = new URLSearchParams({
           booking_id: response.bookingId,
         })
@@ -727,7 +734,7 @@ export function BookingCalendar({
         router.push(`/contacto?${params.toString()}`)
       }, 2500)
     } catch (error) {
-      const message = error instanceof Error ? error.message : "No se pudo confirmar la reserva"
+      const message = bookingSubmitErrorMessage(error, locale)
       if (error instanceof ApiError && error.status === 409 && message.includes("Ya tienes una demo reservada activa")) {
         const data = error.data as { bookingId?: string } | null
         setDuplicateBookingDialogBookingId(data?.bookingId ?? null)
@@ -826,10 +833,12 @@ export function BookingCalendar({
                   exit={{ opacity: 0, y: -8 }}
                 >
                   <BookingWizard
-                    title={isRescheduleMode ? "Reagenda tu cita" : "Reserva tu cita"}
-                    subtitle={isRescheduleMode ? "Selecciona un nuevo día y hora para tu videollamada" : "Selecciona un día, elige hora y confirma tu videollamada"}
-                    confirmCtaLabel={isRescheduleMode ? "Confirmar cambio" : "Confirmar cita"}
-                    confirmingLabel={isRescheduleMode ? "Reagendando..." : "Confirmando..."}
+                    locale={locale}
+                    externalError={submitError}
+                    title={locale === "en" ? (isRescheduleMode ? "Reschedule your appointment" : "Book your appointment") : isRescheduleMode ? "Reagenda tu cita" : "Reserva tu cita"}
+                    subtitle={locale === "en" ? (isRescheduleMode ? "Select a new day and time for your video call" : "Select a day, choose a time and confirm your video call") : isRescheduleMode ? "Selecciona un nuevo día y hora para tu videollamada" : "Selecciona un día, elige hora y confirma tu videollamada"}
+                    confirmCtaLabel={locale === "en" ? (isRescheduleMode ? "Confirm change" : "Confirm appointment") : isRescheduleMode ? "Confirmar cambio" : "Confirmar cita"}
+                    confirmingLabel={locale === "en" ? (isRescheduleMode ? "Rescheduling..." : "Confirming...") : isRescheduleMode ? "Reagendando..." : "Confirmando..."}
                     initialDate={selectedDate}
                     initialTime={selectedTime}
                     initialDuration={duration}
