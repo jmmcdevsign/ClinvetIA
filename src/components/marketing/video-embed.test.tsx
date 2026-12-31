@@ -159,4 +159,22 @@ describe("VideoEmbed", () => {
     expect(stage).toHaveAttribute("data-video-immersive", "false")
     expect(document.body.style.overflow).not.toBe("hidden")
   })
+
+  it("shows pointer cursor on every player control", () => {
+    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+      configurable: true,
+      value: vi.fn().mockResolvedValue(undefined),
+    })
+    render(<VideoEmbed video={{ ...base, format: "long", youtubeId: "abc123" }} />)
+    // Pantalla de play/pause, play/pause, mute y pantalla completa.
+    for (const button of screen.getAllByRole("button")) {
+      expect(button.className).toContain("cursor-pointer")
+    }
+    expect(screen.getByLabelText(/volumen/i).className).toContain("cursor-pointer")
+    // El botón cerrar solo aparece en pantalla completa.
+    fireEvent.click(screen.getByRole("button", { name: /pantalla completa/i }))
+    expect(
+      screen.getByRole("button", { name: /cerrar pantalla completa/i }).className,
+    ).toContain("cursor-pointer")
+  })
 })
