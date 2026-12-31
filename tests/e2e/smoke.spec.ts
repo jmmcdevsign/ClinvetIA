@@ -262,7 +262,7 @@ test("escenarios desktop hover overlay scrolls internally instead of cutting tex
     el.scrollTop = el.scrollHeight
   })
   const resultado = overlay.getByText(
-    "El perro es atendido a primera hora, evitando complicaciones.",
+    "La clínica recibe el caso clasificado y decide la atención.",
   )
   await expect(resultado).toBeVisible()
   const resultadoBox = await resultado.boundingBox()
