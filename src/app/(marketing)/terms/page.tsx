@@ -50,6 +50,14 @@ const sections = [
     content: "El blog puede enlazar a los perfiles de Clinvetia en Instagram y Facebook, donde se publican los vídeos cortos de cada tema. Esos servicios se rigen por sus propias condiciones y políticas de privacidad."
   },
   {
+    title: "Planes, precio e IVA (B2B)",
+    content: "Clinvetia se contrata entre empresas o profesionales. Plan Piloto: 149 €/mes, limitado a 1 sede, 1 agenda y hasta 3 usuarios, con estadísticas esenciales y sin recordatorio previo ni gestión avanzada. Plan Estándar: 297 €/mes, usuarios sin límite, recordatorio, estadísticas completas y gestión avanzada. Precios sin IVA; el IVA aplicable se añade en la factura según la normativa vigente y los datos fiscales facilitados por la clínica."
+  },
+  {
+    title: "Pago y facturación",
+    content: "El pago se realiza por suscripción mensual mediante Stripe. La clínica facilita nombre, correo de facturación y NIF/CIF veraces para la emisión de la factura. Si un pago falla, Clinvetia puede suspender el acceso tras aviso hasta regularizarlo."
+  },
+  {
     title: "Cancelación",
     content: "Puedes cancelar tu suscripción en cualquier momento. El acceso al servicio se mantendrá activo hasta el final del periodo de facturación actual."
   }

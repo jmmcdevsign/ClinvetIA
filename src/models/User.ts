@@ -8,6 +8,7 @@ const UserSchema = new Schema(
     role: { type: String, enum: [...ADMIN_ROLES], required: true },
     passwordHash: { type: String, required: true },
     status: { type: String, enum: ["active", "disabled"], default: "active" },
+    clinicId: { type: Schema.Types.ObjectId, ref: "Clinic" },
   },
   { timestamps: true }
 )
