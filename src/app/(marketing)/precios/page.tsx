@@ -106,7 +106,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         </ul>
       ) : null}
 
-      <div className="mt-auto pt-9">
+      <div className="mt-auto flex flex-col gap-3 pt-9">
         <Button
           variant={plan.featured ? "secondary" : "default"}
           size="lg"
@@ -116,6 +116,11 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
           <Link href="/demo" aria-label={`Reservar demo del plan ${plan.name}`}>
             <TranslatableText text="Reservar demo" />
             <Icon icon={ArrowRight} size="sm" aria-hidden />
+          </Link>
+        </Button>
+        <Button variant="outline" size="lg" className="w-full cursor-pointer" asChild>
+          <Link href={`/contratar?plan=${plan.id}`} aria-label={`Contratar plan ${plan.name}`}>
+            <TranslatableText text="Contratar" />
           </Link>
         </Button>
       </div>

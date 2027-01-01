@@ -8,6 +8,8 @@ import { requireAdmin } from "@/lib/admin-auth"
 import { ADMIN_ROLES, canManageRole, isAdminRole, type AdminRole } from "@/lib/admin-roles"
 import { AdminUserActionToken } from "@/models/AdminUserActionToken"
 import { sendBrevoEmail } from "@/lib/brevo"
+import { Clinic } from "@/models/Clinic"
+import { canAddUser, isPlanId } from "@/lib/plans"
 import { adminUserInviteEmail } from "@/lib/emails"
 
 const userSchema = z.object({
@@ -62,6 +64,17 @@ export async function POST(req: Request) {
     }
 
     await dbConnect()
+
+    const actor = await User.findById(auth.data.admin.id).select("clinicId").lean()
+    if (actor?.clinicId) {
+      const clinic = await Clinic.findById(actor.clinicId).select("plan status").lean()
+      if (clinic && isPlanId(clinic.plan)) {
+        const currentUsers = await User.countDocuments({ clinicId: actor.clinicId, status: "active" })
+        if (!canAddUser(clinic.plan, currentUsers)) {
+          return NextResponse.json({ error: "Tu plan Piloto permite hasta 3 usuarios. Pasa a Estándar para añadir más." }, { status: 403 })
+        }
+      }
+    }
 
     const exists = await User.findOne({ email: parsed.email }).lean()
     if (exists) {
