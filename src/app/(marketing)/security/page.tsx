@@ -27,15 +27,15 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "Cifrado de Datos",
-    content: "Toda la comunicación entre tu clínica y nuestros servidores se realiza a través de protocolos TLS 1.3 con cifrado de nivel bancario AES-256."
+    content: "La comunicación entre tu clínica y Clinvetia viaja cifrada mediante HTTPS/TLS."
   },
   {
     title: "Infraestructura Segura",
-    content: "Nuestros servidores están alojados en centros de datos con certificación ISO 27001 y vigilancia física 24/7, garantizando una disponibilidad del 99.9%."
+    content: "Clinvetia se aloja en infraestructura cloud de proveedores reconocidos, con acceso restringido a los sistemas de producción."
   },
   {
     title: "Copias de Seguridad",
-    content: "Realizamos backups automáticos cada hora. Tus datos están replicados en múltiples ubicaciones geográficas para garantizar la recuperación ante cualquier desastre."
+    content: "Aplicamos copias de seguridad y medidas de recuperación acordes al plan contratado; el detalle aplicable se confirma en el alta de cada clínica."
   },
   {
     title: "Protección de IA",
@@ -43,7 +43,7 @@ const sections = [
   },
   {
     title: "Reporte de Vulnerabilidades",
-    content: "Si detectas cualquier fallo de seguridad, por favor infórmanos de inmediato a security@clinvetia.com. Recompensamos los reportes responsables."
+    content: "Si detectas cualquier fallo de seguridad, por favor infórmanos de inmediato a info@clinvetia.com."
   }
 ]
 
@@ -51,8 +51,8 @@ export default function SecurityPage() {
   return (
     <LegalLayout
       badge="Seguridad"
-      title="Seguridad de nivel empresarial"
-      description="Protegemos el corazón de tu clínica con la tecnología de defensa más avanzada."
+      title="Seguridad en Clinvetia"
+      description="Medidas de seguridad y protección de datos de tu clínica, sin promesas que no podamos acreditar."
       sections={sections}
       lastUpdated="24 de febrero de 2026"
     />

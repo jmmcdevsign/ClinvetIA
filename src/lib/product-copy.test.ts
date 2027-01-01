@@ -15,6 +15,7 @@ const publicCopyFiles = [
   "src/app/(marketing)/layout.tsx",
   "src/app/(marketing)/blog/layout.tsx",
   "src/lib/pricing.ts",
+  "src/app/(marketing)/security/page.tsx",
   "messages/es.json",
   "messages/en.json",
 ] as const
@@ -40,6 +41,13 @@ describe("textos públicos del producto actual", () => {
     expect(copy).not.toContain('"+35%"')
     expect(copy).not.toMatch(/Posible obstrucción/i)
     expect(copy).not.toMatch(/Possible obstruction/i)
+  })
+
+  it("no promete certificaciones ni disponibilidad sin fuente en seguridad", () => {
+    expect(copy).not.toMatch(/ISO 27001/i)
+    expect(copy).not.toMatch(/99[.,]9\s*%/)
+    expect(copy).not.toMatch(/nivel bancario/i)
+    expect(copy).not.toMatch(/backups automáticos cada hora/i)
   })
 
   it("dice que WhatsApp Business está en activación y el recordatorio es por correo", () => {
